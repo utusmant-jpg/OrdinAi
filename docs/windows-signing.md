@@ -36,3 +36,7 @@ npm run windows:installer -- "$PWD\artifacts\Ordin-win32-x64" "$PWD\setup" x64 -
 ```
 
 Substitute `arm64` for all three occurrences of `x64` for the other architecture. Test installers have an explicit `-unsigned.exe` suffix. Keep them out of public releases. The in-app update feed uses its own signature and separate release procedure.
+
+## Check installers on Windows before a release
+
+The separate **Test both Windows installers** workflow builds without signing credentials. It stages an unpublished test draft so the two native runners can verify their downloads. Each runner installs the matching app, checks the shortcuts, opens a window, repeats setup, uninstalls and checks that a profile file survived. Only repository writers can access the draft. Delete the draft when internal testing is complete. The workflow has no publish step.
