@@ -26,7 +26,7 @@ Windows installers are in testing pending publisher verification. You can [try a
 | Calls, interviews or footage | **Tools** | Queue recordings and export a separate PDF for each file. |
 | A discovery production | **All cases → New case** | Add files or folders, check reading progress, compare accounts, save findings and prepare drafts. |
 
-For AI features, connect an account in **Settings → AI account**. [See our model recommendations](#ai-models) before adding client material. The screenshots and PDFs here use fictional case files and synthetic recordings. Select a screenshot to enlarge it.
+For AI features, connect an account in **Settings → AI account**. [See our model recommendations](#ai-models) before adding client material. The screenshots and PDFs here use fictional case files and synthetic recordings. Select any image to enlarge it, or [browse all 23 screenshots in one PDF](https://useordin.com/desktop/ordin-guide.pdf).
 
 ## Recording tools
 
