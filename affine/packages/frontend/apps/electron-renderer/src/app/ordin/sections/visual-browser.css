@@ -1,0 +1,126 @@
+.ord-visual {
+  padding: 14px 2px;
+  border-top: 1px solid var(--o-line);
+  margin-top: 8px;
+  color: var(--o-ink);
+  font-size: var(--o-text-ui);
+}
+.ord-vis-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ord-vis-controls input.ordin-field {
+  flex: 1;
+  min-width: min(260px, 100%);
+}
+.ord-vis-controls select.ordin-field {
+  width: auto;
+  max-width: 100%;
+}
+.ord-vis-caption {
+  color: var(--o-ink-2);
+  padding: 10px 0;
+}
+.ord-vis-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(235px, 100%), 1fr));
+  margin-bottom: 12px;
+}
+.ord-vis-cell {
+  border: 1px solid var(--o-line);
+  border-radius: var(--o-radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  min-width: 0;
+}
+.ord-vis-open {
+  padding: 0 0 10px;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  line-height: 1.5;
+  border: 0;
+  font: inherit;
+}
+.ord-vis-open:hover {
+  background: var(--o-surface-sunken);
+}
+.ord-vis-thumb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16/9;
+  background: #151616;
+  color: white;
+  overflow: hidden;
+}
+.ord-vis-thumb :is(img, canvas) {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.ord-vis-thumb span {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  background: #141414e6;
+  padding: 2px 5px;
+  font-size: 12px;
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.ord-vis-open :is(strong, small),
+.ord-vis-open > span:not(:first-child) {
+  display: block;
+  margin: 7px 10px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ord-vis-open > span:not(:first-child) {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--o-ink-2);
+}
+.ord-vis-open small {
+  color: var(--o-subtle);
+}
+.ord-vis-cell > .o-btn {
+  align-self: start;
+  margin: 0 0 5px 4px;
+}
+.ordin-library-tools:has([aria-controls$='-visual']) {
+  flex-wrap: wrap;
+}
+.ordin-library-tools:has([aria-controls$='-visual']) .ordin-library-tools-end {
+  flex-wrap: wrap;
+}
+.ordin-evidence-gallery {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  margin-block: 12px;
+}
+.ordin-evidence-gallery .ord-vis-cell {
+  border: 1px solid var(--o-line);
+  font-size: var(--o-text-label);
+  background: var(--o-surface-sunken);
+}
+.ordin-evidence-gallery .ord-vis-cell:hover {
+  border-color: var(--o-accent);
+}
+.ordin-evidence-gallery .ord-vis-thumb {
+  background: var(--o-stage);
+}

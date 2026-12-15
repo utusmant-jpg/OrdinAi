@@ -1,0 +1,114 @@
+/*
+ * Drafts, chats and the delete confirmation for a case. The case list and
+ * case home are styled in case-home.css.
+ */
+
+/* ---------- Delete a case ---------- */
+.ordin-matter-remove {
+  display: flex;
+  justify-content: flex-start;
+}
+.ordin-matter-remove-open {
+  color: var(--o-muted);
+}
+.ordin-matter-remove-ask {
+  display: grid;
+  gap: 12px;
+  max-width: 560px;
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid var(--o-line);
+  border-radius: var(--o-radius-lg);
+  background: var(--o-surface-raised);
+}
+.ordin-matter-remove-ask p {
+  margin: 0;
+  line-height: 1.5;
+}
+.ordin-matter-remove-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* In the drafts list a work item is a row, with a link back to its chat. */
+.ordin-project-draft {
+  --preview: 100px;
+  padding-block: 14px;
+  border-top: 1px solid var(--o-line);
+  min-width: 0;
+}
+.ordin-project-draft :is(.ordin-work-card, .ordin-work-figure) {
+  grid-template-columns: var(--preview) minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+.ordin-project-draft :is(.ordin-work-card-preview, .ordin-work-figure-image) {
+  width: var(--preview);
+  height: var(--preview);
+}
+.ordin-project-draft .ordin-work-figure-image img {
+  height: 100%;
+  object-fit: contain;
+}
+.ordin-project-draft .ordin-work-figure figcaption,
+.ordin-project-draft .ordin-work-card-body {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+  padding: 0;
+}
+.ordin-project-draft .ordin-work-card-title {
+  font-size: var(--o-text-read);
+}
+.ordin-project-draft .ordin-work-card-actions {
+  gap: 6px;
+  margin-top: 4px;
+}
+.ordin-project-draft .ordin-work-card-status {
+  grid-column: 1 / -1;
+}
+.ordin-project-draft > .o-btn {
+  margin-top: 4px;
+  max-width: 100%;
+  color: var(--o-muted);
+  overflow: hidden;
+}
+.ordin-project-draft > .o-btn span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+@container (width < 510px) {
+  .ordin-project-draft {
+    --preview: 60px;
+  }
+}
+@container (width < 360px) {
+  .ordin-project-draft :is(.ordin-work-card, .ordin-work-figure) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ordin-project-list-item {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.ordin-project-list-item > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+.ordin-project-list-item > .ordin-row-delete {
+  margin-inline-end: 12px;
+}
+.ordin-sec-list .ordin-project-list-item + .ordin-project-list-item {
+  border-top: 1px solid var(--o-line);
+}

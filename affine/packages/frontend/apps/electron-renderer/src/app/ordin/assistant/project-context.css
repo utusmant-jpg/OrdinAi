@@ -1,0 +1,60 @@
+/* The case draft: sending it with a question, and adding an answer to it. */
+.ordin-draft-context {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 9px 12px;
+  border-block: 1px solid var(--o-line);
+  font-size: var(--o-text-ui);
+  line-height: 1.45;
+}
+.ordin-draft-context label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  color: var(--o-ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+.ordin-draft-context input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+.ordin-draft-context p {
+  margin: 0 0 0 24px;
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+  overflow-wrap: anywhere;
+}
+.ordin-reply-action p {
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+  overflow-wrap: anywhere;
+}
+.ordin-draft-preview {
+  max-height: min(42vh, 390px);
+  overflow: auto;
+  padding: 9px 12px;
+  border: 1px solid var(--o-line);
+  border-radius: var(--o-radius-md);
+  background: var(--o-surface-sunken);
+  color: var(--o-ink);
+  font: 400 15px/1.6 var(--o-font-doc);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ordin-draft-confirm {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.ordin-draft-context input:focus-visible,
+.ordin-draft-preview:focus-visible {
+  outline: 2px solid var(--o-focus);
+  outline-offset: 2px;
+}

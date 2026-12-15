@@ -1,0 +1,609 @@
+/*
+ * Client and team: plea offers, client summaries and scoped assignments.
+ * Overrides the shared .ordin-sec-* / .ordin-client-* defaults only inside
+ * this page root.
+ */
+
+.ordin-client-team {
+  container-type: inline-size;
+}
+.ordin-client-team .ordin-sec-group {
+  margin-top: 0;
+}
+.ordin-client-team .ordin-sec-group p {
+  max-width: none;
+  margin-top: 0;
+  font-size: inherit;
+}
+.ordin-client-team .ordin-rs-section {
+  margin-top: var(--o-space-8);
+}
+/* Local-only boundary: a pill with an info tip in the page bar. */
+.ordin-client-team .ordin-client-boundary {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+}
+.ordin-client-team .ordin-client-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.ordin-client-note svg {
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+}
+
+/* ---------- Overview tiles and deadlines ---------- */
+.ordin-client-stats {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.8fr) minmax(0, 1.6fr) minmax(0, 1fr)
+    minmax(0, 1fr);
+  margin: 0;
+  overflow: hidden;
+  border-block: 1px solid var(--o-line);
+}
+.ordin-client-stats > div {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+  padding: 8px 10px;
+}
+.ordin-client-stats > div + div {
+  border-inline-start: 1px solid var(--o-line);
+}
+.ordin-client-stats dt {
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+  font-weight: 500;
+}
+.ordin-client-stats dd {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+  color: var(--o-ink);
+  font: 600 var(--o-text-h2) / 1.2 var(--o-font-display);
+  font-stretch: 120%;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.ordin-client-stats dd small {
+  color: var(--o-subtle);
+  font-size: var(--o-text-label);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.ordin-client-stats > div:nth-child(2) dd {
+  display: grid;
+  gap: 8px;
+  padding-top: 2px;
+}
+.ordin-client-team .ordin-client-stats > div:nth-child(2) dd p {
+  color: var(--o-ink-2);
+  font: 500 var(--o-text-ui) / 1.35 var(--o-font-ui);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+@container (max-width: 680px) {
+  .ordin-client-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ordin-client-stats > div {
+    border-top: 1px solid var(--o-line);
+  }
+  .ordin-client-stats > div + div {
+    border-inline-start: 0;
+  }
+}
+.ordin-client-deadlines {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+.ordin-rs .ordin-client-label {
+  color: var(--o-subtle);
+  font: 600 var(--o-text-caption) / 1.4 var(--o-font-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ordin-client-team .ordin-client-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+  border-block: 1px solid var(--o-line);
+}
+.ordin-client-list li {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 36px;
+  padding: 0 12px;
+  color: var(--o-ink-2);
+  font-size: var(--o-text-ui);
+}
+.ordin-client-list li + li {
+  border-top: 1px solid var(--o-line);
+}
+.ordin-client-list li > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@container (max-width: 560px) {
+  .ordin-client-list li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding-block: 8px;
+  }
+}
+
+/* ---------- Cards ---------- */
+.ordin-client-team .ordin-client-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 12px;
+  margin: 0;
+}
+.ordin-client-team .ordin-client-card {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 12px 4px;
+  border-top: 1px solid var(--o-line);
+}
+.ordin-client-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+}
+.ordin-client-card-head > div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.ordin-client-team .ordin-client-card h3 {
+  color: var(--o-ink);
+  font: 600 var(--o-text-body) / 1.4 var(--o-font-ui);
+  letter-spacing: -0.005em;
+}
+.ordin-client-team .ordin-offer-rev,
+.ordin-client-team .ordin-client-meta {
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+}
+
+/* Offer terms as a definition grid. */
+.ordin-client-team .ordin-offer-terms {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  border-top: 1px solid var(--o-line);
+}
+.ordin-client-team .ordin-offer-terms > div {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--o-line);
+}
+.ordin-client-team .ordin-offer-terms dt {
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+  font-weight: 500;
+}
+.ordin-client-team .ordin-offer-terms dd {
+  margin: 0;
+  color: var(--o-ink);
+  font-size: var(--o-text-ui);
+}
+.ordin-client-team .ordin-offer-terms [data-empty] dd {
+  color: var(--o-subtle);
+  font-style: italic;
+}
+.ordin-client-team .ordin-offer-terms [data-assumptions] {
+  border-bottom: 0;
+}
+.ordin-client-team .ordin-offer-terms [data-assumptions] dd {
+  color: var(--o-ink-2);
+}
+.ordin-offer-decision {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 10px 12px;
+  border-radius: var(--o-radius-md);
+  background: var(--o-surface-sunken);
+}
+.ordin-client-team label.ordin-offer-confirm {
+  color: var(--o-ink-2);
+  font-size: var(--o-text-label);
+  font-weight: 500;
+}
+.ordin-client-team
+  .ordin-offer[data-instruction]
+  .ordin-offer-confirm:has(:checked) {
+  color: var(--o-success);
+}
+.ordin-client-team label.ordin-offer-instruction {
+  display: grid;
+  gap: 4px;
+  min-width: 180px;
+  color: var(--o-muted);
+  font-size: var(--o-text-caption);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ordin-client-team .ordin-offer-instruction select {
+  height: var(--o-control-sm);
+  min-height: var(--o-control-sm);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.ordin-client-team [data-instruction='accept'] .ordin-offer-instruction select {
+  border-color: var(--o-success-line);
+  background-color: var(--o-success-soft);
+  color: var(--o-success);
+}
+.ordin-client-team [data-instruction='reject'] .ordin-offer-instruction select {
+  border-color: var(--o-danger-line);
+  background-color: var(--o-danger-soft);
+  color: var(--o-danger);
+}
+.ordin-client-team
+  :is([data-instruction='counter'], [data-instruction='questions'])
+  .ordin-offer-instruction
+  select {
+  border-color: var(--o-warning-line);
+  background-color: var(--o-warning-soft);
+  color: var(--o-warning);
+}
+.ordin-client-team .ordin-client-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--o-warning-line);
+  border-radius: var(--o-radius-md);
+  background: var(--o-warning-soft);
+  color: var(--o-warning);
+  font-size: var(--o-text-label);
+}
+.ordin-client-team .ordin-client-warn[data-tone='danger'] {
+  border-color: var(--o-danger-line);
+  background: var(--o-danger-soft);
+  color: var(--o-danger);
+}
+.ordin-client-warn svg {
+  width: 14px;
+  height: 14px;
+  margin-top: 1px;
+}
+.ordin-client-disclosures {
+  display: grid;
+  gap: 4px;
+  margin-inline: -4px;
+}
+.ordin-client-disclosures > details[open] {
+  padding-bottom: 6px;
+}
+.ordin-client-disclosures .ordin-sec-form {
+  margin-top: 8px;
+}
+
+/* ---------- Comparison table ---------- */
+.ordin-client-team .ordin-client-comparison {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+  overflow: visible;
+}
+.ordin-client-comparison-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ordin-client-team .ordin-client-comparison h3 {
+  color: var(--o-ink);
+  font: 600 var(--o-text-ui) / 20px var(--o-font-ui);
+}
+.ordin-client-table {
+  overflow-x: auto;
+  border: 1px solid var(--o-line);
+  border-radius: var(--o-radius-md);
+  background: var(--o-surface);
+}
+.ordin-client-team .ordin-client-comparison table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--o-text-ui);
+}
+.ordin-client-team .ordin-client-comparison :is(th, td) {
+  padding: 8px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--o-line);
+  color: var(--o-ink);
+  text-align: start;
+  vertical-align: top;
+}
+.ordin-client-team .ordin-client-comparison tr:last-child > * {
+  border-bottom: 0;
+}
+.ordin-client-team .ordin-client-comparison thead th {
+  background: var(--o-rail);
+  color: var(--o-ink-2);
+  font-size: var(--o-text-label);
+  font-weight: 600;
+}
+.ordin-client-team .ordin-client-comparison tbody th {
+  width: 140px;
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+  font-weight: 500;
+}
+.ordin-client-team .ordin-client-comparison td[data-empty] {
+  color: var(--o-subtle);
+  font-style: italic;
+}
+.ordin-client-assume {
+  color: var(--o-warning);
+  font-weight: 600;
+}
+.ordin-client-assume[data-confirmed] {
+  color: var(--o-success);
+}
+
+/* ---------- Forms ---------- */
+.ordin-client-team .ordin-sec-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: 10px;
+  max-width: none;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--o-line);
+  border-radius: var(--o-radius-control);
+  background: var(--o-surface-sunken);
+}
+.ordin-client-team .ordin-sec-form.ordin-client-new {
+  margin-bottom: 12px;
+  border-style: dashed;
+  border-color: var(--o-line-strong);
+  background: transparent;
+}
+.ordin-client-team .ordin-sec-form .wide,
+.ordin-client-team .ordin-sec-form > :is(h3, fieldset) {
+  grid-column: 1 / -1;
+}
+.ordin-client-team .ordin-sec-form label {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  color: var(--o-ink-2);
+  font-size: var(--o-text-label);
+  font-weight: 500;
+}
+.ordin-client-team .ordin-sec-form label.ordin-client-check,
+.ordin-client-team label.ordin-client-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+}
+.ordin-client-team .ordin-client-form-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--o-ink);
+  font: 600 var(--o-text-ui) / 20px var(--o-font-ui);
+}
+.ordin-client-form-title svg {
+  width: 14px;
+  height: 14px;
+  color: var(--o-subtle);
+}
+.ordin-client-team .ordin-sec-form .ordin-sec-actions {
+  justify-content: flex-end;
+}
+.ordin-client-team fieldset {
+  display: grid;
+  gap: 0;
+  max-height: 220px;
+  margin: 0;
+  padding: 4px 0;
+  overflow: auto;
+  border: 1px solid var(--o-line);
+  border-radius: var(--o-radius-md);
+  background: var(--o-surface);
+}
+.ordin-client-team fieldset legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 4px;
+  padding: 4px 12px;
+  color: var(--o-subtle);
+  font-size: var(--o-text-caption);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ordin-client-team fieldset label.ordin-client-check {
+  min-height: 32px;
+  padding: 4px 12px;
+  color: var(--o-ink-2);
+  font-size: var(--o-text-label);
+  overflow-wrap: anywhere;
+}
+.ordin-client-team fieldset label.ordin-client-check:hover {
+  background: var(--o-hover);
+}
+
+/* ---------- Summaries ---------- */
+.ordin-client-team .ordin-client-signer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 240px;
+}
+.ordin-client-signer svg {
+  position: absolute;
+  inset-inline-start: 9px;
+  width: 14px;
+  height: 14px;
+  color: var(--o-subtle);
+  pointer-events: none;
+}
+.ordin-client-team .ordin-client-signer input {
+  height: var(--o-control-sm);
+  min-height: var(--o-control-sm);
+  padding-inline-start: 29px;
+}
+.ordin-client-team .ordin-summary-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px 0 7px;
+  border: 1px solid var(--o-warning-line);
+  border-radius: var(--o-radius-tag);
+  background: var(--o-warning-soft);
+  color: var(--o-warning);
+  font-size: var(--o-text-caption);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.ordin-client-team .ordin-summary-status[data-status='approved'] {
+  border-color: var(--o-success-line);
+  background: var(--o-success-soft);
+  color: var(--o-success);
+}
+.ordin-client-team .ordin-summary-status[data-status='shared-local'] {
+  border-color: var(--o-info-line);
+  background: var(--o-info-soft);
+  color: var(--o-info);
+}
+.ordin-summary-status svg {
+  width: 12px;
+  height: 12px;
+}
+.ordin-client-team textarea.ordin-summary-body,
+.ordin-client-team .ordin-client-quote {
+  font: 400 var(--o-text-body) / 1.6 var(--o-font-doc);
+}
+.ordin-client-team .ordin-recipient-preview {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--o-line);
+  border-inline-start: 2px solid var(--o-info);
+  border-radius: 0 var(--o-radius-md) var(--o-radius-md) 0;
+  background: var(--o-surface-sunken);
+  color: var(--o-ink-2);
+  font-size: var(--o-text-ui);
+}
+.ordin-client-team .ordin-recipient-preview :is(h4, h5) {
+  margin: 0;
+  color: var(--o-subtle);
+  font-size: var(--o-text-caption);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ordin-client-team .ordin-recipient-preview ul {
+  margin: 0;
+  padding-inline-start: 16px;
+  font-size: var(--o-text-label);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Assignments ---------- */
+.ordin-client-card-head > div.ordin-assignment-who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ordin-assignment-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--o-radius-control);
+  background: var(--o-accent-soft);
+  box-shadow: inset 0 0 0 1px var(--o-accent-soft-2);
+  color: var(--o-accent-ink);
+  font: 600 var(--o-text-caption) / 1 var(--o-font-ui);
+  letter-spacing: 0.02em;
+}
+.ordin-assignment-state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ordin-client-team .ordin-assignment-status select {
+  width: 128px;
+  height: var(--o-control-sm);
+  min-height: var(--o-control-sm);
+  border-radius: var(--o-radius-sm);
+  font-size: var(--o-text-label);
+  font-weight: 500;
+}
+.ordin-client-team [data-status='complete'] .ordin-assignment-status select {
+  border-color: var(--o-success-line);
+  background-color: var(--o-success-soft);
+  color: var(--o-success);
+}
+.ordin-client-team [data-status='in-progress'] .ordin-assignment-status select {
+  border-color: var(--o-accent-soft-2);
+  background-color: var(--o-accent-soft);
+  color: var(--o-accent-ink);
+}
+.ordin-client-team .ordin-assignment-task {
+  color: var(--o-ink);
+  font-size: var(--o-text-ui);
+}
+.ordin-assignment-scope {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ordin-client-team .ordin-assignment-outcome {
+  display: block;
+}
+.ordin-client-team .ordin-client-card > .ordin-sec-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ordin-client-list li > .ordin-rs-pill {
+  justify-self: start;
+}
+
+/* The three "add" forms wait behind a named row until they are wanted. */
+.ordin-client-add {
+  margin-top: var(--o-space-3);
+}
+.ordin-client-team .ordin-client-add .ordin-sec-form.ordin-client-new {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}

@@ -1,0 +1,709 @@
+/*
+ * The recording player: the picture (or nothing, for sound only) with its
+ * controls underneath, in plain words on the light workbench surface. Only
+ * the picture stays dark in both themes (--o-stage*).
+ */
+
+/* Size against the remaining pane, including when file chat is open. The
+   presentation window uses this container too. */
+.odi-view.odi-playback {
+  container: ordin-playback / size;
+}
+
+/* Three classes so the pane's own rules for a playback view never win: the
+   player stays put and only the panel under the tabs scrolls. */
+.odi-view.odi-playback.rec {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+  /* In a short window the pane scrolls rather than squeezing the transcript. */
+  min-height: 510px;
+  overflow: hidden;
+  background: var(--o-surface);
+  color: var(--o-ink);
+}
+.odi-view.odi-playback.rec > * {
+  flex: none;
+  min-width: 0;
+}
+
+.rec-player {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  background: var(--o-surface-raised);
+  border-bottom: 1px solid var(--o-line);
+  isolation: isolate;
+}
+.rec-player > * {
+  grid-column: 1;
+  min-width: 0;
+}
+.rec-stage {
+  position: relative;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  background: var(--o-stage);
+}
+.rec-stage:focus {
+  outline: none;
+}
+.rec-video > .rec-player > .rec-stage,
+.rec-companion > .rec-stage {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  /* A share of the pane, so the transcript always keeps room below. */
+  max-height: clamp(120px, 30cqh, 480px);
+}
+.rec-stage video,
+.rec-last-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--o-stage);
+  cursor: pointer;
+}
+.rec-cited-frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.rec-stage video:focus-visible {
+  outline: 2px solid var(--o-stage-ink);
+  outline-offset: -3px;
+}
+.rec-audio .rec-stage {
+  background: transparent;
+}
+
+/* Overlays share the picture's grid cell. */
+.rec-stage-play,
+.rec-stage-wait,
+.rec-stage-flash {
+  grid-row: 1;
+  place-self: center;
+  z-index: 1;
+  pointer-events: none;
+}
+.rec-stage-play {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgb(22 22 22 / 72%);
+  color: var(--o-stage-ink);
+}
+.rec-stage-play svg {
+  width: 30px;
+  height: 30px;
+  margin-left: 3px;
+}
+.rec-stage-wait.o-spinner {
+  width: 34px;
+  height: 34px;
+  color: var(--o-stage-ink);
+}
+.rec-stage-flash {
+  padding: 5px 9px;
+  border-radius: var(--o-radius-control);
+  background: rgb(22 22 22 / 78%);
+  color: var(--o-stage-ink);
+  font: 600 var(--o-text-ui) / 1 var(--o-font-ui);
+  animation: o-fade-in var(--o-dur-fast) var(--o-ease-out);
+}
+.rec-preparing {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgb(22 22 22 / 78%);
+  color: var(--o-stage-ink);
+  font: 500 var(--o-text-ui) / 1.3 var(--o-font-ui);
+}
+.rec-audio .rec-preparing {
+  position: static;
+  width: 100%;
+  background: var(--o-surface-sunken);
+  color: var(--o-ink-2);
+}
+.rec-finished {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 56px;
+  padding: 0;
+  border: 0;
+  background: var(--o-stage);
+  color: var(--o-stage-ink);
+  font: 500 var(--o-text-ui) / 1.3 var(--o-font-ui);
+  cursor: pointer;
+}
+.rec-finished > * {
+  grid-area: 1 / 1;
+}
+.rec-finished-note {
+  z-index: 1;
+  padding: 6px 10px;
+  border-radius: var(--o-radius-control);
+  background: rgb(22 22 22 / 78%);
+}
+.rec-audio .rec-finished {
+  background: var(--o-surface-sunken);
+  color: var(--o-ink);
+}
+.rec-audio .rec-finished-note {
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Controls ---------- */
+.rec-controls {
+  position: relative;
+  grid-row: 2;
+  display: grid;
+  gap: 2px;
+  padding: 2px 10px 5px;
+  container: rec-controls / inline-size;
+}
+.rec-audio .rec-controls {
+  padding-top: 4px;
+}
+.rec-controls[data-placeholder] {
+  opacity: 0.7;
+}
+.rec-seek {
+  position: relative;
+  height: 30px;
+  touch-action: none;
+}
+.rec-seek-rail {
+  position: absolute;
+  inset: 12px 0 auto;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--o-radius-full);
+  background: var(--o-accent-soft-2);
+}
+.rec-seek-loaded,
+.rec-seek-played {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+.rec-seek-loaded {
+  background: var(--o-n-300);
+}
+.rec-seek-played {
+  left: 0;
+  background: var(--o-brand);
+}
+.rec-seek-marks {
+  position: absolute;
+  inset: 4px 0 auto;
+  height: 6px;
+  pointer-events: none;
+}
+.rec-seek-marks span {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 6px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--o-n-400);
+}
+.rec-seek-marks span[data-conflict] {
+  top: -2px;
+  height: 8px;
+  background: var(--o-ink);
+}
+.rec-seek-head {
+  position: absolute;
+  top: 9px;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border: 2px solid var(--o-surface-raised);
+  border-radius: 50%;
+  background: var(--o-brand);
+  pointer-events: none;
+  transition: transform var(--o-dur-fast) var(--o-ease-out);
+}
+.rec-seek:hover .rec-seek-head,
+.rec-seek[data-scrubbing] .rec-seek-head {
+  transform: scale(1.2);
+}
+.rec-seek-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.rec-seek-input:disabled {
+  cursor: default;
+}
+.rec-seek:has(.rec-seek-input:focus-visible) .rec-seek-rail {
+  outline: 2px solid var(--o-focus);
+  outline-offset: 3px;
+}
+.rec-seek-tip {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  z-index: 6;
+  transform: translateX(-50%);
+  padding: 5px 9px;
+  border-radius: var(--o-radius-sm);
+  background: var(--o-n-900);
+  color: var(--o-frame-ink);
+  font: 600 var(--o-text-caption) / 1.35 var(--o-font-ui);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.rec-seek-tip[data-moment] {
+  width: 300px;
+  max-width: 96cqw;
+  white-space: normal;
+}
+.rec-seek-tip-kind {
+  font-weight: 500;
+  opacity: 0.8;
+}
+.rec-seek-tip-text {
+  display: -webkit-box;
+  margin-top: 2px;
+  overflow: hidden;
+  font-weight: 400;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.rec-controls-row,
+.rec-controls-main,
+.rec-controls-more {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.rec-controls-row {
+  gap: 2px 12px;
+}
+.rec-controls-main {
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+.rec-controls-more {
+  gap: 2px 4px;
+  margin-left: auto;
+}
+.rec-play {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin-right: 4px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--o-accent);
+  color: var(--o-on-accent);
+  cursor: pointer;
+  transition: background-color var(--o-dur-fast) var(--o-ease-out);
+}
+.rec-play:hover:not(:disabled) {
+  background: var(--o-accent-hover);
+}
+.rec-play:disabled {
+  background: var(--o-press);
+  color: var(--o-disabled);
+  cursor: default;
+}
+.rec-play svg {
+  width: 17px;
+  height: 17px;
+}
+.rec-ctl {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: var(--o-control-md);
+  padding: 0 7px;
+  border: 0;
+  border-radius: var(--o-radius-control);
+  background: transparent;
+  color: var(--o-ink-2);
+  font: 500 var(--o-text-label) / 1 var(--o-font-ui);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--o-dur-fast) var(--o-ease-out);
+}
+.rec-ctl:hover:not(:disabled),
+.rec-ctl[aria-expanded='true'] {
+  background: var(--o-hover);
+  color: var(--o-ink);
+}
+.rec-ctl:disabled {
+  color: var(--o-disabled);
+  cursor: default;
+}
+.rec-ctl svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.rec-ctl b {
+  color: var(--o-ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.rec-time {
+  margin-left: 6px;
+  color: var(--o-muted);
+  font: 500 var(--o-text-caption) / 1.3 var(--o-font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.rec-time-now {
+  color: var(--o-ink);
+  font-weight: 600;
+}
+.rec-sound {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding-right: 6px;
+}
+.rec-volume {
+  width: 64px;
+  height: 22px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+}
+.rec-volume::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: var(--o-radius-full);
+  background: linear-gradient(
+    to right,
+    var(--o-ink) var(--rec-level, 100%),
+    var(--o-accent-soft-2) var(--rec-level, 100%)
+  );
+}
+.rec-volume::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--o-ink);
+  appearance: none;
+}
+.rec-volume:disabled {
+  opacity: 0.4;
+}
+@container rec-controls (max-width: 470px) {
+  .rec-skip-word {
+    display: none;
+  }
+  .rec-controls-more {
+    margin-left: 0;
+  }
+}
+@container rec-controls (max-width: 400px) {
+  .rec-volume {
+    width: 48px;
+  }
+  .rec-ctl {
+    padding: 0 8px;
+  }
+}
+
+/* ---------- Small panels that open from a button ---------- */
+.rec-pop-anchor {
+  position: relative;
+  display: inline-flex;
+}
+.rec-keys-anchor {
+  position: absolute;
+  top: 0;
+  right: 14px;
+}
+.rec-pop {
+  position: absolute;
+  z-index: 20;
+  display: grid;
+  gap: 8px;
+  width: max-content;
+  min-width: 200px;
+  max-width: min(320px, 92cqw);
+  max-height: min(420px, 70vh);
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid var(--o-line-strong);
+  border-radius: var(--o-radius-lg);
+  background: var(--o-surface-raised);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 18%);
+  color: var(--o-ink);
+  animation: o-fade-in var(--o-dur-fast) var(--o-ease-out);
+}
+.rec-pop[data-side='down'] {
+  top: calc(100% + 6px);
+}
+.rec-pop[data-side='up'] {
+  bottom: calc(100% + 6px);
+}
+.rec-pop[data-align='end'] {
+  right: 0;
+}
+.rec-pop[data-align='start'] {
+  left: 0;
+}
+.rec-pop-title {
+  margin: 0;
+  color: var(--o-ink);
+  font: 600 var(--o-text-ui) / 1.3 var(--o-font-ui);
+}
+.rec-pop-hint,
+.rec-pop-error {
+  margin: 0;
+  color: var(--o-muted);
+  font: 400 var(--o-text-label) / 1.4 var(--o-font-ui);
+  white-space: normal;
+}
+.rec-pop-error {
+  color: var(--o-danger);
+  font-weight: 500;
+}
+.rec-goto {
+  width: 260px;
+}
+.rec-goto form {
+  display: grid;
+  gap: 8px;
+}
+.rec-goto-row {
+  display: flex;
+  gap: 8px;
+}
+.rec-goto-row .rec-field {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--o-text-read);
+  font-variant-numeric: tabular-nums;
+}
+.rec-speed,
+.rec-menu {
+  gap: 2px;
+  padding: 8px;
+}
+.rec-speed .rec-pop-title {
+  padding: 4px 8px 6px;
+}
+.rec-speed button,
+.rec-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 12px 0 8px;
+  border: 0;
+  border-radius: var(--o-radius-sm);
+  background: transparent;
+  color: var(--o-ink);
+  font: 500 var(--o-text-ui) / 1 var(--o-font-ui);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.rec-menu button {
+  padding: 0 12px;
+}
+.rec-speed button:hover,
+.rec-menu button:hover {
+  background: var(--o-hover);
+}
+.rec-speed button[aria-checked='true'] {
+  font-weight: 600;
+}
+.rec-speed-check {
+  width: 16px;
+}
+.rec-speed-note {
+  margin-left: auto;
+  padding-left: 16px;
+  color: var(--o-muted);
+  font-weight: 400;
+  font-size: var(--o-text-label);
+}
+.rec-keys {
+  width: 300px;
+}
+.rec-keys-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+.rec-keys-list > div {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+.rec-keys-list dt {
+  display: flex;
+  gap: 4px;
+}
+.rec-keys-list dd {
+  margin: 0;
+  color: var(--o-ink-2);
+  font-size: var(--o-text-label);
+  line-height: 1.35;
+}
+.rec-keys-list kbd {
+  min-width: 24px;
+  padding: 3px 6px;
+  border: 1px solid var(--o-line-strong);
+  border-radius: var(--o-radius-xs);
+  background: var(--o-surface);
+  color: var(--o-ink);
+  font: 600 var(--o-text-caption) / 1.2 var(--o-font-ui);
+  text-align: center;
+}
+
+/* ---------- Full screen ---------- */
+.rec-player:fullscreen,
+.rec-player[data-expanded] {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.rec-player[data-expanded] {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+}
+.rec-video > .rec-player:fullscreen > .rec-stage,
+.rec-video > .rec-player[data-expanded] > .rec-stage {
+  max-height: none;
+  aspect-ratio: auto;
+  height: 100%;
+}
+
+/* ---------- Notes under the player ---------- */
+.rec-notes {
+  display: grid;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--o-line);
+}
+.rec-track {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--o-ink-2);
+  font: 500 var(--o-text-label) / 1.3 var(--o-font-ui);
+}
+.rec-note {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--o-radius-md);
+  background: var(--o-info-soft);
+  color: var(--o-info);
+  font: 400 var(--o-text-label) / 1.45 var(--o-font-ui);
+  overflow-wrap: anywhere;
+}
+.rec-note[data-tone='warning'] {
+  background: var(--o-warning-soft);
+  color: var(--o-warning);
+}
+.rec-note[data-tone='danger'] {
+  background: var(--o-danger-soft);
+  color: var(--o-danger);
+}
+
+/* A recording that cannot be opened yet. */
+.rec-gate {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 40px 24px;
+  color: var(--o-ink-2);
+  font-size: var(--o-text-ui);
+  line-height: 1.5;
+  text-align: center;
+}
+.rec-gate p {
+  max-width: 46ch;
+  margin: 0;
+}
+.rec-gate strong {
+  color: var(--o-ink);
+  font-size: var(--o-text-read);
+}
+
+/*
+ * A wide viewer puts the picture and its controls on the left and gives the
+ * transcript the full height on the right, so a lawyer can watch and read at
+ * once. Below this width everything stacks as before.
+ */
+@container ordin-inspector (min-width: 780px) {
+  .odi-view.odi-playback.rec.rec-video {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(360px, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    align-content: stretch;
+    min-height: 480px;
+  }
+  .rec-video > .rec-player {
+    grid-column: 1;
+    grid-row: 1;
+    border-bottom: 0;
+  }
+  .rec-video > .rec-player > .rec-stage {
+    max-height: none;
+  }
+  .rec-video > .rec-notes {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .rec-video > .rec-tabs.ok-seg {
+    position: relative;
+    z-index: 1;
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: start;
+    min-width: 0;
+  }
+  .rec-video > .rec-tabs.ok-seg > button {
+    flex: 1 1 auto;
+    gap: 6px;
+    min-width: 0;
+    padding-inline: 10px;
+    font-size: var(--o-text-label);
+  }
+  /* The panel runs the full height; its top padding leaves room for the tabs. */
+  .odi-view.odi-playback.rec.rec-video > .rec-panel {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    margin-top: 0;
+    padding-top: 72px;
+    border-left: 1px solid var(--o-line);
+  }
+}

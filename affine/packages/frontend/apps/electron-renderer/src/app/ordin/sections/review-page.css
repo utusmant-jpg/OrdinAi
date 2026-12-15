@@ -1,0 +1,378 @@
+/*
+ * Review page: a one-line summary of where the case stands, flat tabs in
+ * the order a lawyer thinks, and one panel under them.
+ */
+.orv {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding-bottom: var(--o-space-8);
+  container-type: inline-size;
+}
+.orv > .ordin-sec-header[data-bar] {
+  margin-bottom: 0;
+}
+
+/* ---------- Summary: reading status, then what is waiting ---------- */
+.orv-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 14px;
+  min-width: 0;
+}
+.orv-summary-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+}
+.orv-summary-status .ok-status {
+  min-height: 24px;
+  height: auto;
+  padding: 2px 0;
+  font-size: var(--o-text-label);
+  line-height: 1.35;
+  white-space: normal;
+  background: transparent;
+  border-radius: 0;
+}
+.orv-summary-status .ok-status svg {
+  width: 15px;
+  height: 15px;
+}
+/* The primary tab rail spans the page. Anchor its rule to the selected
+   label even if the window is narrow enough to wrap. */
+.orv .orv-tabs {
+  justify-self: stretch;
+  gap: 2px;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  border-bottom: 1px solid var(--o-line);
+}
+.orv .orv-tabs > button {
+  min-height: 30px;
+  padding-inline: 10px;
+  border-radius: 0;
+}
+.orv .orv-tabs > button[aria-selected='true'] {
+  background: transparent;
+  color: var(--o-ink);
+  box-shadow: inset 0 -2px var(--o-ink);
+}
+@supports (anchor-scope: --selected) {
+  .orv .orv-tabs > button[aria-selected='true'] {
+    box-shadow: none;
+  }
+  .orv .orv-tabs:has(> button[aria-selected='true'])::after {
+    background: transparent;
+    box-shadow: inset 0 -2px var(--o-ink);
+    border-radius: 0;
+  }
+}
+@media (forced-colors: active) {
+  .orv .orv-tabs > button[aria-selected='true'] {
+    text-decoration: underline;
+  }
+}
+@container (max-width: 980px) {
+  .orv .orv-tabs > button {
+    padding-inline: 7px;
+  }
+}
+@container (max-width: 900px) {
+  .orv-tabs .ok-seg-count {
+    display: none;
+  }
+}
+@container (max-width: 720px) {
+  .orv .orv-tabs > button {
+    padding-inline: 6px;
+    font-size: var(--o-text-label);
+  }
+}
+.orv-panel {
+  display: grid;
+  gap: var(--o-space-4);
+  min-width: 0;
+  scroll-margin-top: 72px;
+}
+.orv-panel > [hidden] {
+  display: none;
+}
+.orv-back {
+  justify-self: start;
+  margin: 0;
+}
+
+/* ---------- More ---------- */
+.orv-more {
+  display: grid;
+  gap: 20px;
+}
+.orv-more section {
+  display: grid;
+  gap: 8px;
+}
+.orv-more-row .ok-row-detail {
+  white-space: normal;
+}
+.orv-more-row .ok-row-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.orv-spend {
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.orv-more .ok-list {
+  border: 0;
+  border-block: 1px solid var(--o-line);
+  border-radius: 0;
+  background: transparent;
+}
+.orv-more .orv-more-row {
+  min-height: 44px;
+  padding: 7px 6px;
+  gap: 10px;
+}
+.orv-more-row .ok-row-icon {
+  width: 28px;
+  height: 28px;
+}
+@container (min-width: 940px) {
+  .orv-more {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    column-gap: 32px;
+  }
+  .orv-more > details {
+    grid-column: 1 / -1;
+  }
+}
+.orv .orv-tabs > button:last-of-type {
+  margin-inline-start: auto;
+}
+.ob-content:not([hidden]) {
+  display: grid;
+  min-width: 0;
+  gap: 16px;
+}
+.ob-search,
+.ob-actions select {
+  font: inherit;
+  font-size: var(--o-text-ui);
+  border: 1px solid var(--o-control-border);
+  border-radius: var(--o-radius-control);
+  padding: 6px 10px;
+  background: var(--o-surface-raised);
+  color: var(--o-ink);
+  max-width: 100%;
+}
+.ob-search {
+  width: min(260px, 48cqw);
+}
+.ob-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+}
+.ob-actions button[aria-pressed='true'] {
+  font-weight: 600;
+  color: var(--o-ink);
+}
+.ob-actions .ok-link,
+.ob-return {
+  font-size: var(--o-text-label);
+}
+.ob-actions h2,
+.ob-actions select {
+  margin-right: auto;
+}
+.ob-summary {
+  border-bottom: 1px solid var(--o-line);
+  padding-bottom: 14px;
+}
+.ob-summary p {
+  max-width: 90ch;
+  color: var(--o-ink);
+  font-size: var(--o-text-body);
+  line-height: 1.6;
+  margin: 0;
+}
+.ob-review {
+  display: grid;
+  gap: 16px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.ob-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(20px, 3cqw, 44px);
+  align-items: start;
+}
+.ob-columns h2 {
+  font-size: 17px;
+  line-height: 1.38;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  color: var(--o-ink);
+  margin: 0;
+}
+.ob-source {
+  border-left: 1px solid var(--o-line);
+  padding-left: clamp(20px, 3cqw, 44px);
+  position: sticky;
+  top: 64px;
+  max-height: calc(100vh - 90px);
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+.ob-source h3 {
+  font-weight: 600;
+  font-size: var(--o-text-ui);
+  margin: 20px 0 10px;
+}
+.ob-source p,
+.ob-topics p {
+  font-size: var(--o-text-body);
+  line-height: 1.6;
+  margin: 9px 0 14px;
+}
+.ob-source p.ob-detail,
+.ob-topics p,
+.ob-fold summary {
+  font-size: var(--o-text-label);
+  color: var(--o-muted);
+}
+.ob-fold {
+  margin-top: 9px;
+}
+.ob-fold summary {
+  cursor: pointer;
+  line-height: 1.45;
+}
+.ob-fold[open] summary {
+  margin-bottom: 12px;
+}
+.ob-label {
+  display: block;
+  font-size: var(--o-text-label);
+  font-weight: 500;
+  color: var(--o-muted);
+  margin-bottom: 7px;
+}
+.ob-topic {
+  width: 100%;
+  text-align: start;
+  color: var(--o-ink);
+  font: inherit;
+  font-size: var(--o-text-ui);
+  background: transparent;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  padding: 13px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--o-line);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.ob-topics > .ob-actions:first-child {
+  margin: 0 0 10px 10px;
+}
+.ob-topic:hover {
+  background: var(--o-hover);
+}
+.ob-topic[aria-current='true'] {
+  background: var(--o-accent-soft);
+}
+.ob-topic strong {
+  font-weight: 600;
+  line-height: 1.42;
+}
+.ob-topic span span {
+  margin-top: 4px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  color: var(--o-muted);
+  line-height: 1.5;
+  font-size: var(--o-text-label);
+}
+.ob-topic small {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+}
+.ob-topic svg {
+  width: 16px;
+  height: 16px;
+}
+.ob-return {
+  display: none;
+}
+.ob-pager,
+.ob-links {
+  margin: 14px 0;
+}
+.ob-pager {
+  justify-content: space-between;
+}
+.orv-passages blockquote {
+  border-left: 2px solid var(--o-line-strong);
+  padding-left: 12px;
+  white-space: pre-wrap;
+  margin: 7px 0 16px;
+  color: var(--o-ink-2);
+  font-size: var(--o-text-ui);
+  line-height: 1.58;
+  overflow-wrap: anywhere;
+}
+.orv-passages .ordin-cites {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+@container (max-width:760px) {
+  .ob-columns {
+    display: block;
+  }
+  .ob-columns[data-revealed] .ob-topics,
+  .ob-columns:not([data-revealed]) .ob-source {
+    display: none;
+  }
+  .ob-source {
+    border: none;
+    padding: 0;
+    max-height: none;
+    position: static;
+  }
+  .ob-return {
+    display: inline-flex;
+    margin-bottom: 12px;
+  }
+  .ob-topic[aria-current='true']:not(:hover) {
+    background: transparent;
+  }
+}
+.ob-actions select.o-input {
+  width: auto;
+  min-width: 140px;
+}
+.ob-source .o-btn {
+  white-space: normal;
+}

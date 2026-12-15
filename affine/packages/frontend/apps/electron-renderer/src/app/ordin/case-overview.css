@@ -1,0 +1,660 @@
+/*
+ * What Ordin found: timeline, people, conflicts, key facts, open questions
+ * and the tools around them. One panel is shown at a time. The same panels
+ * appear inside the Review page (`data-hosted`) and, more compactly, in the
+ * viewer beside a chat. Tokens only.
+ */
+.ov {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  color: var(--o-ink);
+  font: var(--o-text-ui) / var(--o-leading-ui) var(--o-font-ui);
+  container-type: inline-size;
+}
+/* Beside a chat the overview fills the viewer pane and brings its own inset. */
+.ov:not([data-hosted]) {
+  gap: var(--o-space-4);
+  padding: 12px 14px 24px;
+}
+.ov :where(h2, h3, p, ul, ol, blockquote) {
+  margin: 0;
+}
+.ov :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Panel heading and the quiet filter ---------- */
+.ov-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.ov-head-text {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+.ov-lede {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 62ch;
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+  line-height: 1.5;
+}
+.ov-lede[data-updating] {
+  color: var(--o-ink-2);
+}
+.ov-lede .o-spinner {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+.ov-quiet {
+  max-width: 72ch;
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+  line-height: 1.5;
+}
+.ov-quiet strong {
+  color: var(--o-ink-2);
+  font-weight: 600;
+}
+.ov-spend {
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+  font-variant-numeric: tabular-nums;
+}
+.ov-spend summary {
+  width: fit-content;
+  cursor: pointer;
+}
+.ov-filter {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 1 300px;
+  min-width: 200px;
+}
+.ov-filter > svg {
+  position: absolute;
+  inset-inline-start: 9px;
+  width: 15px;
+  height: 15px;
+  color: var(--o-subtle);
+  pointer-events: none;
+}
+.ov-filter input {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--o-control-md);
+  padding: 0 9px 0 30px;
+  border: 1px solid var(--o-line);
+  border-radius: var(--o-radius-control);
+  background: transparent;
+  color: var(--o-ink);
+  font: 400 var(--o-text-ui) / 1.3 var(--o-font-ui);
+  transition:
+    border-color var(--o-dur-fast) var(--o-ease-out),
+    background-color var(--o-dur-fast) var(--o-ease-out);
+  font-size: var(--o-text-label);
+}
+.ov-filter input::placeholder {
+  color: var(--o-placeholder);
+}
+.ov-filter input:hover {
+  border-color: var(--o-line-strong);
+}
+.ov-filter input:focus {
+  border-color: var(--o-focus);
+  outline: none;
+  background: var(--o-surface-raised);
+}
+.ov-head[data-compact] .ov-filter {
+  flex: 1 1 100%;
+}
+.ov-tabs,
+.ov-subtabs {
+  align-self: flex-start;
+}
+
+/* ---------- Panel body ---------- */
+.ov-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--o-space-4);
+  min-width: 0;
+}
+.ov-text {
+  max-width: 76ch;
+  color: var(--o-ink);
+  font-size: 14px;
+  line-height: 1.48;
+}
+.ov-tag {
+  color: var(--o-subtle);
+  font: 600 var(--o-text-caption) / 1.3 var(--o-font-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ov-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ov-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: var(--o-space-2);
+  color: var(--o-muted);
+  font-size: var(--o-text-ui);
+}
+.os-brain-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  padding: 24px 12px;
+  color: var(--o-muted);
+  font-size: var(--o-text-ui);
+  text-align: center;
+  border-top: 1px solid var(--o-line);
+}
+.os-brain-empty p {
+  flex-basis: 100%;
+}
+/* Kept for the small quiet buttons Places still uses. */
+.os-brain-cite {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--o-control-sm);
+  padding: 0 12px;
+  border: 1px solid var(--o-line-strong);
+  border-radius: var(--o-radius-control);
+  background: var(--o-surface-raised);
+  color: var(--o-ink);
+  font: 500 var(--o-text-label) / 1.2 var(--o-font-ui);
+  cursor: pointer;
+}
+.os-brain-cite:hover:not(:disabled) {
+  border-color: var(--o-ink);
+  background: var(--o-accent-soft);
+}
+.os-brain-cite:disabled {
+  color: var(--o-disabled);
+  cursor: default;
+}
+
+/* ---------- Timeline: days, a rail, the time on the left ---------- */
+.ov-timeline {
+  display: grid;
+  gap: var(--o-space-4);
+}
+.ov-day-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 4px;
+  padding: 7px 0;
+  color: var(--o-ink);
+  font: 600 14px/1.4 var(--o-font-ui);
+  letter-spacing: -0.01em;
+}
+.ov-day-head::after {
+  content: '';
+  flex: 1;
+  align-self: center;
+  height: 1px;
+  background: var(--o-line);
+}
+.ov-day-head span {
+  color: var(--o-muted);
+  font: 400 var(--o-text-label) / 1.3 var(--o-font-ui);
+  letter-spacing: 0;
+}
+.ov-event {
+  position: relative;
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  column-gap: 30px;
+  padding: 8px 0 12px;
+}
+/* The rail: one line down the day with a dot at each event. */
+.ov-event::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: 115px;
+  width: 1px;
+  background: var(--o-line-strong);
+}
+.ov-event:first-child::before {
+  top: 18px;
+}
+.ov-event:last-child::before {
+  bottom: auto;
+  height: 18px;
+}
+.ov-event:only-child::before {
+  display: none;
+}
+.ov-event::after {
+  content: '';
+  position: absolute;
+  top: 15px;
+  inset-inline-start: 112px;
+  width: 7px;
+  height: 7px;
+  box-sizing: border-box;
+  border: 1px solid var(--o-subtle);
+  border-radius: 50%;
+  background: var(--o-surface);
+}
+.ov-event:is(:hover, :focus-within)::after {
+  background: var(--o-ink);
+  border-color: var(--o-ink);
+  box-shadow: 0 0 0 4px var(--o-hover);
+}
+.ov-event[data-disputed]::after {
+  border-color: var(--o-warning-icon);
+  background: var(--o-warning-icon);
+}
+.ov-event-time {
+  padding-top: 0;
+  color: var(--o-ink);
+  font: 550 var(--o-text-label) / 1.5 var(--o-font-ui);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+.ov-event-body {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ov-event-body > .ordin-cites {
+  margin-top: 2px;
+}
+@container (max-width: 560px) {
+  .ov-event {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline-start: 16px;
+  }
+  .ov-event::before {
+    inset-inline-start: 3px;
+  }
+  .ov-event::after {
+    inset-inline-start: 0;
+  }
+  .ov-event-time {
+    text-align: start;
+  }
+}
+
+/* ---------- People ---------- */
+.ov-people {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ov-person {
+  display: grid;
+  grid-template-columns: minmax(160px, 23%) minmax(0, 1fr) 192px;
+  align-items: start;
+  gap: 14px;
+  padding: 12px 4px;
+  border-top: 1px solid var(--o-line);
+  overflow-wrap: anywhere;
+}
+.ov-person-evidence,
+.ov-person-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+.ov-person-actions {
+  justify-items: start;
+}
+.ov-person-actions :is(label, input) {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+@container (max-width: 820px) {
+  .ov-person {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .ov-person-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .ov-person-actions details:not([open]) {
+    width: auto;
+  }
+}
+.ov-person-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.ov-person-head > div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.ov-person-head strong {
+  font: 600 var(--o-text-read) / 1.25 var(--o-font-ui);
+  letter-spacing: -0.01em;
+}
+.ov-person-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--o-radius-control);
+  background: var(--o-slate-soft);
+  color: var(--o-ink);
+  font: 600 var(--o-text-ui) / 1 var(--o-font-ui);
+  letter-spacing: 0.02em;
+  font-size: var(--o-text-caption);
+}
+.ov-role {
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+}
+.ov-person .ov-text {
+  font-size: var(--o-text-ui);
+}
+.ov-person details {
+  width: 100%;
+  min-width: 0;
+}
+.ov-person summary {
+  cursor: pointer;
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+}
+.ov-person details[open] > summary {
+  margin-bottom: 10px;
+}
+.ov-person form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: end;
+}
+.ov-person form label {
+  display: grid;
+  gap: 4px;
+}
+.ov-person form input {
+  padding: 4px 8px;
+  background: var(--o-surface-raised);
+  border: 1px solid var(--o-line);
+  border-radius: var(--o-radius-control);
+  color: var(--o-ink);
+  font: inherit;
+}
+.ov-person details > button {
+  margin-top: 6px;
+  max-width: 100%;
+  white-space: normal;
+  text-align: start;
+  overflow-wrap: anywhere;
+  height: auto;
+  padding-block: 4px;
+  line-height: 1.3;
+}
+.ov-person-action {
+  margin-top: 0;
+  white-space: normal;
+  height: auto;
+  min-height: var(--o-control-sm);
+  line-height: 1.3;
+  text-align: start;
+}
+.ov-person-action svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- Conflicts: two sides, next to each other ---------- */
+.ov-conflicts {
+  display: grid;
+  gap: 6px;
+}
+.ov-conflict {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px 4px;
+  border-top: 1px solid var(--o-line);
+}
+.ov-sides {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 12px;
+}
+.ov-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  padding: 4px 12px;
+  border-inline-start: 2px solid var(--o-line-strong);
+}
+.ov-side-label {
+  color: var(--o-ink-2);
+  font: 600 var(--o-text-label) / 1.3 var(--o-font-ui);
+}
+.ov-side blockquote {
+  max-width: 60ch;
+  color: var(--o-ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.ov-side blockquote strong {
+  background: var(--o-highlight);
+  color: var(--o-highlight-ink);
+  font-weight: 600;
+}
+.ov-side > .ordin-cites {
+  margin-top: auto;
+}
+.ov-also {
+  display: grid;
+  gap: 8px;
+}
+.ov-misreads .ok-more-body {
+  display: grid;
+  gap: 14px;
+}
+.ov-misreads .ov-conflict {
+  background: transparent;
+}
+.ov-misreads > summary small {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: var(--o-radius-xs);
+  background: var(--o-hover);
+  font-weight: 600;
+}
+
+/* ---------- Lists: key facts, open questions, things to double-check ---------- */
+.ov-list {
+  border-block: 1px solid var(--o-line);
+}
+.ov-item {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px 4px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ov-item + .ov-item {
+  border-top: 1px solid var(--o-line);
+}
+.ov-item-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  width: 100%;
+}
+.ov-item .ov-actions {
+  margin-top: 4px;
+}
+
+/* ---------- Compare what people said ---------- */
+.ov-accounts {
+  display: grid;
+  gap: var(--o-space-4);
+  min-width: 0;
+}
+.ov-accounts-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+.ov-field {
+  display: grid;
+  gap: 6px;
+  flex: 1 1 280px;
+  max-width: 460px;
+  color: var(--o-ink-2);
+  font: 500 var(--o-text-label) / 1.3 var(--o-font-ui);
+}
+.ov-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 30px;
+  color: var(--o-ink-2);
+  font-size: var(--o-text-ui);
+  cursor: pointer;
+}
+.ov-check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--o-accent);
+}
+.ov-accounts .ov-side select {
+  width: 100%;
+}
+.ov-account-caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+}
+.ov-account-caption span:first-child {
+  color: var(--o-ink-2);
+  font-weight: 600;
+}
+.ov-compare {
+  max-width: 76ch;
+  padding: 8px 12px;
+  border-radius: var(--o-radius-control);
+  background: var(--o-info-soft);
+  color: var(--o-info);
+  font-size: var(--o-text-ui);
+  line-height: 1.5;
+}
+.ov-outline {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 12px 4px;
+  border-top: 1px solid var(--o-line);
+}
+.ov-outline h3 {
+  font: 600 var(--o-text-h3) / 1.3 var(--o-font-ui);
+}
+.ov-outline ol {
+  display: grid;
+  gap: 8px;
+  padding-inline-start: 22px;
+  list-style: decimal;
+  font-size: var(--o-text-read);
+  line-height: 1.5;
+}
+
+/* ---------- How things connect ---------- */
+.ov-graph {
+  display: grid;
+  justify-items: start;
+  gap: var(--o-space-4);
+  min-width: 0;
+  outline: none;
+}
+.ov-graph > .ok-list {
+  justify-self: stretch;
+}
+.ov-focus {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  justify-self: stretch;
+  padding: 10px 12px;
+  border-radius: var(--o-radius-control);
+  background: var(--o-surface-sunken);
+}
+.ov-focus-name {
+  font: 600 var(--o-text-h3) / 1.3 var(--o-font-ui);
+}
+.ov-node {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+.ov-node-kind {
+  flex: none;
+  width: 190px;
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+}
+.ov-node-label {
+  flex: 1 1 240px;
+  min-width: 0;
+  font: 500 var(--o-text-ui) / 1.4 var(--o-font-ui);
+}
+.ov-node-count {
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+}
+.ov-node-cites {
+  padding: 0 16px 14px;
+}
+@container (max-width: 560px) {
+  .ov-node-kind {
+    width: 100%;
+  }
+}

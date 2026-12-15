@@ -1,0 +1,841 @@
+/*
+ * Ordin primitives: element defaults and small reusable classes built on
+ * tokens.css. Feature stylesheets compose these instead of redefining them.
+ */
+
+/* The website's typefaces (SIL OFL 1.1): Geist for text, TikTok Sans
+ * (variable width 75 to 150%) for display. Metric-matched fallbacks keep
+ * layout steady while they load. */
+@font-face {
+  font-family: Geist;
+  src: url('../../../../../../component/src/fonts/geist/Geist-latin-VariableFont_wght.woff2')
+    format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'TikTok Sans';
+  src: url('../../../../../../component/src/fonts/tiktok-sans/TikTokSans-latin-VariableFont_wdth,wght.woff2')
+    format('woff2');
+  font-weight: 300 900;
+  font-stretch: 75% 150%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Fallback';
+  src: local('Arial'), local('ArialMT'), local('Helvetica');
+  size-adjust: 98.9%;
+  ascent-override: 102.1%;
+  descent-override: 30.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'TikTok Sans Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Bold');
+  size-adjust: 129%;
+  ascent-override: 77.5%;
+  descent-override: 23.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  src: url('../../../../../../component/src/fonts/source-serif-4/SourceSerif4-VariableFont_opsz,wght.ttf')
+    format('truetype');
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  src: url('../../../../../../component/src/fonts/source-serif-4/SourceSerif4-Italic-VariableFont_opsz,wght.ttf')
+    format('truetype');
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('../../../../../../component/src/fonts/ibm-plex-mono/IBMPlexMono-Regular.ttf')
+    format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+html {
+  background: var(--o-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+body {
+  font-family: var(--o-font-ui);
+  font-size: var(--o-text-body);
+  line-height: var(--o-leading-ui);
+  color: var(--o-ink);
+  background: var(--o-bg);
+}
+::selection {
+  background: var(--o-selection);
+}
+:where(
+  input[type='checkbox'],
+  input[type='radio'],
+  input[type='range'],
+  progress
+) {
+  accent-color: var(--o-accent);
+}
+:where(a) {
+  color: var(--o-accent);
+  text-underline-offset: 2px;
+  text-decoration-thickness: from-font;
+}
+:where(a:hover) {
+  color: var(--o-accent-hover);
+}
+
+/*
+ * Scope: the app shell, native <dialog>s and AFFiNE modals, which are
+ * div[role='dialog'] portaled to <body>. Rules below use
+ * :where(.ordin-shell, dialog, [role='dialog']) so dialog owners need no copies.
+ */
+
+/* Focus: one ring everywhere, keyboard only. */
+:where(.ordin-shell, .ordin-presentation, dialog, [role='dialog'])
+  :focus-visible {
+  outline: 2px solid var(--o-focus);
+  outline-offset: 2px;
+}
+
+/* Scrollbars: quiet until hovered. */
+:where(.ordin-shell, dialog, [role='dialog']) * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--o-line-strong) transparent;
+}
+:where(.ordin-shell, dialog, [role='dialog']) ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+:where(.ordin-shell, dialog, [role='dialog']) ::-webkit-scrollbar-thumb {
+  background: var(--o-line-strong);
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: content-box;
+}
+:where(.ordin-shell, dialog, [role='dialog']) ::-webkit-scrollbar-thumb:hover {
+  background-color: var(--o-n-400);
+}
+:where(.ordin-shell, dialog, [role='dialog']) ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Keyboard hints. */
+:where(.ordin-shell, dialog, [role='dialog']) kbd,
+.o-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border: 1px solid var(--o-line-strong);
+  border-radius: var(--o-radius-xs);
+  background: var(--o-surface-sunken);
+  box-shadow: 0 1px 0 var(--o-line-strong);
+  color: var(--o-muted);
+  font: 500 10.5px/1 var(--o-font-ui);
+  letter-spacing: 0.01em;
+}
+
+/* Disclosure: a rotating chevron instead of the platform triangle. */
+:where(.ordin-shell, dialog, [role='dialog']) details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+:where(.ordin-shell, dialog, [role='dialog'])
+  details
+  > summary::-webkit-details-marker {
+  display: none;
+}
+:where(.ordin-shell, dialog, [role='dialog']) details > summary::before {
+  content: '';
+  display: inline-block;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin: 0 8px 2px 2px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  opacity: 0.7;
+  transform: rotate(-45deg);
+  transition: transform var(--o-dur) var(--o-ease-out);
+  vertical-align: middle;
+}
+:where(.ordin-shell, dialog, [role='dialog']) details[open] > summary::before {
+  transform: rotate(45deg);
+  margin-bottom: 4px;
+}
+
+/* Native dialogs share one scrim and entrance. */
+:where(.ordin-shell, body) dialog::backdrop {
+  background: var(--o-scrim);
+}
+
+/* Numbers that line up: Bates, timestamps, pages, counts. */
+.o-tnum,
+:where(.ordin-shell, dialog, [role='dialog']) :is(time, .bates, [data-tnum]) {
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * ---------- Native form controls ----------
+ * Element-level defaults (specificity 0,0,1): any feature class rule still
+ * wins, and AFFiNE's visually hidden checkbox inputs keep their own styles.
+ * Toolbar height is 28 px; forms that want 32 px set it on their own class.
+ */
+:where(.ordin-shell, dialog, [role='dialog']) select,
+:where(.ordin-shell, dialog, [role='dialog'])
+  input:where(
+    [type='date'],
+    [type='time'],
+    [type='datetime-local'],
+    [type='month']
+  ) {
+  box-sizing: border-box;
+  height: var(--o-control-sm);
+  padding: 0 8px;
+  border: 1px solid var(--o-control-border);
+  border-radius: var(--o-radius-sm);
+  background-color: var(--o-surface);
+  box-shadow: 0 1px 0 var(--o-line);
+  color: var(--o-ink);
+  font: 500 var(--o-text-ui) / 1 var(--o-font-ui);
+  font-variant-numeric: tabular-nums;
+  transition:
+    border-color var(--o-dur-fast) var(--o-ease-out),
+    box-shadow var(--o-dur-fast) var(--o-ease-out);
+}
+:where(.ordin-shell, dialog, [role='dialog']) select {
+  appearance: none;
+  min-width: 0;
+  max-width: 100%;
+  padding-inline-end: 26px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--o-muted) 50%),
+    linear-gradient(135deg, var(--o-muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 13px) 52%,
+    calc(100% - 9px) 52%;
+  background-size: 4px 4px;
+  background-repeat: no-repeat;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+:where(.ordin-shell, dialog, [role='dialog'])
+  select:where([multiple], [size]:not([size='1'])) {
+  height: auto;
+  padding: 4px;
+  background-image: none;
+}
+:where(.ordin-shell, dialog, [role='dialog'])
+  select:where(:hover:not(:disabled, :focus)),
+:where(.ordin-shell, dialog, [role='dialog'])
+  input:where(
+    [type='date'],
+    [type='time'],
+    [type='datetime-local'],
+    [type='month']
+  ):where(:hover:not(:disabled, :focus)) {
+  border-color: var(--o-n-400);
+}
+:where(.ordin-shell, dialog, [role='dialog']) select:where(:focus-visible),
+:where(.ordin-shell, dialog, [role='dialog'])
+  input:where(
+    [type='date'],
+    [type='time'],
+    [type='datetime-local'],
+    [type='month']
+  ):where(:focus-visible) {
+  border-color: var(--o-focus);
+  outline: none;
+  box-shadow: var(--o-ring);
+}
+:where(.ordin-shell, dialog, [role='dialog']) select:where(:disabled),
+:where(.ordin-shell, dialog, [role='dialog'])
+  input:where(
+    [type='date'],
+    [type='time'],
+    [type='datetime-local'],
+    [type='month']
+  ):where(:disabled) {
+  background-color: var(--o-surface-sunken);
+  color: var(--o-disabled);
+  cursor: not-allowed;
+}
+/* Date fields: a quiet calendar glyph and muted placeholder segments. */
+:where(.ordin-shell, dialog, [role='dialog']) input::-webkit-datetime-edit {
+  padding: 0;
+}
+:where(.ordin-shell, dialog, [role='dialog'])
+  input::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+}
+:where(.ordin-shell, dialog, [role='dialog'])
+  input:where([data-empty])::-webkit-datetime-edit {
+  color: var(--o-placeholder);
+}
+:where(.ordin-shell, dialog, [role='dialog'])
+  input::-webkit-datetime-edit-text {
+  padding: 0 1px;
+  color: var(--o-subtle);
+}
+:where(.ordin-shell, dialog, [role='dialog'])
+  input::-webkit-calendar-picker-indicator {
+  width: 14px;
+  height: 14px;
+  margin-inline-start: 6px;
+  padding: 0;
+  background: var(--o-muted);
+  opacity: 1;
+  cursor: pointer;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'%3E%3Crect x='2.5' y='3.5' width='11' height='10' rx='2'/%3E%3Cpath d='M2.5 6.5h11M5.5 2v2.5M10.5 2v2.5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'%3E%3Crect x='2.5' y='3.5' width='11' height='10' rx='2'/%3E%3Cpath d='M2.5 6.5h11M5.5 2v2.5M10.5 2v2.5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+:where(.ordin-shell, dialog, [role='dialog'])
+  input::-webkit-calendar-picker-indicator:hover {
+  background: var(--o-ink);
+}
+:where(.ordin-shell, dialog, [role='dialog'])
+  input[type='time']::-webkit-calendar-picker-indicator {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='5.5'/%3E%3Cpath d='M8 5v3l2 1.5'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='5.5'/%3E%3Cpath d='M8 5v3l2 1.5'/%3E%3C/svg%3E");
+}
+
+/* Checkboxes and radios: drawn, 16 px, accent when checked. */
+:where(.ordin-shell, dialog, [role='dialog'])
+  input:where([type='checkbox'], [type='radio']) {
+  appearance: none;
+  box-sizing: border-box;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  vertical-align: -3px;
+  border: 1px solid var(--o-control-border);
+  border-radius: var(--o-radius-xs);
+  background-color: var(--o-surface);
+  box-shadow: 0 1px 0 var(--o-line);
+  cursor: pointer;
+  transition:
+    background-color var(--o-dur-fast) var(--o-ease-out),
+    border-color var(--o-dur-fast) var(--o-ease-out);
+}
+:where(.ordin-shell, dialog, [role='dialog']) input:where([type='radio']) {
+  border-radius: 50%;
+}
+:where(.ordin-shell, dialog, [role='dialog'])
+  input:where([type='checkbox'], [type='radio'])::after {
+  content: '';
+  opacity: 0;
+  transition:
+    opacity var(--o-dur-fast) var(--o-ease-out),
+    transform var(--o-dur-fast) var(--o-ease-out);
+}
+:where(.ordin-shell, dialog, [role='dialog'])
+  input:where([type='checkbox'])::after {
+  width: 8px;
+  height: 4px;
+  margin-top: -2px;
+  border-bottom: 1.75px solid var(--o-on-accent);
+  border-left: 1.75px solid var(--o-on-accent);
+  transform: rotate(-45deg) scale(0.6);
+}
+:where(.ordin-shell, dialog, [role='dialog'])
+  input:where([type='checkbox']:indeterminate)::after {
+  width: 8px;
+  height: 0;
+  margin-top: 0;
+  border-left: 0;
+  transform: none;
+}
+:where(.ordin-shell, dialog, [role='dialog'])
+  input:where([type='radio'])::after {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--o-on-accent);
+  transform: scale(0.4);
+}
+:where(.ordin-shell, dialog, [role='dialog'])
+  input:where([type='checkbox'], [type='radio']):where(:hover:not(:disabled)) {
+  border-color: var(--o-n-400);
+}
+:where(.ordin-shell, dialog, [role='dialog'])
+  input:where([type='checkbox'], [type='radio']):where(
+    :checked,
+    [type='checkbox']:indeterminate
+  ) {
+  border-color: var(--o-accent);
+  background-color: var(--o-accent);
+}
+:where(.ordin-shell, dialog, [role='dialog'])
+  input:where([type='checkbox'], [type='radio']):where(
+    :checked,
+    [type='checkbox']:indeterminate
+  )::after {
+  opacity: 1;
+  transform: rotate(-45deg) scale(1);
+}
+:where(.ordin-shell, dialog, [role='dialog'])
+  input:where([type='checkbox']:indeterminate, [type='radio']:checked)::after {
+  transform: none;
+}
+:where(.ordin-shell, dialog, [role='dialog'])
+  input:where([type='checkbox'], [type='radio']):where(:focus-visible) {
+  outline: 2px solid var(--o-focus);
+  outline-offset: 2px;
+}
+:where(.ordin-shell, dialog, [role='dialog'])
+  input:where([type='checkbox'], [type='radio']):where(:disabled) {
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* ---------- Shared popups (AFFiNE Modal, Menu, Tooltip via Radix) ---------- */
+body > div > [role='dialog'][data-state='open'],
+body
+  > div
+  [role='dialog'][data-state='open']:not(dialog):not([data-modal='false']) {
+  border: 1px solid var(--o-line);
+  border-radius: var(--o-radius-lg) !important;
+  box-shadow: var(--o-shadow-3) !important;
+  color: var(--o-ink);
+  animation: o-pop-in var(--o-dur) var(--o-ease-out);
+}
+[role='menu'][data-state='open'],
+[role='listbox'][data-state='open'] {
+  border: 1px solid var(--o-line);
+  border-radius: var(--o-radius-md) !important;
+  box-shadow: var(--o-shadow-2) !important;
+  background: var(--o-surface-raised) !important;
+  padding: 4px !important;
+  animation: o-pop-in var(--o-dur-fast) var(--o-ease-out);
+}
+[role='menu'] [role^='menuitem'] {
+  min-height: var(--o-control-sm);
+  font-size: var(--o-text-ui);
+  transition: background-color var(--o-dur-fast);
+  border-radius: var(--o-radius-sm) !important;
+  font-size: var(--o-text-ui);
+}
+[role='tooltip'] {
+  line-height: 1.4;
+  max-width: min(38ch, 90vw);
+  text-wrap: pretty;
+  font: 500 var(--o-text-label) / 1.35 var(--o-font-ui);
+}
+
+/* ---------- Buttons ----------
+ * Compact, square-shouldered controls (8 px corners) with sentence-case
+ * Geist labels. Primary is solid charcoal; secondary is a hairline on a
+ * raised surface. Disabled buttons fall back to a quiet outline instead of
+ * a washed-out fill. */
+.o-btn {
+  --btn-bg: var(--o-surface-raised);
+  --btn-fg: var(--o-ink);
+  --btn-border: var(--o-control-border);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: var(--o-control-md);
+  padding: 0 9px;
+  border: 1px solid var(--btn-border);
+  border-radius: var(--o-radius-control);
+  background: var(--btn-bg);
+  box-shadow: none;
+  color: var(--btn-fg);
+  font: 500 var(--o-text-ui) / 1 var(--o-font-ui);
+  letter-spacing: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--o-dur-fast) var(--o-ease-out),
+    border-color var(--o-dur-fast) var(--o-ease-out),
+    color var(--o-dur-fast) var(--o-ease-out);
+}
+.o-btn:hover {
+  border-color: var(--o-n-400);
+  background: color-mix(in srgb, var(--btn-bg) 94%, var(--o-ink));
+}
+.o-btn:active {
+  background: color-mix(in srgb, var(--btn-bg) 89%, var(--o-ink));
+}
+.o-btn svg {
+  width: 15px;
+  height: 15px;
+  color: currentColor;
+  opacity: 0.85;
+}
+.o-btn[data-variant='primary'] {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 14%),
+    0 1px 2px rgb(0 0 0 / 8%);
+  --btn-bg: var(--o-accent);
+  --btn-fg: var(--o-on-accent);
+  --btn-border: var(--o-accent);
+}
+.o-btn[data-variant='primary']:hover {
+  border-color: var(--o-accent-hover);
+  background: var(--o-accent-hover);
+}
+.o-btn[data-variant='primary']:active {
+  background: var(--o-accent-press);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 10%);
+}
+.o-btn[data-variant='ghost'] {
+  --btn-bg: transparent;
+  --btn-border: transparent;
+  --btn-fg: var(--o-ink-2);
+}
+.o-btn[data-variant='ghost']:hover {
+  border-color: transparent;
+  background: var(--o-hover);
+  color: var(--o-ink);
+}
+/* Removing or replacing something is an ordinary action: the confirm step
+ * carries the meaning, so it looks like any primary button, never red. */
+.o-btn[data-variant='danger'] {
+  --btn-bg: var(--o-accent);
+  --btn-fg: var(--o-on-accent);
+  --btn-border: var(--o-accent);
+}
+.o-btn[data-variant='danger']:hover {
+  border-color: var(--o-accent-hover);
+  background: var(--o-accent-hover);
+}
+.o-btn[data-variant='danger']:active {
+  background: var(--o-accent-press);
+}
+.o-btn:disabled,
+.o-btn:disabled:hover {
+  border-color: var(--o-line);
+  background: transparent;
+  color: var(--o-disabled);
+  cursor: default;
+}
+.o-btn:is([data-variant='primary'], [data-variant='danger']):disabled,
+.o-btn:is([data-variant='primary'], [data-variant='danger']):disabled:hover {
+  border-color: transparent;
+  background: var(--o-press);
+}
+.o-btn[data-variant='ghost']:disabled {
+  border-color: transparent;
+}
+.o-btn[data-size='sm'] {
+  height: var(--o-control-sm);
+  padding: 0 8px;
+  border-radius: var(--o-radius-sm);
+  font-size: var(--o-text-label);
+}
+.o-btn kbd,
+.o-btn .o-kbd {
+  margin-left: 2px;
+  margin-right: -4px;
+  height: 16px;
+  min-width: 16px;
+  font-size: 10px;
+  border-bottom-width: 1px;
+}
+.o-btn[data-variant='primary'] kbd {
+  border-color: currentColor;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  opacity: 0.65;
+}
+.o-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--o-control-sm);
+  height: var(--o-control-sm);
+  padding: 0;
+  border: 0;
+  border-radius: var(--o-radius-sm);
+  background: transparent;
+  color: var(--o-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--o-dur-fast) var(--o-ease-out),
+    color var(--o-dur-fast) var(--o-ease-out);
+}
+.o-icon-btn:hover {
+  background: var(--o-hover);
+  color: var(--o-ink);
+}
+.o-icon-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* AFFiNE <Button> (used across feature screens): same craft as .o-btn. */
+:where(.ordin-shell, [role='dialog'], dialog)
+  button[data-variant][data-size]:not(.o-btn) {
+  border-radius: var(--o-radius-control);
+  box-shadow: none;
+  font-family: var(--o-font-ui);
+  font-weight: 500;
+  letter-spacing: 0;
+  transition:
+    background-color var(--o-dur-fast) var(--o-ease-out),
+    border-color var(--o-dur-fast) var(--o-ease-out);
+}
+:where(.ordin-shell, [role='dialog'], dialog)
+  button[data-variant='secondary'][data-size]:not(.o-btn) {
+  border: 1px solid var(--o-control-border);
+  background: var(--o-surface-raised);
+}
+:where(.ordin-shell, [role='dialog'], dialog)
+  button[data-variant='secondary'][data-size]:not(.o-btn):hover {
+  border-color: var(--o-n-400);
+}
+:where(.ordin-shell, [role='dialog'], dialog)
+  button[data-variant='primary'][data-size]:not(.o-btn) {
+  border-color: var(--o-accent);
+  background-image: none;
+}
+:where(.ordin-shell, [role='dialog'], dialog)
+  button[data-variant][data-size]:not(.o-btn):disabled {
+  border: 1px solid var(--o-line);
+  background: transparent;
+  color: var(--o-disabled);
+}
+:where(.ordin-shell, [role='dialog'], dialog)
+  button:is([data-variant='primary'], [data-variant='error'])[data-size]:not(
+    .o-btn
+  ):disabled {
+  border-color: transparent;
+  background: var(--o-press);
+}
+:where(.ordin-shell, [role='dialog'], dialog)
+  button[data-variant='plain'][data-size]:not(.o-btn) {
+  color: var(--o-ink-2);
+}
+:where(.ordin-shell, [role='dialog'], dialog)
+  button[data-variant][data-size]:not(.o-btn):focus-visible {
+  outline: 2px solid var(--o-focus);
+  outline-offset: 1px;
+}
+:where(.ordin-shell, [role='dialog'], dialog)
+  button[data-variant][data-size]:not(.o-btn)
+  svg {
+  opacity: 0.9;
+}
+
+/* ---------- Status tags ----------
+ * Small square-cornered labels: tone carries the meaning together with the
+ * words, so there is no leading dot. */
+.o-pill {
+  --pill-fg: var(--o-ink-2);
+  --pill-bg: var(--o-hover);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  min-height: 20px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--o-radius-tag);
+  background: var(--pill-bg);
+  color: var(--pill-fg);
+  font: 500 var(--o-text-caption) / 1.5 var(--o-font-ui);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.o-pill svg {
+  width: 12px;
+  height: 12px;
+}
+.o-pill[data-tone='success'] {
+  --pill-fg: var(--o-success);
+  --pill-bg: var(--o-success-soft);
+}
+.o-pill[data-tone='warning'] {
+  --pill-fg: var(--o-warning);
+  --pill-bg: var(--o-warning-soft);
+}
+.o-pill[data-tone='danger'] {
+  --pill-fg: var(--o-danger);
+  --pill-bg: var(--o-danger-soft);
+}
+.o-pill[data-tone='info'] {
+  --pill-fg: var(--o-info);
+  --pill-bg: var(--o-info-soft);
+}
+.o-pill[data-tone='accent'] {
+  --pill-fg: var(--o-ink);
+  --pill-bg: var(--o-accent-soft);
+}
+
+/* ---------- Surfaces ---------- */
+.o-card {
+  border: 1px solid var(--o-line);
+  border-radius: var(--o-radius-lg);
+  background: var(--o-surface-raised);
+  box-shadow: none;
+}
+.o-section-label {
+  margin: 0 0 var(--o-space-2);
+  color: var(--o-subtle);
+  font: 500 var(--o-text-caption) / 1.4 var(--o-font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.o-callout {
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--o-line);
+  border-radius: var(--o-radius-md);
+  background: var(--o-surface-sunken);
+  color: var(--o-ink-2);
+  font-size: var(--o-text-ui);
+  line-height: var(--o-leading-ui);
+}
+.o-callout[data-tone='warning'] {
+  border-color: var(--o-warning-line);
+  background: var(--o-warning-soft);
+  color: var(--o-warning);
+}
+.o-callout[data-tone='danger'] {
+  border-color: var(--o-danger-line);
+  background: var(--o-danger-soft);
+  color: var(--o-danger);
+}
+.o-callout[data-tone='info'] {
+  border-color: var(--o-info-line);
+  background: var(--o-info-soft);
+  color: var(--o-info);
+}
+
+/* ---------- Waiting states ---------- */
+.o-skeleton {
+  display: block;
+  height: 12px;
+  border-radius: var(--o-radius-xs);
+  background: linear-gradient(
+      105deg,
+      transparent 0%,
+      color-mix(in srgb, var(--o-surface) 70%, transparent) 50%,
+      transparent 100%
+    )
+    var(--o-accent-soft-2);
+  background-size: 200% 100%;
+  animation: o-shimmer 1.75s linear infinite;
+}
+.o-spinner {
+  display: inline-block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: o-spin 0.7s linear infinite;
+}
+.o-dots {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+.o-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.35;
+  animation: o-dot 1.2s var(--o-ease-in-out) infinite;
+}
+.o-dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.o-dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.o-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes o-shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+@keyframes o-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes o-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 0.9;
+    transform: translateY(-2px);
+  }
+}
+@keyframes o-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes o-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes o-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+}
+@keyframes o-slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.ordin-shell, dialog, [role='dialog'], .ordin-presentation) *,
+  :where(.ordin-shell, dialog, [role='dialog'], .ordin-presentation) *::before,
+  :where(.ordin-shell, dialog, [role='dialog'], .ordin-presentation) *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,103 @@
+/* Keep a lengthy selection from pushing the prompt off the screen. */
+.ordin-assistant-composer > .ordin-assistant-files {
+  max-height: min(22dvh, 180px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.oq-files {
+  margin: 0 var(--o-space-1) var(--o-space-2) 0;
+  color: var(--o-ink);
+  font: 400 var(--o-text-label)/1.4 var(--o-font-ui);
+  container-type: inline-size;
+}
+.oq-summary,
+.oq-files li,
+.oq-file {
+  display: flex;
+  align-items: center;
+  gap: var(--o-space-2);
+}
+.oq-summary {
+  justify-content: space-between;
+  font-weight: 550;
+}
+.oq-files ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  max-height: min(23dvh, 185px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.oq-files li {
+  padding-block: var(--o-space-1);
+  column-gap: var(--o-space-3);
+  row-gap: var(--o-space-1);
+  flex-wrap: wrap;
+}
+.oq-file {
+  flex: 1;
+  min-width: 0;
+  gap: var(--o-space-2);
+}
+.oq-file span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.oq-file small,
+.oq-files [role='alert'] {
+  color: var(--o-muted);
+  font-size: var(--o-text-caption);
+}
+.oq-file small {
+  flex: none;
+}
+.oq-file small + small {
+  margin-left: auto;
+}
+.oq-files progress,
+.oq-files [role='alert'] {
+  flex-basis: 100%;
+}
+.oq-files progress {
+  appearance: none;
+  height: 2px;
+  border: 0;
+  border-radius: var(--o-radius-control);
+  overflow: hidden;
+}
+.oq-files progress::-webkit-progress-bar {
+  background: var(--o-line);
+}
+.oq-files progress::-webkit-progress-value {
+  background: var(--o-brand);
+}
+.oq-files progress:indeterminate::-webkit-progress-bar {
+  background: linear-gradient(
+      90deg,
+      var(--o-line),
+      var(--o-brand),
+      var(--o-line)
+    )
+    0 0 / 200% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .oq-files progress:indeterminate::-webkit-progress-bar {
+    animation: oq-reading 1.2s ease-in-out infinite alternate;
+  }
+}
+@keyframes oq-reading {
+  to {
+    background-position: 100% 0;
+  }
+}
+@container (width < 420px) {
+  .oq-file {
+    flex-basis: 100%;
+    flex-wrap: wrap;
+  }
+  .oq-file span {
+    max-width: 70%;
+  }
+}

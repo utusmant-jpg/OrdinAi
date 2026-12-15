@@ -1,0 +1,705 @@
+/*
+ * Review suite: shared surface for the defense review worksheet, witness
+ * casebook, hearing binder, client and team page and the tabular grid.
+ * Every rule is scoped under `.ordin-rs` (the page roots) or an `ordin-rs-*`
+ * class so it never leaks into other screens. Tokens only.
+ */
+
+/* Dense review surfaces get a wider canvas than reading pages. */
+.ordin-sections:has(.ordin-rs) {
+  width: min(100%, 1160px);
+}
+.ordin-sections:has(.ordin-tabular-grid) {
+  width: min(100%, 1600px);
+}
+
+.ordin-rs {
+  min-width: 0;
+  color: var(--o-ink);
+  font-size: var(--o-text-ui);
+  line-height: 1.5;
+}
+.ordin-rs svg {
+  flex: none;
+}
+:where(.ordin-rs) :where(h2, h3, h4, p, dl, dd, ol, ul) {
+  margin: 0;
+}
+.ordin-rs [data-tnum],
+.ordin-rs time {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Pills with icons ---------- */
+.ordin-rs-pill.o-pill[data-icon]::before {
+  display: none;
+}
+.ordin-rs-pill.o-pill {
+  gap: 4px;
+  height: auto;
+  min-height: 21px;
+  padding: 1px 6px;
+  border-radius: var(--o-radius-xs);
+  font-size: var(--o-text-caption);
+  font-weight: 500;
+}
+.ordin-rs-pill svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 1.8;
+}
+.ordin-rs-pill.ordin-rs-private-pill {
+  --pill-fg: var(--o-ink-2);
+  --pill-bg: var(--o-surface);
+  --pill-line: var(--o-line-strong);
+}
+
+/*
+ * ---------- The citation chip ----------
+ * One design everywhere a line points at a file: icon, file name, and the
+ * page or time behind a fine divider. It is a real button, sized to be easy
+ * to hit, and opens that page or moment in the viewer on the right.
+ */
+.ordin-cite {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 25px;
+  padding: 0 0 0 6px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: var(--o-radius-xs);
+  background: var(--o-slate-soft);
+  color: var(--o-ink);
+  font: 500 var(--o-text-caption) / 1.2 var(--o-font-ui);
+  text-align: start;
+  vertical-align: middle;
+  transition:
+    background-color var(--o-dur-fast) var(--o-ease-out),
+    border-color var(--o-dur-fast) var(--o-ease-out);
+}
+button.ordin-cite {
+  cursor: pointer;
+}
+button.ordin-cite:hover {
+  border-color: var(--o-line-strong);
+  background: var(--o-accent-soft);
+}
+button.ordin-cite:active {
+  background: var(--o-accent-soft-2);
+}
+button.ordin-cite:focus-visible {
+  outline: 2px solid var(--o-focus);
+  outline-offset: 2px;
+}
+.ordin-cite > svg,
+.ordin-cite .ordin-rs-glyph {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--o-subtle);
+}
+.ordin-cite-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ordin-cite-file {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--o-muted);
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ordin-cite > :last-child:not(.ordin-cite-loc) {
+  padding-inline-end: 7px;
+}
+.ordin-cite-loc {
+  display: inline-flex;
+  align-items: center;
+  align-self: stretch;
+  flex: none;
+  padding: 0 6px;
+  border-inline-start: 1px solid var(--o-line);
+  background: transparent;
+  color: var(--o-ink);
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+button.ordin-cite:hover .ordin-cite-loc {
+  background: var(--o-accent-soft-2);
+}
+.ordin-cite-problem {
+  flex: none;
+  color: var(--o-danger);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.ordin-cite[data-static] {
+  border-style: dashed;
+  background: transparent;
+  color: var(--o-muted);
+}
+.ordin-cite[data-static] .ordin-cite-loc {
+  background: transparent;
+  color: var(--o-muted);
+  font-weight: 500;
+}
+.ordin-cite[data-problem] {
+  border-color: var(--o-danger-line);
+  background: var(--o-danger-soft);
+}
+.ordin-cite[data-problem] > svg {
+  color: var(--o-danger);
+}
+/* A row of chips under a line of text. */
+.ordin-cites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 100%;
+}
+.ordin-cites > li {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* ---------- Section heads ---------- */
+.ordin-rs-section {
+  margin-top: 20px;
+  min-width: 0;
+}
+.ordin-rs-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-bottom: 10px;
+}
+.ordin-rs-head-text {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+.ordin-rs .ordin-rs-head :is(h2, h3) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--o-ink);
+  font: 600 var(--o-text-h3) / 1.3 var(--o-font-ui);
+  letter-spacing: -0.01em;
+}
+.ordin-rs-head-icon {
+  display: none;
+}
+.ordin-rs .ordin-rs-head-text p {
+  max-width: 68ch;
+  color: var(--o-muted);
+  font-size: var(--o-text-ui);
+  line-height: 1.5;
+}
+.ordin-rs-head-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ordin-rs-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: var(--o-radius-xs);
+  background: var(--o-hover);
+  color: var(--o-muted);
+  font: 600 var(--o-text-caption) / 1 var(--o-font-ui);
+  font-variant-numeric: tabular-nums;
+}
+.ordin-rs .ordin-rs-fineprint {
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+  line-height: 1.5;
+}
+.ordin-rs .ordin-rs-quiet {
+  color: var(--o-muted);
+  font-size: var(--o-text-ui);
+}
+.ordin-rs .ordin-rs-hint {
+  color: var(--o-muted);
+  font-size: var(--o-text-ui);
+}
+.ordin-rs .ordin-rs-hint strong {
+  color: var(--o-ink-2);
+  font-weight: 600;
+}
+.ordin-rs .ordin-rs-note {
+  max-width: 72ch;
+  color: var(--o-muted);
+  font-size: var(--o-text-ui);
+  line-height: 1.5;
+}
+
+/* ---------- Alerts, callouts and the inline toast ---------- */
+.ordin-rs .ordin-rs-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 8px 10px;
+  border-radius: var(--o-radius-control);
+  background: var(--o-danger-soft);
+  color: var(--o-danger);
+  font-size: var(--o-text-ui);
+  line-height: 1.45;
+}
+.ordin-rs-alert svg {
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+}
+.ordin-rs .ordin-rs-callout {
+  padding: 8px 10px;
+  border-radius: var(--o-radius-control);
+  background: var(--o-info-soft);
+  color: var(--o-info);
+  font-size: var(--o-text-ui);
+  line-height: 1.45;
+}
+.ordin-rs .ordin-rs-toast {
+  position: sticky;
+  bottom: 20px;
+  z-index: 6;
+  width: fit-content;
+  max-width: min(560px, 100%);
+  margin: 20px 0 0 auto;
+  padding: 8px 12px;
+  border-radius: var(--o-radius-md);
+  background: var(--o-n-900);
+  box-shadow: var(--o-shadow-3);
+  color: var(--o-n-50);
+  font-size: var(--o-text-ui);
+  font-weight: 500;
+  animation: o-rise-in var(--o-dur) var(--o-ease-out);
+}
+:root[data-theme='dark'] .ordin-rs .ordin-rs-toast {
+  background: var(--o-surface-raised);
+  box-shadow:
+    var(--o-shadow-3),
+    inset 0 0 0 1px var(--o-line-strong);
+  color: var(--o-ink);
+}
+
+/* ---------- Empty states ---------- */
+.ordin-rs-empty {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 28px 16px;
+  text-align: center;
+  border-top: 1px solid var(--o-line);
+}
+.ordin-rs-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 4px;
+  border-radius: var(--o-radius-control);
+  background: var(--o-slate-soft);
+  color: var(--o-ink-2);
+}
+.ordin-rs-empty-icon svg {
+  width: 19px;
+  height: 19px;
+}
+.ordin-rs-empty strong {
+  color: var(--o-ink);
+  font-size: var(--o-text-h3);
+  font-weight: 600;
+}
+.ordin-rs .ordin-rs-empty p {
+  max-width: 50ch;
+  color: var(--o-muted);
+  font-size: var(--o-text-ui);
+  line-height: 1.5;
+}
+.ordin-rs-empty .o-btn {
+  margin-top: 8px;
+}
+
+/* ---------- Toolbars: search, segmented filter, inline field ---------- */
+.ordin-rs-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-bottom: 14px;
+}
+.ordin-rs .ordin-rs-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 220px;
+  max-width: 320px;
+  margin: 0;
+}
+.ordin-rs-search > svg {
+  position: absolute;
+  inset-inline-start: 12px;
+  width: 16px;
+  height: 16px;
+  color: var(--o-subtle);
+  pointer-events: none;
+}
+.ordin-rs .ordin-rs-search input {
+  padding-inline-start: 36px;
+}
+.ordin-rs .ordin-rs-inline-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--o-muted);
+  font-size: var(--o-text-ui);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.ordin-rs .ordin-rs-inline-field input {
+  width: auto;
+}
+.ordin-rs-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--o-radius-control);
+  background: var(--o-surface-sunken);
+}
+.ordin-rs-segmented button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--o-radius-xs);
+  background: transparent;
+  color: var(--o-muted);
+  font: 500 var(--o-text-label) / 1 var(--o-font-ui);
+  cursor: pointer;
+  transition:
+    background-color var(--o-dur-fast) var(--o-ease-out),
+    color var(--o-dur-fast) var(--o-ease-out);
+}
+.ordin-rs-segmented button:hover {
+  background: var(--o-hover);
+  color: var(--o-ink);
+}
+.ordin-rs-segmented button[aria-pressed='true'] {
+  background: var(--o-surface-raised);
+  box-shadow:
+    0 0 0 1px var(--o-line-strong),
+    0 1px 2px rgb(35 35 35 / 8%);
+  color: var(--o-ink);
+  font-weight: 600;
+}
+.ordin-rs-segmented button .ordin-rs-count {
+  min-width: 20px;
+  height: 20px;
+}
+.ordin-rs-segmented button[aria-pressed='true'] .ordin-rs-count {
+  background: var(--o-accent);
+  color: var(--o-on-accent);
+}
+
+/* ---------- Form controls inside review surfaces ---------- */
+.ordin-rs
+  :where(
+    input:not([type='checkbox'], [type='radio'], [type='file']),
+    select,
+    textarea
+  ) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--o-control-md);
+  padding: 8px 12px;
+  border: 1px solid var(--o-control-border);
+  border-radius: var(--o-radius-control);
+  background: var(--o-surface-raised);
+  color: var(--o-ink);
+  font: 400 var(--o-text-ui) / 1.45 var(--o-font-ui);
+  transition:
+    border-color var(--o-dur-fast) var(--o-ease-out),
+    box-shadow var(--o-dur-fast) var(--o-ease-out);
+}
+.ordin-rs :where(input:not([type='checkbox'], [type='radio']), select) {
+  height: var(--o-control-md);
+  padding-block: 0;
+}
+.ordin-rs :is(input, select, textarea)::placeholder {
+  color: var(--o-placeholder);
+}
+.ordin-rs :is(input, select, textarea):hover:not(:disabled, :focus) {
+  border-color: var(--o-n-400);
+}
+.ordin-rs :is(input, select, textarea):focus-visible,
+.ordin-rs :is(input, select, textarea):focus {
+  border-color: var(--o-focus);
+  outline: none;
+  box-shadow: var(--o-ring);
+}
+.ordin-rs :is(input, select, textarea):disabled {
+  background: var(--o-surface-sunken);
+  color: var(--o-disabled);
+  cursor: not-allowed;
+}
+.ordin-rs textarea {
+  resize: vertical;
+}
+.ordin-rs select {
+  appearance: none;
+  padding-inline-end: 28px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--o-muted) 50%),
+    linear-gradient(135deg, var(--o-muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 14px) 50%,
+    calc(100% - 10px) 50%;
+  background-size:
+    4px 4px,
+    4px 4px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.ordin-rs input[type='date'] {
+  font-variant-numeric: tabular-nums;
+}
+.ordin-rs input[type='date']::-webkit-calendar-picker-indicator {
+  opacity: 0.55;
+  cursor: pointer;
+}
+.ordin-rs input[type='search']::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+/* Checkboxes: drawn, not native. */
+.ordin-rs input[type='checkbox'] {
+  appearance: none;
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  border: 1.5px solid var(--o-control-border);
+  border-radius: var(--o-radius-xs);
+  background: var(--o-surface-raised);
+  cursor: pointer;
+  transition:
+    background-color var(--o-dur-fast) var(--o-ease-out),
+    border-color var(--o-dur-fast) var(--o-ease-out);
+}
+.ordin-rs input[type='checkbox']::after {
+  content: '';
+  width: 9px;
+  height: 5px;
+  margin-top: -3px;
+  border-bottom: 2px solid var(--o-on-accent);
+  border-left: 2px solid var(--o-on-accent);
+  opacity: 0;
+  transform: rotate(-45deg) scale(0.6);
+  transition:
+    opacity var(--o-dur-fast) var(--o-ease-out),
+    transform var(--o-dur-fast) var(--o-ease-spring);
+}
+.ordin-rs input[type='checkbox']:hover:not(:disabled) {
+  border-color: var(--o-n-400);
+}
+.ordin-rs input[type='checkbox']:checked {
+  border-color: var(--o-accent);
+  background: var(--o-accent);
+}
+.ordin-rs input[type='checkbox']:checked::after {
+  opacity: 1;
+  transform: rotate(-45deg) scale(1);
+}
+.ordin-rs input[type='checkbox']:focus-visible {
+  outline: 2px solid var(--o-focus);
+  outline-offset: 2px;
+}
+
+/* Disclosure summaries read as quiet controls. */
+.ordin-rs details:not(.ok-more) > summary {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 26px;
+  padding: 0 10px 0 4px;
+  border-radius: var(--o-radius-sm);
+  color: var(--o-ink-2);
+  font-size: var(--o-text-label);
+  font-weight: 500;
+  transition:
+    background-color var(--o-dur-fast) var(--o-ease-out),
+    color var(--o-dur-fast) var(--o-ease-out);
+  max-width: 100%;
+}
+.ordin-rs details:not(.ok-more) > summary:hover {
+  background: var(--o-hover);
+  color: var(--o-ink);
+}
+
+/* History lists read as a compact timeline. */
+.ordin-rs .ordin-rs-history ol,
+.ordin-rs .ordin-rs-timeline {
+  display: grid;
+  gap: 0;
+  margin: 6px 0 0 9px;
+  padding: 0;
+  list-style: none;
+  border-inline-start: 1px solid var(--o-line-strong);
+}
+.ordin-rs .ordin-rs-history li,
+.ordin-rs .ordin-rs-timeline > li {
+  position: relative;
+  padding: 4px 0 4px 16px;
+  color: var(--o-ink-2);
+  font-size: var(--o-text-ui);
+}
+.ordin-rs .ordin-rs-history li::before,
+.ordin-rs .ordin-rs-timeline > li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -4px;
+  top: 12px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--o-surface);
+  box-shadow: inset 0 0 0 1.5px var(--o-n-400);
+}
+.ordin-rs .ordin-rs-history li:last-child::before,
+.ordin-rs .ordin-rs-timeline > li:last-child::before {
+  background: var(--o-accent);
+  box-shadow: none;
+}
+.ordin-rs .ordin-rs-history time,
+.ordin-rs .ordin-rs-timeline time {
+  color: var(--o-muted);
+}
+
+/* Progress meter. */
+.ordin-rs-meter {
+  position: relative;
+  display: block;
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--o-radius-full);
+  background: var(--o-surface-sunken);
+  box-shadow: inset 0 0 0 1px var(--o-line);
+}
+.ordin-rs-meter::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--value, 0) * 100%);
+  border-radius: inherit;
+  background: var(--o-success);
+  transition: width var(--o-dur-slow) var(--o-ease-out);
+}
+
+/* ---------- Info tooltips ---------- */
+.ordin-rs-info {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+}
+.ordin-rs-info-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--o-radius-sm);
+  background: transparent;
+  color: var(--o-subtle);
+  cursor: help;
+  transition:
+    background-color var(--o-dur-fast) var(--o-ease-out),
+    color var(--o-dur-fast) var(--o-ease-out);
+}
+.ordin-rs-info-btn svg {
+  width: 18px;
+  height: 18px;
+}
+.ordin-rs-info-btn:hover,
+.ordin-rs-info-btn:focus-visible {
+  background: var(--o-hover);
+  color: var(--o-ink);
+}
+.ordin-rs-info-tip {
+  position: absolute;
+  inset-inline-start: -8px;
+  top: calc(100% + 6px);
+  z-index: 20;
+  width: max-content;
+  max-width: min(380px, 80vw);
+  padding: 12px 14px;
+  border-radius: var(--o-radius-md);
+  background: var(--o-surface-raised);
+  box-shadow:
+    var(--o-shadow-2),
+    0 0 0 1px var(--o-line);
+  color: var(--o-ink-2);
+  font: 400 var(--o-text-label) / 1.5 var(--o-font-ui);
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: normal;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-2px);
+  transition:
+    opacity var(--o-dur-fast) var(--o-ease-out),
+    transform var(--o-dur-fast) var(--o-ease-out),
+    visibility 0s linear var(--o-dur-fast);
+  pointer-events: none;
+}
+.ordin-rs-info[data-align='end'] .ordin-rs-info-tip {
+  inset-inline: auto -8px;
+}
+.ordin-rs-info:hover .ordin-rs-info-tip,
+.ordin-rs-info:focus-within .ordin-rs-info-tip {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+/* Shared SearchField (Input wrapper) inside review pages: keep the generic
+ * control styling off its inner input. */
+.ordin-rs .ordin-search-field > input {
+  height: 100%;
+  min-height: 0;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  font-size: var(--o-text-ui);
+}

@@ -1,0 +1,123 @@
+.ot-page {
+  max-width: 950px;
+  padding-top: 30px;
+  color: var(--o-ink);
+}
+.ot-page h2 {
+  margin: 0;
+  font: 600 16px/1.35 var(--o-font-ui);
+  letter-spacing: -0.02em;
+}
+.ot-page p {
+  margin: 0;
+  color: var(--o-muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.ot-page .ot-drop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 26px 24px;
+  background: var(--o-surface-raised);
+  border: 1px dashed var(--o-control-border);
+  border-radius: 14px;
+  margin: 17px 0 10px;
+  transition: background 0.16s;
+}
+.ot-drop[data-drag='true'] {
+  background: var(--o-accent-soft);
+  border-color: var(--o-accent);
+}
+.ot-drop > div {
+  flex: 1 1 360px;
+  max-width: 545px;
+}
+.ot-drop h2 {
+  margin-bottom: 5px;
+}
+.ot-page .ot-note {
+  font-size: 12.5px;
+}
+.ot-note button {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+}
+.ot-page .ot-heading {
+  flex-wrap: wrap;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 34px 0 0;
+  padding: 0 0 11px;
+  border-bottom: 1px solid var(--o-line);
+}
+.ot-heading button {
+  margin-left: auto;
+}
+.ot-heading span,
+.ot-info span {
+  font-size: 13px;
+  color: var(--o-muted);
+}
+.ot-page .ot-empty {
+  padding: 22px 0;
+}
+.ot-page ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ot-page li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--o-line);
+}
+.ot-info {
+  display: grid;
+  min-width: 0;
+  flex: 1 1 260px;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+.ot-info strong {
+  font-size: 14px;
+  font-weight: 550;
+}
+.ot-info progress {
+  display: block;
+  max-width: 345px;
+  width: 100%;
+  height: 6px;
+  accent-color: var(--o-accent);
+}
+.ot-info svg {
+  width: 15px;
+  height: 15px;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.ot-page [data-state='ready'] .ot-info span:first-of-type {
+  color: var(--o-success-ink, var(--o-muted));
+}
+.ot-page [role='alert'],
+.ot-page [data-state='failed'] .ot-info span:first-of-type {
+  color: var(--o-brand-ink);
+}
+.ot-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}

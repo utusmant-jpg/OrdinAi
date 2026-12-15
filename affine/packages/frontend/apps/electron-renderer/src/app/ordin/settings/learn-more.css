@@ -1,0 +1,59 @@
+/* "Learn more" disclosure: one click away, never a wall of grey prose. */
+.ordin-learn-more {
+  min-width: 0;
+  font-size: var(--o-text-label);
+  line-height: 1.5;
+}
+.ordin-learn-more > summary {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  border-radius: var(--o-radius-xs);
+  color: var(--o-accent-ink);
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--o-dur-fast) var(--o-ease-out);
+}
+.ordin-learn-more > summary::-webkit-details-marker {
+  display: none;
+}
+.ordin-learn-more > summary:hover {
+  color: var(--o-accent-hover);
+}
+.ordin-learn-more > summary:focus-visible {
+  outline: 2px solid var(--o-focus);
+  outline-offset: 2px;
+}
+.ordin-learn-more > summary::before {
+  content: '';
+  display: inline-block;
+  flex: none;
+  width: 5px;
+  height: 5px;
+  margin: 0 7px 1px 1px !important;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  opacity: 0.8;
+  transform: rotate(-45deg);
+  transition: transform var(--o-dur) var(--o-ease-out);
+}
+.ordin-learn-more[open] > summary::before {
+  transform: rotate(45deg);
+  margin-bottom: 3px !important;
+}
+.ordin-learn-more-body {
+  max-width: 64ch;
+  margin-top: 6px;
+  padding: 2px 0 2px var(--o-space-3);
+  border-left: 2px solid var(--o-line-strong);
+  color: var(--o-muted);
+  animation: o-fade-in var(--o-dur) var(--o-ease-out);
+}
+.ordin-learn-more-body p {
+  margin: 0;
+}
+.ordin-learn-more-body p + p {
+  margin-top: 4px;
+}

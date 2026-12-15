@@ -1,0 +1,115 @@
+.odi-phone-bar .odi-input {
+  flex: 1 1 130px;
+  min-width: 0;
+}
+.odi-phone-bar .odi-select {
+  max-width: min(185px, 100%);
+}
+.odi-phone-scroll {
+  overflow: auto;
+  min-height: 0;
+  flex: 1;
+  overscroll-behavior: contain;
+  padding: 0 16px 16px;
+  overflow-wrap: anywhere;
+}
+.odi-phone-scroll h4 {
+  text-align: center;
+  color: var(--o-ink);
+  font: 600 var(--o-text-ui)/1.5 var(--o-font-ui);
+  margin: 16px 0 2px;
+}
+.odi-message-date {
+  text-align: center;
+  color: var(--o-muted);
+  font-size: var(--o-text-caption);
+  margin: 0 0 10px;
+}
+.odi-message {
+  border-radius: 13px 13px 13px 4px;
+  background: var(--o-surface-sunken);
+  padding: 8px 13px;
+  margin: 9px auto 0 0;
+  max-width: min(86%, 580px);
+  width: fit-content;
+}
+.odi-message[data-reverse] {
+  border-radius: 13px 13px 4px 13px;
+  margin: 9px 0 0 auto;
+  background: color-mix(in srgb, var(--o-ink) 10%, var(--o-surface));
+}
+.odi-message header,
+.odi-message footer,
+.odi-phone-file {
+  color: var(--o-muted);
+  font-size: var(--o-text-caption);
+  line-height: 1.4;
+}
+.odi-message header,
+.odi-message footer {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  justify-content: space-between;
+}
+.odi-message header strong {
+  color: var(--o-ink);
+}
+.odi-message footer {
+  margin-top: 4px;
+}
+.odi-message footer summary,
+.odi-phone-link {
+  padding: 0;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  list-style: none;
+}
+.odi-phone-link {
+  color: inherit;
+  background: transparent;
+}
+.odi-message footer summary:hover,
+.odi-phone-link:hover {
+  text-decoration: underline;
+}
+.odi-message footer details[open] {
+  width: 100%;
+}
+.odi-message p {
+  white-space: pre-wrap;
+  margin: 3px 0 0;
+  font-size: var(--o-text-body);
+  line-height: 1.45;
+}
+.odi-message blockquote {
+  border-left: 2px solid var(--odi-hair-strong);
+  margin: 6px 0 4px;
+  padding: 0 0 0 8px;
+  color: var(--o-muted);
+  font-size: var(--o-text-caption);
+}
+.odi-message blockquote p {
+  font-size: var(--o-text-label);
+  margin: 0;
+}
+.odi-phone-file {
+  margin-top: 4px;
+}
+.odi-phone-end {
+  border-top: 1px solid var(--odi-hair);
+  border-bottom: 0;
+}
+
+/* Larger, calmer controls for people who rarely use a computer. */
+.odi-phone-bar .odi-input,
+.odi-phone-bar .odi-select {
+  height: var(--o-control-md);
+  font-size: var(--o-text-ui);
+}
+.odi-phone-link,
+.odi-message footer summary {
+  min-height: 28px;
+}

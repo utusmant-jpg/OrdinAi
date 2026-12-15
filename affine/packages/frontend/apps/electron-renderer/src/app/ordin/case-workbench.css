@@ -1,0 +1,512 @@
+.ordin-shell {
+  display: flex;
+  isolation: isolate;
+}
+.os-sidebar {
+  flex: 0 0 var(--os-nav-width, 264px);
+  width: var(--os-nav-width, 264px);
+  position: relative;
+  min-width: 0;
+  z-index: 2;
+}
+.os-compact .os-sidebar {
+  flex-basis: 58px;
+  width: 58px;
+}
+.ordin-shell[data-nav-right] .os-sidebar {
+  order: 2;
+}
+.os-workbench {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  margin: max(6px, env(titlebar-area-height, 0px)) 6px 6px 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--o-radius-xl);
+  background: var(--o-surface);
+}
+.ordin-shell[data-nav-right] .os-workbench {
+  margin: max(6px, env(titlebar-area-height, 0px)) 0 6px 6px;
+}
+/* With the sidebar on the right, its top sits under the caption buttons. */
+.ordin-shell[data-nav-right] .os-sidebar {
+  padding-top: env(titlebar-area-height, 0px);
+}
+.os-main {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  container-name: case-main;
+  container-type: inline-size;
+}
+.os-reader {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: var(--os-paper);
+  border-left: 1px solid var(--os-line);
+  z-index: 1;
+  box-sizing: border-box;
+}
+.os-reader[hidden],
+.os-reader-body[hidden] {
+  display: none;
+}
+.os-workbench[data-reader-left] .os-reader {
+  order: -1;
+  border-left: 0;
+  border-right: 1px solid var(--os-line);
+}
+.os-workbench[data-reader][data-overlay] .os-main {
+  visibility: hidden;
+}
+.os-workbench[data-reader][data-overlay] .os-reader {
+  position: absolute;
+  inset: 0;
+  border: 0;
+}
+/* ---------- The pane's top bar: which files are open, and Close ---------- */
+.os-reader-chrome {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  padding: 3px 6px;
+  background: var(--o-surface-sunken);
+  border-bottom: 1px solid var(--o-line);
+}
+.os-back {
+  flex: none;
+  margin-top: 1px;
+}
+.os-back svg {
+  width: 15px;
+  height: 15px;
+}
+/* Shown only while it has keyboard focus: with a mouse, the page the file
+   was opened from is still in view beside the pane. */
+.os-back-keys:not(:focus-visible) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* One open file sits beside Wider and Close. With more, the tabs take a
+   full row of their own so each name stays readable. */
+.os-open-count {
+  display: none;
+  flex: 1;
+  align-self: center;
+  min-width: 0;
+  padding-left: 4px;
+  color: var(--o-muted);
+  font: 600 var(--o-text-label) / 1.2 var(--o-font-ui);
+}
+.os-reader-chrome:has(.os-tab:nth-child(2)) {
+  flex-wrap: wrap;
+}
+.os-reader-chrome:has(.os-tab:nth-child(2)) > .os-open-count {
+  display: block;
+}
+.os-reader-chrome:has(.os-tab:nth-child(2)) > .os-open-files {
+  order: 3;
+  flex: 1 1 100%;
+}
+.os-reader-chrome:has(.os-tab:nth-child(2))
+  > :is(.os-back, .os-reader-actions) {
+  margin-top: 0;
+}
+.os-open-files {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 2px;
+  min-width: 0;
+  max-height: 130px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.os-tab {
+  position: relative;
+  display: flex;
+  flex: 1 1 176px;
+  min-width: 0;
+  max-width: min(100%, 320px);
+  border-radius: var(--o-radius-xs);
+  transition: background-color var(--o-dur-fast) var(--o-ease-out);
+}
+.os-tab:hover {
+  background: var(--o-hover);
+}
+.os-tab[data-selected] {
+  background: var(--o-surface);
+  box-shadow: inset 0 -2px var(--o-ink);
+}
+.os-open-files [role='tab'] {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 31px;
+  padding: 0 32px 0 8px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--o-muted);
+  font: 500 var(--o-text-label) / 1 var(--o-font-ui);
+  text-align: left;
+  cursor: pointer;
+}
+.os-open-files [role='tab'][aria-selected='true'] {
+  color: var(--o-ink);
+  font-weight: 600;
+}
+.os-open-files [role='tab'] svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+.os-open-files .os-tab-name {
+  overflow: hidden;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.os-open-files .os-tab-version {
+  flex: none;
+  padding: 3px 7px;
+  border-radius: var(--o-radius-tag);
+  background: var(--o-warning-soft);
+  color: var(--o-warning);
+  font: 600 var(--o-text-caption) / 1 var(--o-font-ui);
+  white-space: nowrap;
+}
+.os-open-files .os-tab-close {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--o-radius-sm);
+  background: transparent;
+  color: var(--o-muted);
+  cursor: pointer;
+}
+.os-open-files .os-tab-close svg {
+  width: 15px;
+  height: 15px;
+}
+.os-open-files .os-tab-close:hover {
+  background: var(--o-press);
+  color: var(--o-ink);
+}
+.os-open-files button:focus-visible {
+  outline-offset: -2px;
+}
+.os-reader-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 3px;
+  margin-top: 1px;
+}
+.os-reader-chrome .o-btn {
+  height: var(--o-control-sm);
+  background: transparent;
+  padding-inline: 7px;
+  border-color: transparent;
+  font-size: var(--o-text-label);
+}
+.os-reader-chrome .o-btn:hover:not(:disabled) {
+  background: var(--o-hover);
+}
+.os-reader-actions .o-btn svg {
+  width: 15px;
+  height: 15px;
+}
+.os-reader-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  flex: 1;
+  overflow: auto;
+  animation: o-fade-in var(--o-dur) var(--o-ease-out);
+}
+.os-reader-body > .odi-inspector {
+  flex: 1 0 min(9rem, 75%);
+  height: auto;
+}
+
+/* ---------- The text a citation relied on ---------- */
+.os-cite {
+  flex: none;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--o-line);
+  background: color-mix(in srgb, var(--o-highlight) 34%, var(--o-surface));
+  box-shadow: inset 4px 0 0 var(--o-highlight-strong);
+  color: var(--o-ink-2);
+  font-size: var(--o-text-ui);
+}
+.os-quote summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 18px;
+  color: var(--o-ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+.os-quote summary > svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--o-highlight-ink);
+}
+.os-quote summary::after {
+  content: 'Show the cited text';
+  margin-left: auto;
+  color: var(--o-ink-2);
+  font: 500 var(--o-text-label) / 1 var(--o-font-ui);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.os-quote[open] summary::after {
+  content: 'Hide';
+}
+.os-quote > :not(summary) {
+  margin: 0 18px 10px;
+}
+.os-quote blockquote {
+  max-height: 148px;
+  padding: 10px 14px;
+  overflow: auto;
+  border-radius: var(--o-radius-md);
+  background: var(--o-surface-raised);
+  color: var(--o-ink);
+  font: 400 var(--o-text-read) / 1.55 var(--o-font-doc);
+  white-space: pre-wrap;
+}
+.os-quote :is(p, ul) {
+  color: var(--o-ink-2);
+  font-size: var(--o-text-label);
+  line-height: 1.45;
+}
+.os-quote ul {
+  max-height: 6em;
+  padding-inline-start: 1.4em;
+  overflow: auto;
+}
+.os-cite-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 0 18px 12px;
+}
+.os-cite-foot p {
+  flex: 1 1 220px;
+  margin: 0;
+  color: var(--o-ink-2);
+  font-size: var(--o-text-label);
+  line-height: 1.45;
+}
+.os-cite-foot .o-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- The viewer, tucked away in a small window ---------- */
+.os-reopen-reader {
+  order: -1;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 18px;
+  border: 0;
+  border-bottom: 1px solid var(--o-line);
+  background: var(--o-accent-soft);
+  color: var(--o-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.os-reopen-reader:hover {
+  background: var(--o-accent-soft-2);
+}
+.os-reopen-reader > svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+.os-reopen-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.os-reopen-text strong {
+  font: 600 var(--o-text-ui) / 1.3 var(--o-font-ui);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.os-reopen-text small {
+  overflow: hidden;
+  color: var(--o-muted);
+  font: 400 var(--o-text-label) / 1.3 var(--o-font-ui);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.os-workbench[data-reader-minimized] {
+  flex-direction: column;
+}
+.os-workbench[data-reader-minimized] .os-main {
+  height: auto;
+  min-height: 0;
+}
+.os-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  z-index: 3;
+  cursor: col-resize;
+  touch-action: none;
+  outline: 0;
+}
+.os-divider-left {
+  left: -4px;
+}
+.os-divider-right {
+  right: -4px;
+}
+.os-divider::after {
+  content: '';
+  position: absolute;
+  inset: 0 3px;
+  background: transparent;
+}
+.os-divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  width: 4px;
+  height: 36px;
+  margin-top: -18px;
+  border-radius: 4px;
+  background: var(--o-line-strong);
+  opacity: 0;
+  transition: opacity var(--o-dur) var(--o-ease-out);
+}
+.os-divider:hover::before {
+  opacity: 1;
+}
+.os-divider:hover::after,
+.os-divider:focus-visible::after,
+.os-divider[data-dragging]::after {
+  background: var(--o-accent);
+  inset: 0 3.5px;
+}
+.os-reader :focus-visible {
+  outline: 2px solid var(--o-focus);
+  outline-offset: -2px;
+}
+@container case-main (max-width:630px) {
+  .ordin-sections {
+    padding: 20px 16px 36px;
+  }
+}
+@media (max-width: 800px) {
+  .ordin-shell:not(.os-compact) .os-sidebar {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: min(var(--os-nav-width), 84vw);
+  }
+  .ordin-shell[data-nav-right]:not(.os-compact) .os-sidebar {
+    inset: 0 0 0 auto;
+  }
+  .os-sidebar > .os-divider {
+    display: none;
+  }
+}
+
+/* ---------- Two files side by side ---------- */
+.os-reader-pair {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  flex-direction: column;
+}
+.os-reader-pair[data-split='across'] {
+  flex-direction: row;
+}
+.os-reader-body[data-compared] {
+  order: 1;
+}
+.os-reader-pair[data-split='across'] > [data-compared] {
+  border-inline-start: 2px solid var(--o-line-strong);
+}
+.os-reader-pair[data-split='down'] > [data-compared] {
+  border-top: 2px solid var(--o-line-strong);
+}
+.os-compare-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--o-line);
+  background: var(--o-surface);
+}
+.os-compare-picker {
+  display: flex;
+  flex: 1 1 260px;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--o-ink);
+  font: 600 var(--o-text-ui) / 1.2 var(--o-font-ui);
+  white-space: nowrap;
+}
+.os-compare-picker > select {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Collapse is animated. Pointer-driven resizing stays one-to-one. */
+  .os-sidebar:not(:has(.os-divider:active)) {
+    transition: flex-basis var(--o-dur) var(--o-ease-out);
+  }
+  .os-reader:not([hidden]) {
+    animation: os-dock-in var(--o-dur) var(--o-ease-out);
+  }
+  [data-reader-left] .os-reader {
+    --os-dock-from: -12px;
+  }
+}
+@keyframes os-dock-in {
+  from {
+    opacity: 0.4;
+    translate: var(--os-dock-from, 12px) 0;
+  }
+}

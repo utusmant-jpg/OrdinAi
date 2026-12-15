@@ -1,0 +1,321 @@
+.oloc {
+  display: grid;
+  container-type: inline-size;
+  gap: var(--o-space-3);
+  min-width: 0;
+}
+.oloc-line,
+.oloc-filter,
+.oloc-filter label,
+.oloc-title,
+.oloc-controls,
+.oloc-slider,
+.oloc-legend,
+.oloc-legend span {
+  display: flex;
+  align-items: center;
+  gap: var(--o-space-2);
+}
+.oloc-line,
+.oloc-title {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.oloc-filter {
+  gap: var(--o-space-4);
+  flex-wrap: wrap;
+}
+.oloc-filter select {
+  max-width: 210px;
+  width: auto;
+}
+.oloc-filter input,
+.oloc-slider input {
+  accent-color: var(--o-ink);
+}
+.oloc-filter label {
+  white-space: nowrap;
+}
+.oloc-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(210px, 27%);
+  border: 1px solid var(--o-line);
+  background: var(--o-surface-raised);
+  border-radius: var(--o-radius-lg);
+  overflow: hidden;
+  min-width: 0;
+}
+.oloc-grid {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  background: var(--o-surface-sunken);
+  padding: var(--o-space-6) 0 var(--o-space-10);
+}
+.oloc-grid svg {
+  width: 100%;
+  display: block;
+  max-height: 440px;
+}
+.oloc-grid line {
+  stroke: var(--o-line-strong);
+  stroke-dasharray: 3 4;
+}
+.oloc-grid text {
+  font: 500 13px var(--o-font-ui);
+  fill: var(--o-muted);
+  font-variant-numeric: tabular-nums;
+}
+.oloc-controls {
+  position: absolute;
+  top: var(--o-space-2);
+  right: var(--o-space-2);
+  z-index: 1;
+  gap: 0;
+  background: var(--o-surface-raised);
+  border-radius: var(--o-radius-control);
+  border: 1px solid var(--o-line);
+}
+.oloc-controls button,
+.oloc-slider button {
+  border: none;
+  background: transparent;
+  border-radius: var(--o-radius-control);
+  font: inherit;
+  color: var(--o-ink);
+  height: 28px;
+  min-width: 28px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.oloc-controls button:not(:nth-child(2)) {
+  font-size: 16px;
+}
+.oloc-controls button:nth-child(2) {
+  font-size: var(--o-text-caption);
+  color: var(--o-muted);
+  padding: 0 var(--o-space-1);
+}
+.oloc button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+.oloc button:not(:disabled):hover {
+  background: var(--o-hover);
+}
+.oloc button:focus-visible {
+  outline: 2px solid var(--o-focus);
+  outline-offset: -2px;
+}
+.oloc-range {
+  fill: var(--o-info-line);
+  fill-opacity: 0.35;
+  stroke: var(--o-muted);
+  stroke-opacity: 0.65;
+  stroke-dasharray: 6 3;
+}
+.oloc-marker {
+  cursor: pointer;
+  fill: var(--o-ink);
+  stroke: var(--o-surface-raised);
+  stroke-width: 3;
+}
+.oloc-marker:focus-visible {
+  outline: none;
+}
+.oloc-hit {
+  fill: transparent;
+  stroke: none;
+}
+.oloc-marker[aria-pressed='true'] {
+  fill: var(--o-brand);
+}
+.oloc-marker[aria-pressed='true'] .oloc-hit {
+  fill: var(--o-brand);
+  fill-opacity: 0.15;
+}
+.oloc-marker:hover .oloc-hit,
+.oloc-marker:focus-visible .oloc-hit {
+  stroke: var(--o-ink);
+  stroke-width: 2;
+}
+.oloc-marker .oloc-count {
+  font-size: 14px;
+  stroke: none;
+  fill: var(--o-ink);
+  font-weight: 600;
+}
+.oloc-pin {
+  pointer-events: none;
+  fill: var(--o-ink);
+  stroke: none;
+}
+.oloc-pin text {
+  fill: var(--o-surface-raised);
+  font-weight: 600;
+  font-size: 15px;
+}
+.oloc-legend {
+  position: absolute;
+  bottom: var(--o-space-3);
+  color: var(--o-muted);
+  font-size: var(--o-text-caption);
+  gap: var(--o-space-4);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.oloc-legend i {
+  width: 9px;
+  height: 9px;
+  background: var(--o-ink);
+  border-radius: 50%;
+}
+.oloc-legend span:nth-child(2) i {
+  transform: rotate(45deg);
+  border-radius: 0;
+  width: 7px;
+  height: 7px;
+}
+.oloc-legend span:nth-child(3) i {
+  border: 1px dashed var(--o-muted);
+  width: 13px;
+  height: 13px;
+  background: var(--o-info-line);
+}
+.oloc-list {
+  border-left: 1px solid var(--o-line);
+  padding: var(--o-space-2);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.oloc-title {
+  padding: var(--o-space-2) var(--o-space-2) var(--o-space-3);
+  font-weight: 600;
+  font-size: var(--o-text-label);
+}
+.oloc-title span,
+.oloc-list small {
+  color: var(--o-muted);
+  font-weight: 400;
+  font-size: var(--o-text-caption);
+}
+.oloc-list > button {
+  border: none;
+  background: transparent;
+  color: var(--o-ink);
+  font: 500 var(--o-text-body)/1.45 var(--o-font-ui);
+  cursor: pointer;
+  padding: var(--o-space-2);
+  display: grid;
+  min-width: 0;
+  text-align: left;
+  border-radius: var(--o-radius-control);
+  gap: 2px;
+}
+.oloc-list > button[aria-pressed='true'] {
+  background: var(--o-accent-soft);
+}
+.oloc-list > button span,
+.oloc-list small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.oloc-slider {
+  margin-top: auto;
+  padding-top: var(--o-space-2);
+  border-top: 1px solid var(--o-line);
+}
+.oloc-slider input {
+  min-width: 0;
+  width: 100%;
+  height: 6px;
+}
+.oloc-slider svg {
+  font-size: 17px;
+}
+.oloc-excerpt {
+  background: var(--o-surface-raised);
+  border: 1px solid var(--o-line);
+  border-radius: var(--o-radius-lg);
+  display: grid;
+  gap: var(--o-space-2);
+  padding: var(--o-space-4);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.oloc-excerpt code {
+  white-space: normal;
+}
+.oloc-excerpt .os-brain-cite {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+}
+.oloc-excerpt p {
+  color: var(--o-muted);
+}
+.oloc-source {
+  max-height: 6em;
+  overflow: auto;
+  padding-left: var(--o-space-3);
+  border-left: 2px solid var(--o-line-strong);
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+.oloc .oloc-hint,
+.oloc-info {
+  font-size: var(--o-text-label);
+  color: var(--o-muted);
+}
+.oloc-info summary {
+  cursor: pointer;
+}
+.oloc .oloc-info p {
+  margin-top: var(--o-space-2);
+}
+@container (max-width:720px) {
+  .oloc-split {
+    grid-template-columns: 1fr;
+  }
+  .oloc-grid {
+    padding-top: var(--o-space-10);
+    padding-bottom: var(--o-space-12);
+  }
+  .oloc-list {
+    border-left: none;
+    border-top: 1px solid var(--o-line);
+  }
+  .oloc-list > button {
+    padding: var(--o-space-1) var(--o-space-2);
+  }
+  .oloc-legend {
+    gap: var(--o-space-2);
+  }
+  .oloc-pin text {
+    font-size: 16px;
+  }
+}
+
+/* In the narrow reader, leave precise coordinates in the source card. */
+@container (max-width: 460px) {
+  .oloc-grid .oloc-axis text {
+    display: none;
+  }
+  .oloc-grid {
+    padding-bottom: calc(var(--o-space-12) + var(--o-space-2));
+  }
+  .oloc-legend {
+    padding: 0 var(--o-space-1);
+  }
+  .oloc-filter select {
+    max-width: 155px;
+  }
+  .oloc-pin {
+    display: none;
+  }
+}

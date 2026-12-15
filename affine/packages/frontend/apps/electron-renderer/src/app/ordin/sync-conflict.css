@@ -1,0 +1,37 @@
+.ordin-sync-conflict {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--o-warning-line, #b7791f);
+  border-radius: var(--o-radius-sm, 8px);
+  background: var(--o-warning-soft, rgba(183, 121, 31, 0.1));
+}
+.ordin-sync-conflict strong {
+  color: var(--o-ink);
+}
+.ordin-sync-conflict p {
+  margin: 0;
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+  line-height: 1.45;
+}
+.ordin-sync-conflict pre {
+  max-height: 12rem;
+  margin: 6px 0 0;
+  padding: 8px;
+  overflow: auto;
+  white-space: pre-wrap;
+  border: 1px solid var(--o-line);
+  border-radius: var(--o-radius-sm, 8px);
+  background: var(--o-surface);
+}
+.ordin-sync-conflict-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ordin-library-selection .ordin-sync-conflict {
+  flex: 1 0 100%;
+}

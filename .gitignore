@@ -1,0 +1,10 @@
+node_modules/
+out/
+artifacts/
+local-verification/
+*.log
+.env
+.env.local
+.env.*.local
+ordin-case.json
+Discovery/

@@ -1,0 +1,78 @@
+.ordin-rehearsal {
+  overflow: hidden;
+  border: 1px solid var(--o-line);
+  border-radius: var(--o-radius-control);
+}
+.ordin-hearing-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+.ordin-rehearsal .ordin-hearing-tools {
+  padding: 6px 10px;
+  font-size: var(--o-text-ui);
+}
+.ordin-rehearsal .ordin-hearing-tools span {
+  text-align: center;
+  flex: 1;
+  overflow-wrap: anywhere;
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+  font-variant-numeric: tabular-nums;
+}
+.ordin-rehearsal-stage {
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  min-height: 102px;
+  color: var(--o-stage-ink);
+  background: var(--o-stage);
+}
+.ordin-rehearsal-stage :is(video, img, .ordin-bounded-pdf .odi-page) {
+  width: auto;
+  max-width: 100%;
+  max-height: 46vh;
+  object-fit: contain;
+}
+.ordin-rehearsal-stage .ordin-presentation {
+  min-height: 0;
+}
+.ordin-rehearsal-stage audio {
+  width: min(100%, 520px);
+}
+.ordin-binder-exhibit:has(.ordin-hearing-edit) {
+  display: grid;
+  justify-items: start;
+  gap: 3px;
+}
+.ordin-hearing-edit {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.ordin-hearing-edit button {
+  padding: 3px 6px;
+  border: 0;
+  color: var(--o-muted);
+  background: transparent;
+  border-radius: var(--o-radius-sm);
+  font: 500 var(--o-text-caption) / 1.4 var(--o-font-ui);
+  cursor: pointer;
+  min-height: 26px;
+}
+.ordin-hearing-edit button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.ordin-hearing-edit button:enabled:hover {
+  color: var(--o-ink);
+  background: var(--o-hover);
+}
+.ordin-hearing-edit button:focus-visible {
+  outline: 2px solid var(--o-focus);
+}
+.ordin-binder-exhibits li[data-rehearsing='true'] {
+  background: var(--o-accent-soft);
+}

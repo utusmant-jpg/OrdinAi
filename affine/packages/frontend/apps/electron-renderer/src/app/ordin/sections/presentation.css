@@ -1,0 +1,229 @@
+/*
+ * Audience-window presentation. A quiet, high-contrast stage that shows only
+ * the approved page, frame or interval: no names, notes or navigation.
+ */
+.ordin-presentation {
+  --ordin-stage-hair: color-mix(in srgb, var(--o-stage-ink) 12%, transparent);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 100dvh;
+  padding: clamp(14px, 2.5vw, 28px);
+  background: var(--o-stage);
+  color: var(--o-stage-ink);
+  font-family: var(--o-font-ui);
+  color-scheme: dark;
+}
+.ordin-presentation p {
+  margin: 0;
+}
+.ordin-presentation-locator {
+  color: var(--o-stage-muted);
+  font: 600 var(--o-text-caption) / 1.4 var(--o-font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ordin-presentation .odi-view {
+  flex: 1;
+  min-height: 0;
+  background: transparent;
+}
+.ordin-approved-label {
+  align-self: center;
+  order: 2;
+  padding: 3px 10px;
+  border: 1px solid var(--ordin-stage-hair);
+  border-radius: var(--o-radius-tag);
+  color: var(--o-stage-muted);
+  font: 500 var(--o-text-label) / 1.4 var(--o-font-ui);
+  font-variant-numeric: tabular-nums;
+}
+.ordin-presentation-blank,
+.ordin-presentation-wait {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  color: var(--o-stage-muted);
+  font: 500 var(--o-text-h3) / 1.4 var(--o-font-ui);
+  text-align: center;
+}
+
+/* Approved PDF page: paper centred on the stage. */
+.ordin-bounded-pdf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.ordin-bounded-pdf .odi-page {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 120px);
+  border-radius: 2px;
+  background: var(--o-n-0);
+  box-shadow:
+    0 0 0 1px var(--ordin-stage-hair),
+    0 18px 48px color-mix(in srgb, var(--o-stage) 70%, transparent);
+}
+
+/* Approved video frame. */
+.ordin-bounded-still {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.ordin-bounded-still img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 120px);
+  object-fit: contain;
+  border-radius: var(--o-radius-md);
+  background: var(--o-stage-2);
+}
+
+/* Approved interval: picture, then one quiet control strip. */
+.ordin-bounded-media {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ordin-bounded-media .ordin-media-stage {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(140px, 30dvh, 280px);
+  overflow: hidden;
+  border: 1px solid var(--ordin-stage-hair);
+  border-radius: var(--o-radius-lg);
+  background: var(--o-stage-2);
+  color: var(--o-stage-ink);
+}
+.ordin-bounded-media .ordin-media-stage video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: calc(100dvh - 160px);
+  object-fit: contain;
+  background: var(--o-stage);
+}
+.ordin-audio-panel {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  color: var(--o-stage-ink);
+  font: 500 var(--o-text-h2) / 1.3 var(--o-font-ui);
+}
+.ordin-audio-glyph {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--o-stage-ink) 8%, transparent);
+  color: var(--o-stage-muted);
+}
+.ordin-audio-glyph svg {
+  width: 34px;
+  height: 34px;
+}
+.ordin-bounded-media .ordin-interval-controls {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 10px;
+  border: 1px solid var(--ordin-stage-hair);
+  border-radius: var(--o-radius-lg);
+  background: var(--o-stage-2);
+  color: var(--o-stage-ink);
+}
+.ordin-interval-play {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px 0 10px;
+  border: 1px solid var(--ordin-stage-hair);
+  border-radius: var(--o-radius-md);
+  background: color-mix(in srgb, var(--o-stage-ink) 8%, transparent);
+  color: var(--o-stage-ink);
+  font: 600 var(--o-text-ui) / 1 var(--o-font-ui);
+  cursor: pointer;
+}
+.ordin-interval-play svg {
+  width: 18px;
+  height: 18px;
+}
+.ordin-interval-play:hover {
+  background: color-mix(in srgb, var(--o-stage-ink) 14%, transparent);
+}
+.ordin-interval-play:focus-visible,
+.ordin-interval-seek input:focus-visible {
+  outline: 2px solid var(--o-stage-ink);
+  outline-offset: 2px;
+}
+.ordin-interval-seek {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+}
+.ordin-interval-seek input {
+  --ordin-seek: 0%;
+  flex: 1;
+  min-width: 0;
+  height: 18px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+}
+.ordin-interval-seek input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to right,
+    var(--o-stage-ink) var(--ordin-seek),
+    color-mix(in srgb, var(--o-stage-ink) 22%, transparent) var(--ordin-seek)
+  );
+}
+.ordin-interval-seek input::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--o-stage-ink);
+  appearance: none;
+}
+.ordin-interval-time {
+  flex: none;
+  color: var(--o-stage-muted);
+  font: 500 var(--o-text-label) / 1 var(--o-font-ui);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ordin-interval-ended {
+  flex: none;
+  padding: 3px 8px;
+  border-radius: var(--o-radius-tag);
+  background: color-mix(in srgb, var(--o-stage-ink) 10%, transparent);
+  color: var(--o-stage-ink);
+  font: 500 var(--o-text-caption) / 1.4 var(--o-font-ui);
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .ordin-bounded-media .ordin-interval-controls {
+    flex-wrap: wrap;
+  }
+  .ordin-interval-seek {
+    order: 3;
+    flex-basis: 100%;
+  }
+}

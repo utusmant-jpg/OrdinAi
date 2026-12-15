@@ -1,0 +1,376 @@
+/*
+ * Ordin design tokens ("Charcoal & Stone").
+ *
+ * The palette, type and shapes follow the Ordin website: a charcoal frame
+ * holding rounded off-white panels, stone and slate for secondary surfaces,
+ * compact controls, and Ordin red for actions, location and progress. Primary actions are charcoal, not a hue.
+ * Type is Geist for text and TikTok Sans (wide) for display headings.
+ *
+ * Every Ordin stylesheet reads colors, type, spacing, radii, elevation and
+ * motion from these custom properties. The AFFiNE theme variables used by the
+ * shared Button, Modal, Input and Menu components are remapped to the same
+ * tokens below, so those components follow the Ordin palette in both themes.
+ * See docs/redesign/TOKENS.md for roles and contrast checks.
+ */
+
+:root {
+  color-scheme: light;
+  /* Neutral ramp: off-white to charcoal (light). */
+  --o-n-0: #ffffff;
+  --o-n-50: #fafbfc;
+  --o-n-100: #f0f2f4;
+  --o-n-150: #e5e8e5;
+  --o-n-200: #d6d9d5;
+  --o-n-300: #bcc2c0;
+  --o-n-400: #8a908d;
+  --o-n-500: #636966;
+  --o-n-600: #535961;
+  --o-n-700: #444444;
+  --o-n-800: #2e2e2e;
+  --o-n-900: #232323;
+
+  /* The frame: the charcoal ground the panels sit on, and its text. */
+  --o-frame: #1e1f22;
+  --o-frame-marker: #ff604b;
+  --o-frame-raised: #292b2f;
+  --o-frame-ink: #f2f4f5;
+  --o-frame-ink-2: #d6d9d5;
+  --o-frame-muted: #adb3bd;
+  --o-frame-hover: rgb(242 244 245 / 7%);
+  --o-frame-press: rgb(242 244 245 / 12%);
+  --o-frame-line: rgb(242 244 245 / 11%);
+
+  /* Surfaces and text roles. */
+  --o-bg: #f0f2f4;
+  --o-surface: #fafbfc;
+  --o-surface-sunken: #f0f2f4;
+  --o-surface-raised: #ffffff;
+  --o-rail: #f0f2f4;
+  --o-hover: rgb(35 35 35 / 6%);
+  --o-press: rgb(35 35 35 / 10%);
+  --o-line: rgb(35 35 35 / 11%);
+  --o-line-strong: rgb(35 35 35 / 19%);
+  --o-control-border: rgb(35 38 45 / 17%);
+  --o-ink: #1d2025;
+  --o-ink-2: #41464e;
+  --o-muted: #535961;
+  --o-subtle: #626973;
+  --o-placeholder: #69717b;
+  --o-disabled: #a6aba8;
+
+  /* Action: charcoal buttons. 14.5:1 on-accent. */
+  --o-accent: #232323;
+  --o-accent-hover: #3a3a3a;
+  --o-accent-press: #111111;
+  --o-accent-ink: #232323;
+  --o-accent-soft: #e9ecf0;
+  --o-accent-soft-2: #d6d9d5;
+  --o-accent-vivid: #d0321f;
+  --o-on-accent: #f2f4f5;
+  --o-focus: #232323;
+  --o-selection: rgb(163 171 185 / 42%);
+
+  /* Ordin red: one mark per view. White on --o-brand is 5.0:1. */
+  --o-brand: #d0321f;
+  --o-brand-hover: #b52a19;
+  --o-brand-ink: #b02a18;
+  --o-brand-soft: #f6e3df;
+  --o-on-brand: #ffffff;
+  /* Slate: the website's cards and the reader's own messages. */
+  --o-slate: #a3abb9;
+  --o-slate-soft: #edf0f4;
+  --o-stone: #d6d9d5;
+
+  /* Semantic roles. Always paired with an icon or text, never color alone. */
+  --o-success: #2d6a47;
+  --o-success-soft: #e3ece5;
+  --o-success-line: #bcd2c3;
+  --o-warning: #7d5300;
+  --o-warning-icon: #a86f00;
+  --o-warning-soft: #f3ecdc;
+  --o-warning-line: #ddcb9f;
+  --o-danger: #b42318;
+  --o-danger-hover: #9b1d14;
+  --o-danger-fill: #b42318;
+  --o-danger-soft: #f6e3e0;
+  --o-danger-line: #e6bdb7;
+  --o-info: #3f4d63;
+  --o-info-soft: #e4e7ec;
+  --o-info-line: #c3c9d3;
+  --o-highlight: #f3e6a6;
+  --o-highlight-strong: #e9cc58;
+  --o-highlight-ink: #29251b;
+
+  /* Media stage stays dark in both themes. */
+  --o-stage: #161616;
+  --o-stage-2: #232323;
+  --o-stage-line: #3a3a3a;
+  --o-stage-ink: #f2f4f5;
+  --o-stage-muted: #adb3bd;
+
+  /* Typography: Geist for text, TikTok Sans (wide) for display. */
+  --o-font-ui:
+    Geist, 'Geist Fallback', 'Segoe UI Variable Text', 'Segoe UI', system-ui,
+    -apple-system, sans-serif;
+  --o-font-display:
+    'TikTok Sans', 'TikTok Sans Fallback', Geist, 'Segoe UI', system-ui,
+    sans-serif;
+  --o-font-doc: var(--o-font-ui);
+  --o-font-mono:
+    'IBM Plex Mono', 'Source Code Pro', ui-monospace, Consolas, monospace;
+  --o-text-caption: 11.5px;
+  --o-text-label: 12px;
+  --o-text-ui: 13px;
+  --o-text-body: 14px;
+  --o-text-read: 15px;
+  --o-text-doc: 17px;
+  --o-text-h3: 15px;
+  --o-text-h2: 17px;
+  --o-text-h1: 21px;
+  --o-text-display: 26px;
+  --o-leading-tight: 1.2;
+  --o-leading-ui: 1.45;
+  --o-leading-read: 1.6;
+
+  /* Spacing (4 px grid). */
+  --o-space-1: 4px;
+  --o-space-2: 8px;
+  --o-space-3: 12px;
+  --o-space-4: 16px;
+  --o-space-5: 20px;
+  --o-space-6: 24px;
+  --o-space-8: 32px;
+  --o-space-10: 40px;
+  --o-space-12: 48px;
+
+  /* Control sizes. */
+  --o-control-xs: 24px;
+  --o-control-sm: 27px;
+  --o-control-md: 30px;
+  --o-control-lg: 32px;
+
+  /* Tighter controls inside the softly rounded desktop frame. */
+  --o-radius-xs: 3px;
+  --o-radius-tag: 4px;
+  --o-radius-sm: 5px;
+  --o-radius-control: 5px;
+  --o-radius-md: 6px;
+  --o-radius-lg: 8px;
+  --o-radius-xl: 10px;
+  --o-radius-full: 999px;
+
+  /* Elevation for controls, the composer and floating panels. */
+  --o-shadow-1: 0 1px 2px rgb(16 22 30 / 7%);
+  --o-shadow-2: 0 0 0 1px rgb(35 35 35 / 10%), 0 14px 36px rgb(35 35 35 / 16%);
+  --o-shadow-3: 0 0 0 1px rgb(35 35 35 / 10%), 0 28px 70px rgb(20 20 20 / 28%);
+  --o-shadow-composer:
+    0 0 0 1px var(--o-control-border), 0 2px 5px rgb(24 31 43 / 4%),
+    0 8px 26px -10px rgb(24 31 43 / 13%);
+  --o-ring: 0 0 0 2px var(--o-surface), 0 0 0 4px var(--o-focus);
+  --o-scrim: rgb(23 23 23 / 55%);
+
+  /* Motion: the website's easing. */
+  --o-ease-out: cubic-bezier(0.3, 0.7, 0.2, 1);
+  --o-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --o-ease-spring: cubic-bezier(0.3, 0.7, 0.2, 1);
+  --o-dur-fast: 120ms;
+  --o-dur: 170ms;
+  --o-dur-slow: 240ms;
+
+  /* Layout. */
+  --o-sidebar-width: 264px;
+  --o-reading-width: 780px;
+  --o-page-width: 1080px;
+
+  /* AFFiNE theme bridge (v1). */
+  --affine-primary-color: var(--o-accent);
+  --affine-brand-color: var(--o-accent);
+  --affine-text-emphasis-color: var(--o-accent);
+  --affine-link-color: var(--o-accent);
+  --affine-text-primary-color: var(--o-ink);
+  --affine-text-secondary-color: var(--o-muted);
+  --affine-text-disable-color: var(--o-disabled);
+  --affine-placeholder-color: var(--o-placeholder);
+  --affine-icon-color: var(--o-muted);
+  --affine-border-color: var(--o-line);
+  --affine-divider-color: var(--o-line);
+  --affine-background-primary-color: var(--o-surface);
+  --affine-background-secondary-color: var(--o-rail);
+  --affine-background-tertiary-color: var(--o-surface-sunken);
+  --affine-background-overlay-panel-color: var(--o-surface-raised);
+  --affine-background-modal-color: var(--o-scrim);
+  --affine-hover-color: var(--o-hover);
+  --affine-hover-color-filled: var(--o-n-100);
+  --affine-error-color: var(--o-danger);
+  --affine-warning-color: var(--o-warning-icon);
+  --affine-success-color: var(--o-success);
+  --affine-background-error-color: var(--o-danger-soft);
+  --affine-background-warning-color: var(--o-warning-soft);
+  --affine-background-success-color: var(--o-success-soft);
+  --affine-font-family: var(--o-font-ui);
+  --affine-font-code-family: var(--o-font-mono);
+  --affine-menu-shadow: var(--o-shadow-2);
+  --affine-popover-shadow: var(--o-shadow-2);
+  --affine-shadow-1: var(--o-shadow-1);
+  --affine-shadow-2: var(--o-shadow-2);
+  --affine-shadow-3: var(--o-shadow-3);
+  --affine-text-highlight-yellow: var(--o-highlight);
+
+  /* AFFiNE theme bridge (v2). */
+  --affine-v2-button-primary: var(--o-accent);
+  --affine-v2-button-secondary: var(--o-surface);
+  /* Delete and remove confirms are ordinary actions: charcoal, not red. */
+  --affine-v2-button-error: var(--o-accent);
+  --affine-v2-button-success: var(--o-success);
+  --affine-v2-button-pureWhiteText: var(--o-on-accent);
+  --affine-v2-button-iconButtonSolid: var(--o-surface);
+  --affine-v2-button-disable: var(--o-n-150);
+  --affine-v2-text-primary: var(--o-ink);
+  --affine-v2-text-secondary: var(--o-muted);
+  --affine-v2-text-placeholder: var(--o-placeholder);
+  --affine-v2-text-disable: var(--o-disabled);
+  --affine-v2-text-link: var(--o-accent);
+  --affine-v2-icon-primary: var(--o-ink-2);
+  --affine-v2-icon-secondary: var(--o-muted);
+  --affine-v2-icon-disable: var(--o-disabled);
+  --affine-v2-icon-activated: var(--o-accent);
+  --affine-v2-layer-white: var(--o-surface);
+  --affine-v2-layer-background-primary: var(--o-surface);
+  --affine-v2-layer-background-secondary: var(--o-rail);
+  --affine-v2-layer-background-hoverOverlay: var(--o-hover);
+  --affine-v2-layer-background-overlayPanel: var(--o-surface-raised);
+  --affine-v2-layer-background-mobile-modal: var(--o-surface-raised);
+  --affine-v2-layer-insideBorder-border: var(--o-line);
+  --affine-v2-layer-insideBorder-primaryBorder: var(--o-accent);
+  --affine-v2-input-border-default: var(--o-control-border);
+  --affine-v2-input-border-active: var(--o-accent);
+  --affine-v2-input-border-error: var(--o-danger);
+  --affine-v2-input-background: var(--o-surface);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  /* Neutral ramp: charcoal (dark). Steps rise with lightness. */
+  --o-n-0: #161616;
+  --o-n-50: #1a1a1a;
+  --o-n-100: #1f1f1f;
+  --o-n-150: #262626;
+  --o-n-200: #2e2e2e;
+  --o-n-300: #3a3a3a;
+  --o-n-400: #535961;
+  --o-n-500: #8a908d;
+  --o-n-600: #adb3bd;
+  --o-n-700: #d6d9d5;
+  --o-n-800: #e5e8e5;
+  --o-n-900: #f2f4f5;
+
+  --o-frame: #141517;
+  --o-frame-raised: #1e2024;
+
+  --o-bg: #1a1a1a;
+  --o-surface: #1b1c1f;
+  --o-surface-sunken: #17181a;
+  --o-surface-raised: #232529;
+  --o-rail: #18191b;
+  --o-hover: rgb(242 244 245 / 6%);
+  --o-press: rgb(242 244 245 / 10%);
+  --o-line: rgb(242 244 245 / 9%);
+  --o-line-strong: rgb(242 244 245 / 15%);
+  --o-control-border: rgb(242 244 245 / 20%);
+  --o-ink: #f2f4f5;
+  --o-ink-2: #d6d9d5;
+  --o-muted: #b0b6b3;
+  --o-subtle: #959b98;
+  --o-placeholder: #7b817e;
+  --o-disabled: #5e6461;
+
+  --o-accent: #f2f4f5;
+  --o-accent-hover: #ffffff;
+  --o-accent-press: #d6d9d5;
+  --o-accent-ink: #f2f4f5;
+  --o-accent-soft: #2e2e2e;
+  --o-accent-soft-2: #3a3a3a;
+  --o-accent-vivid: #e0472f;
+  --o-on-accent: #232323;
+  --o-focus: #f2f4f5;
+  --o-selection: rgb(163 171 185 / 30%);
+
+  --o-brand: #d0321f;
+  --o-brand-hover: #e0472f;
+  --o-brand-ink: #f2806c;
+  --o-brand-soft: #3a211d;
+  --o-on-brand: #ffffff;
+  --o-slate: #5c6472;
+  --o-slate-soft: #333840;
+  --o-stone: #3a3a3a;
+
+  --o-success: #7fc79c;
+  --o-success-soft: #1b2b21;
+  --o-success-line: #2f4a39;
+  --o-warning: #e3b763;
+  --o-warning-icon: #e3b763;
+  --o-warning-soft: #2e2716;
+  --o-warning-line: #4d4022;
+  --o-danger: #f2806c;
+  --o-danger-hover: #f79a89;
+  /* White on this fill is 5.0:1; the salmon fg is for text only. */
+  --o-danger-fill: #c43a26;
+  --o-danger-soft: #35201c;
+  --o-danger-line: #5a302a;
+  --o-info: #b7c0cf;
+  --o-info-soft: #262b33;
+  --o-info-line: #3b4350;
+  --o-highlight: #4a4216;
+  --o-highlight-strong: #7a6a1c;
+  --o-highlight-ink: #fff4cc;
+
+  --o-shadow-1: 0 1px 2px rgb(16 22 30 / 7%);
+  --o-shadow-2: 0 0 0 1px rgb(242 244 245 / 9%), 0 14px 36px rgb(0 0 0 / 50%);
+  --o-shadow-3: 0 0 0 1px rgb(242 244 245 / 10%), 0 28px 70px rgb(0 0 0 / 60%);
+  --o-shadow-composer:
+    0 0 0 1px var(--o-control-border), 0 6px 20px rgb(0 0 0 / 22%);
+  --o-scrim: rgb(0 0 0 / 60%);
+
+  --affine-hover-color-filled: var(--o-n-200);
+  --affine-v2-button-disable: var(--o-n-300);
+}
+
+/* The bridge must win over @toeverything/theme, which sets :root and
+ * [data-theme] at specificity (0,1,0). */
+html:root {
+  --affine-primary-color: var(--o-accent);
+  --affine-text-primary-color: var(--o-ink);
+  --affine-text-secondary-color: var(--o-muted);
+  --affine-border-color: var(--o-line);
+  --affine-background-primary-color: var(--o-surface);
+  --affine-background-secondary-color: var(--o-rail);
+  --affine-hover-color: var(--o-hover);
+  --affine-icon-color: var(--o-muted);
+  --affine-link-color: var(--o-accent);
+  --affine-error-color: var(--o-danger);
+  --affine-warning-color: var(--o-warning-icon);
+  --affine-font-family: var(--o-font-ui);
+  --affine-font-code-family: var(--o-font-mono);
+  --affine-v2-button-primary: var(--o-accent);
+  --affine-v2-button-secondary: var(--o-surface);
+  /* Delete and remove confirms are ordinary actions: charcoal, not red. */
+  --affine-v2-button-error: var(--o-accent);
+  --affine-v2-button-pureWhiteText: var(--o-on-accent);
+  --affine-v2-text-primary: var(--o-ink);
+  --affine-v2-text-secondary: var(--o-muted);
+  --affine-v2-icon-primary: var(--o-ink-2);
+  --affine-v2-layer-background-hoverOverlay: var(--o-hover);
+  --affine-v2-layer-background-overlayPanel: var(--o-surface-raised);
+  --affine-v2-layer-insideBorder-border: var(--o-line);
+  --affine-v2-layer-insideBorder-primaryBorder: var(--o-accent);
+  --affine-v2-input-border-default: var(--o-control-border);
+  --affine-v2-input-border-active: var(--o-accent);
+  --affine-v2-input-background: var(--o-surface);
+  --affine-v2-layer-white: var(--o-surface);
+  --affine-v2-button-iconButtonSolid: var(--o-surface);
+  --affine-background-modal-color: var(--o-scrim);
+  --affine-background-overlay-panel-color: var(--o-surface-raised);
+  --affine-menu-shadow: var(--o-shadow-2);
+  --affine-popover-shadow: var(--o-shadow-2);
+  --affine-hover-color-filled: var(--o-n-150);
+}

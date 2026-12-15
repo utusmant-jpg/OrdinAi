@@ -1,0 +1,125 @@
+/* A recording's transcript, folded under the answer that mentions it. */
+.ordin-transcript-card {
+  max-width: 72ch;
+  margin: 16px 0 0;
+  border-block: 1px solid var(--o-line);
+  overflow: hidden;
+}
+.ordin-transcript-card > header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 12px;
+}
+.ordin-transcript-toggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 6px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--o-ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.ordin-transcript-toggle:hover {
+  background: var(--o-hover);
+}
+.ordin-transcript-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--o-radius-md);
+  background: var(--o-slate-soft);
+  color: var(--o-ink-2);
+}
+.ordin-transcript-icon svg {
+  width: 16px;
+  height: 16px;
+}
+.ordin-transcript-name {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font: 600 var(--o-text-ui) / 1.3 var(--o-font-ui);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ordin-transcript-name small {
+  color: var(--o-muted);
+  font: 500 var(--o-text-label) / 1.3 var(--o-font-ui);
+}
+.ordin-transcript-state {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 2px;
+  color: var(--o-ink-2);
+  font: 500 var(--o-text-label) / 1 var(--o-font-ui);
+}
+.ordin-transcript-state svg {
+  width: 18px;
+  height: 18px;
+}
+.ordin-transcript-card > p,
+.ordin-transcript-card > small {
+  display: block;
+  margin: 0;
+  padding: 8px 10px;
+  border-top: 1px solid var(--o-line);
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+  line-height: 1.5;
+}
+.ordin-transcript-card > small {
+  background: var(--o-warning-soft);
+  color: var(--o-warning);
+}
+.ordin-transcript-page {
+  display: grid;
+  max-height: 416px;
+  overflow: auto;
+  border-top: 1px solid var(--o-line);
+}
+.ordin-transcript-page p {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 9px;
+  margin: 0;
+  padding: 7px 9px;
+  font-size: var(--o-text-ui);
+  line-height: 1.5;
+}
+.ordin-transcript-page p + p {
+  border-top: 1px solid var(--o-line);
+}
+.ordin-transcript-page time {
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.7;
+}
+.ordin-transcript-card > footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 9px;
+  border-top: 1px solid var(--o-line);
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+}
+@container (max-width: 560px) {
+  .ordin-transcript-page p {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}

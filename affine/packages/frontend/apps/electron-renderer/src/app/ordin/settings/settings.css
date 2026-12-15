@@ -1,0 +1,1502 @@
+/* Compact rail with one task panel. Controls wrap under their labels
+ * when the workspace is shared with another pane. */
+.ordin-settings-scroll {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--o-ink);
+  font-size: var(--o-text-ui);
+  line-height: var(--o-leading-ui);
+}
+:root[data-theme='dark'] :is(.ordin-settings-scroll, .ordin-workflows) {
+  color-scheme: dark;
+}
+
+/* ---------- Page frame ---------- */
+.ordin-settings {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 20px 24px 36px;
+  container-type: inline-size;
+}
+.ordin-settings :where(h1, h2, h3, h4, p, ul, ol, dl, dd) {
+  margin: 0;
+}
+.ordin-settings :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+.ordin-settings .ordin-settings-layout {
+  display: grid;
+  grid-template-columns: 214px minmax(0, 800px);
+  align-items: start;
+  gap: clamp(22px, 3cqi, 42px);
+}
+.ordin-settings-nav {
+  position: sticky;
+  top: 20px;
+  max-height: calc(100dvh - 64px);
+  overflow-y: auto;
+  padding-inline-end: 16px;
+  border-inline-end: 1px solid var(--o-line);
+}
+.ordin-settings-nav .ok-title {
+  font: 600 20px/1.2 var(--o-font-ui);
+  letter-spacing: -0.025em;
+  margin: 0 8px 18px;
+}
+.ordin-settings .ordin-settings-tabs {
+  display: grid;
+  gap: 2px;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.ordin-settings .ordin-settings-tabs [role='tab'] {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 32px;
+  margin: 0;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--o-ink-2);
+  font: inherit;
+  text-align: left;
+  white-space: normal;
+  cursor: pointer;
+  transition:
+    background-color var(--o-dur-fast) var(--o-ease-out),
+    box-shadow var(--o-dur-fast) var(--o-ease-out);
+}
+.ordin-settings .ordin-settings-tabs::after,
+.ordin-settings .ordin-settings-tabs [role='tab']::after {
+  content: none;
+}
+.ordin-settings .ordin-settings-tabs [role='tab']:hover {
+  background: var(--o-hover);
+  color: var(--o-ink);
+}
+.ordin-settings .ordin-settings-tabs [role='tab'][data-state='active'] {
+  background: var(--o-accent-soft);
+  color: var(--o-ink);
+}
+.ordin-settings .ordin-settings-tabs [role='tab']:focus-visible {
+  outline: 2px solid var(--o-focus);
+  outline-offset: 2px;
+}
+.ordin-settings-tab-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--o-ink-2);
+}
+.ordin-settings-tab-icon svg {
+  width: 16px;
+  height: 16px;
+}
+[data-state='active'] > .ordin-settings-tab-icon {
+  color: var(--o-ink);
+}
+.ordin-settings-tab-text {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.ordin-settings-tab-text strong {
+  font: 500 13px / 1.3 var(--o-font-ui);
+}
+[data-state='active'] > .ordin-settings-tab-text strong {
+  font-weight: 600;
+}
+
+/* ---------- One section's page ---------- */
+.ordin-settings [role='tabpanel'] {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  outline: none;
+}
+.ordin-settings-panel-head {
+  margin-bottom: 18px;
+}
+.ordin-settings-panel-head h2 {
+  color: var(--o-ink);
+  font: 600 20px/1.2 var(--o-font-ui);
+  letter-spacing: -0.015em;
+}
+.ordin-settings-panel-head p {
+  max-width: 62ch;
+  margin-top: 3px;
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+  line-height: 1.5;
+}
+.ordin-settings-group {
+  margin-top: 16px;
+  outline: none;
+}
+.ordin-settings-panel-head + .ordin-settings-group,
+.ordin-settings [role='tabpanel'] > section > .ordin-settings-group:first-child,
+.ordin-protect > .ordin-settings-group:first-child {
+  margin-top: 0;
+}
+.ordin-settings-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 10px;
+}
+.ordin-settings-group-head > div {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.ordin-settings-group-head .ordin-settings-group-desc {
+  margin-bottom: 0;
+}
+.ordin-settings .ordin-settings-group-title {
+  color: var(--o-ink);
+  font: 600 var(--o-text-ui) / 1.3 var(--o-font-ui);
+  letter-spacing: -0.01em;
+}
+.ordin-settings-group-title + :not(.ordin-settings-group-desc) {
+  margin-top: 12px;
+}
+.ordin-settings-group-desc {
+  max-width: 64ch;
+  margin: 3px 0 10px;
+  color: var(--o-muted);
+  font-size: var(--o-text-ui);
+  line-height: 1.5;
+}
+.ordin-settings .ordin-settings-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 20px 0 8px;
+  color: var(--o-ink);
+  font: 600 var(--o-text-ui) / 1.3 var(--o-font-ui);
+}
+.ordin-settings-card {
+  box-sizing: border-box;
+  padding: 10px 0;
+  border-top: 1px solid var(--o-line);
+}
+.ordin-settings-card + .ordin-settings-card {
+  margin-top: 12px;
+}
+.ordin-settings-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--o-muted);
+}
+.ordin-settings-unavailable {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ordin-settings-empty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--o-muted);
+}
+.ordin-settings-empty svg {
+  width: 20px;
+  height: 20px;
+}
+/* A round mark that leads a card: an icon, or a tick once it is done. */
+.ordin-settings-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 5px;
+  background: var(--o-accent-soft);
+  color: var(--o-ink-2);
+}
+.ordin-settings-mark svg {
+  width: 16px;
+  height: 16px;
+}
+.ordin-settings-mark[data-tone='success'] {
+  background: var(--o-success-soft);
+  color: var(--o-success);
+}
+
+/* ---------- Rows: words on the left, one control on the right ---------- */
+.ordin-setting-rows {
+  display: grid;
+}
+.ordin-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  min-height: 40px;
+  padding: 10px 0;
+}
+.ordin-settings-card > .ordin-setting-row:first-child,
+.ordin-setting-rows > .ordin-setting-row:first-child {
+  padding-top: 0;
+}
+.ordin-settings-card > .ordin-setting-row:last-child,
+.ordin-setting-rows > :last-child:is(.ordin-setting-row) {
+  padding-bottom: 0;
+}
+.ordin-settings-card > .ordin-setting-row:only-child {
+  min-height: 0;
+}
+.ordin-setting-row + .ordin-setting-row,
+.ordin-setting-rows > * + .ordin-setting-row,
+.ordin-setting-rows > * + .ordin-model-detail {
+  border-top: 1px solid var(--o-line);
+}
+.ordin-setting-text {
+  display: grid;
+  gap: 3px;
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.ordin-setting-text > strong,
+.ordin-setting-text > h3 {
+  color: var(--o-ink);
+  font: 600 var(--o-text-ui) / 1.35 var(--o-font-ui);
+}
+.ordin-setting-text > span {
+  max-width: 60ch;
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+  line-height: 1.5;
+}
+.ordin-setting-text > .ordin-setting-warn {
+  color: var(--o-warning);
+  font-weight: 500;
+}
+.ordin-setting-row > select.ordin-field {
+  flex: none;
+  width: min(260px, 100%);
+}
+label.ordin-setting-row {
+  cursor: pointer;
+}
+
+/* ---------- Fields: label above, help below ---------- */
+.ordin-setting-field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.ordin-setting-field > label,
+.ordin-setting-label {
+  color: var(--o-ink);
+  font: 600 var(--o-text-ui) / 1.3 var(--o-font-ui);
+}
+.ordin-settings .ordin-field {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 460px;
+  height: var(--o-control-md);
+  min-height: var(--o-control-md);
+  padding: 0 9px;
+  border: 1px solid var(--o-control-border);
+  border-radius: var(--o-radius-control);
+  background-color: var(--o-surface);
+  box-shadow: none;
+  color: var(--o-ink);
+  font: 400 var(--o-text-label) / 1.3 var(--o-font-ui);
+}
+.ordin-settings select.ordin-field {
+  padding-inline-end: 36px;
+  background-position:
+    calc(100% - 19px) 52%,
+    calc(100% - 14px) 52%;
+  background-size: 5px 5px;
+  font-weight: 500;
+}
+.ordin-settings .ordin-field[aria-invalid='true'] {
+  border-color: var(--o-danger);
+}
+.ordin-setting-hint {
+  max-width: 64ch;
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+  line-height: 1.5;
+}
+.ordin-setting-hint a,
+.ordin-settings .ordin-setting-pointer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--o-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--o-line-strong);
+  text-underline-offset: 3px;
+}
+.ordin-settings .ordin-setting-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 64ch;
+  padding: 10px 12px;
+  border-radius: var(--o-radius-md);
+  background: var(--o-danger-soft);
+  color: var(--o-danger);
+  font: 500 var(--o-text-ui) / 1.45 var(--o-font-ui);
+}
+.ordin-settings .ordin-setting-saved {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--o-radius-md);
+  background: var(--o-success-soft);
+  color: var(--o-success);
+  font: 500 var(--o-text-ui) / 1.45 var(--o-font-ui);
+}
+.ordin-setting-saved > svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.ordin-setting-saved .o-btn {
+  margin-left: 6px;
+}
+.ordin-setting-rows
+  > :is(.ordin-setting-saved, .ordin-setting-error, .ordin-setting-hint),
+.ordin-settings-group
+  > :is(.ordin-setting-saved, .ordin-setting-error, .ordin-setting-hint) {
+  margin-top: 12px;
+}
+.ordin-setting-notice p {
+  max-width: 68ch;
+}
+.ordin-setting-pointer {
+  margin-top: 14px;
+  color: var(--o-muted);
+}
+.ordin-setting-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.ordin-settings a.o-btn {
+  text-decoration: none;
+}
+
+/* Switch: a checkbox drawn as a toggle, with the word On or Off beside it. */
+.ordin-settings .ordin-switch {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 20px;
+  margin: 0;
+  border: 0;
+  border-radius: var(--o-radius-full);
+  background: var(--o-n-400);
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color var(--o-dur) var(--o-ease-out);
+}
+.ordin-settings .ordin-switch::after {
+  content: none;
+}
+.ordin-settings .ordin-switch::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--o-surface-raised);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 25%);
+  transition: transform var(--o-dur) var(--o-ease-out);
+}
+.ordin-settings .ordin-switch:checked {
+  background: var(--o-accent);
+}
+.ordin-settings .ordin-switch:checked::before {
+  transform: translateX(14px);
+}
+.ordin-settings .ordin-switch:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.ordin-settings .ordin-switch:focus-visible {
+  outline: 2px solid var(--o-focus);
+  outline-offset: 3px;
+}
+.ordin-switch-state {
+  flex: none;
+  min-width: 26px;
+  color: var(--o-ink);
+  font: 600 var(--o-text-ui) / 1 var(--o-font-ui);
+  text-align: right;
+}
+.ordin-setting-switch {
+  gap: 12px;
+}
+.ordin-setting-switch .ordin-setting-text {
+  margin-right: 12px;
+}
+
+/* ---------- General: appearance pictures, start page, sidebar side ---------- */
+.ordin-settings-general .ordin-settings-group {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(304px, 54%);
+  align-content: center;
+  gap: 3px 20px;
+  padding-block: 18px;
+  margin: 0;
+  border-top: 1px solid var(--o-line);
+}
+.ordin-settings-general .ordin-settings-group-title {
+  align-self: end;
+}
+.ordin-settings-general .ordin-settings-group-desc {
+  font-size: var(--o-text-label);
+  margin: 0;
+}
+.ordin-settings-general .ordin-settings-group > div {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  margin: 0;
+}
+.ordin-theme-choice {
+  position: relative;
+}
+/* The select is the real control; the pictures under it do the showing. */
+.ordin-settings .ordin-theme-select {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.ordin-theme-tiles,
+.ordin-side-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.ordin-theme-tile,
+.ordin-side-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 5px 9px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--o-muted);
+  font: 500 13px/1.3 var(--o-font-ui);
+  cursor: pointer;
+  transition:
+    background-color var(--o-dur-fast),
+    color var(--o-dur-fast);
+}
+.ordin-theme-tile:hover,
+.ordin-side-option:hover {
+  background: var(--o-hover);
+}
+.ordin-theme-tile[data-selected],
+.ordin-side-option[data-selected] {
+  background: var(--o-surface-raised);
+  border-color: var(--o-control-border);
+  box-shadow: var(--o-shadow-1);
+  color: var(--o-ink);
+}
+.ordin-theme-choice:has(select:focus-visible) .ordin-theme-tile[data-selected],
+.ordin-side-option:has(input:focus-visible) {
+  outline: 2px solid var(--o-focus);
+  outline-offset: 2px;
+}
+.ordin-theme-tile {
+  display: grid;
+  padding: 6px;
+  align-content: start;
+  flex: 1 1 84px;
+  text-align: center;
+}
+.ordin-theme-tile-art,
+.ordin-side-art {
+  display: block;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--o-line);
+}
+/* Preview colors come from theme-invariant tokens (the off-white frame ink
+ * and the always-dark media stage), so each picture shows its own theme. */
+.ordin-theme-tile-window {
+  --tile-bg: var(--o-frame-ink);
+  --tile-rail: var(--o-stage-2);
+  --tile-line: var(--o-stage-muted);
+  display: flex;
+  height: 100%;
+  background: var(--tile-bg);
+}
+[data-theme-preview='dark'] .ordin-theme-tile-window {
+  --tile-bg: var(--o-stage-2);
+  --tile-rail: var(--o-stage);
+  --tile-line: var(--o-stage-line);
+}
+/* Half light, half dark: the look follows the computer. */
+[data-theme-preview='system'] .ordin-theme-tile-window {
+  background: linear-gradient(
+    115deg,
+    var(--o-frame-ink) 0 58%,
+    var(--o-stage-2) 58% 100%
+  );
+}
+.ordin-theme-tile-window > i {
+  flex: none;
+  width: 26%;
+  background: var(--tile-rail);
+}
+.ordin-theme-tile-window > span {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  flex: 1;
+  padding: 10px 8px;
+}
+.ordin-theme-tile-window b {
+  display: block;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--tile-line);
+}
+.ordin-theme-tile-window b:first-child {
+  width: 46%;
+  background: var(--o-brand);
+}
+.ordin-theme-tile-window b:nth-child(2) {
+  width: 82%;
+}
+.ordin-theme-tile-window b:last-child {
+  width: 62%;
+}
+.ordin-theme-tile-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 12px;
+}
+.ordin-theme-tile-check {
+  display: none;
+}
+[data-selected] .ordin-theme-tile-check {
+  display: flex;
+}
+.ordin-theme-tile-check svg {
+  width: 13px;
+  height: 13px;
+}
+.ordin-side-option {
+  position: relative;
+  min-width: 76px;
+}
+.ordin-side-option .ordin-side-art {
+  display: flex;
+  width: 19px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--o-surface-sunken);
+  box-shadow: inset 0 0 0 1px var(--o-control-border);
+}
+.ordin-side-art > i {
+  width: 30%;
+  background: currentColor;
+}
+[data-side='right'] .ordin-side-art {
+  justify-content: flex-end;
+}
+.ordin-settings .ordin-side-option input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+/* ---------- AI account ---------- */
+.ordin-account-list {
+  display: grid;
+  gap: 12px;
+}
+.ordin-account-list:empty {
+  display: none;
+}
+.ordin-account {
+  display: grid;
+  gap: 10px;
+}
+.ordin-account-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+.ordin-account-summary {
+  display: grid;
+  gap: 3px;
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.ordin-account-summary h3 {
+  color: var(--o-ink);
+  font: 600 var(--o-text-h3) / 1.3 var(--o-font-ui);
+  letter-spacing: -0.01em;
+}
+.ordin-account-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+}
+.ordin-account-manage,
+.ordin-setting-key {
+  display: grid;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--o-line);
+}
+.ordin-setting-confirm {
+  display: grid;
+  gap: 10px;
+}
+.ordin-setting-confirm strong {
+  font: 600 var(--o-text-ui) / 1.35 var(--o-font-ui);
+}
+.ordin-settings .ordin-key-input {
+  max-width: 560px;
+  font-family: var(--o-font-mono);
+}
+.ordin-settings .ordin-key-input::placeholder {
+  font-family: var(--o-font-ui);
+}
+.ordin-settings .ordin-account-add {
+  margin-top: 12px;
+}
+.ordin-connect-options {
+  display: grid;
+  gap: 14px;
+}
+.ordin-account-add + .ordin-connect-options {
+  margin-top: 14px;
+}
+.ordin-choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ordin-choice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 5px 14px;
+  padding: 14px 8px;
+  border: 0;
+  border-top: 1px solid var(--o-line);
+  background: transparent;
+  color: var(--o-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--o-dur-fast) var(--o-ease-out);
+}
+.ordin-choice:hover:not(:disabled) {
+  background: var(--o-hover);
+}
+.ordin-choice:focus-visible {
+  outline: 2px solid var(--o-focus);
+  outline-offset: 2px;
+}
+.ordin-choice[aria-expanded='true'] {
+  background: var(--o-accent-soft);
+}
+.ordin-choice:disabled {
+  color: var(--o-disabled);
+  cursor: default;
+}
+.ordin-choice-title {
+  font: 600 14px/1.25 var(--o-font-ui);
+  letter-spacing: -0.01em;
+}
+.ordin-choice-detail {
+  display: grid;
+  grid-column: 1;
+  align-content: start;
+  gap: 3px;
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+  line-height: 1.45;
+}
+.ordin-choice-detail b {
+  color: var(--o-ink-2);
+  font-weight: 600;
+}
+.ordin-choice-go {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  justify-self: start;
+  min-height: 28px;
+  padding: 0 6px 0 10px;
+  border: 1px solid var(--o-control-border);
+  border-radius: var(--o-radius-control);
+  color: var(--o-ink);
+  font: 600 var(--o-text-ui) / 1 var(--o-font-ui);
+  transition:
+    background-color var(--o-dur-fast) var(--o-ease-out),
+    color var(--o-dur-fast) var(--o-ease-out);
+}
+.ordin-choice:is(:hover, :focus-visible, [aria-expanded='true']):not(:disabled)
+  .ordin-choice-go {
+  border-color: var(--o-accent);
+  background: var(--o-accent);
+  color: var(--o-on-accent);
+}
+.ordin-choice:disabled .ordin-choice-go {
+  border-color: var(--o-line);
+  color: var(--o-disabled);
+}
+.ordin-choice-go svg {
+  width: 18px;
+  height: 18px;
+}
+.ordin-key-services {
+  padding-top: 12px;
+  border-top: 1px solid var(--o-line);
+}
+.ordin-settings .ordin-key-services h4 {
+  margin-bottom: 12px;
+  font: 600 var(--o-text-ui) / 1.3 var(--o-font-ui);
+}
+.ordin-key-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(214px, 100%), 1fr));
+  gap: 10px;
+}
+.ordin-key-service {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid var(--o-line-strong);
+  border-radius: var(--o-radius-md);
+  background: var(--o-surface-raised);
+  color: var(--o-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--o-dur-fast) var(--o-ease-out);
+}
+.ordin-key-service:hover:not(:disabled) {
+  border-color: var(--o-ink);
+}
+.ordin-key-service strong {
+  font: 600 var(--o-text-ui) / 1.3 var(--o-font-ui);
+}
+.ordin-key-service small {
+  color: var(--o-muted);
+  font: 400 var(--o-text-label) / 1.45 var(--o-font-ui);
+}
+.ordin-signin-wait {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+.ordin-signin-wait p,
+p.ordin-signin-wait {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 280px;
+}
+.ordin-setup {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.ordin-setup-sentence {
+  max-width: 62ch;
+  font-size: var(--o-text-label);
+  line-height: 1.55;
+}
+.ordin-fold > summary > span {
+  flex: none;
+}
+.ordin-fold .ok-more-body {
+  display: grid;
+  gap: 14px;
+  padding-top: 8px;
+}
+.ordin-model-detail > summary {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  color: var(--o-ink-2);
+  font: 600 var(--o-text-ui) / 1.3 var(--o-font-ui);
+}
+.ordin-model-detail > summary:hover {
+  color: var(--o-ink);
+}
+.ordin-model-detail[open] > summary {
+  margin-bottom: 4px;
+}
+.ordin-model-detail > .ordin-setting-row:first-of-type {
+  border-top: 1px solid var(--o-line);
+}
+.ordin-job-cost,
+.ordin-spending-cost {
+  flex: none;
+  max-width: 50%;
+  color: var(--o-ink);
+  font: 500 var(--o-text-ui) / 1.4 var(--o-font-ui);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.ordin-spending-total {
+  font-weight: 600;
+}
+.ordin-spending-total .ordin-spending-cost {
+  font-weight: 700;
+}
+
+/* ---------- Reading your files ---------- */
+.ordin-evidence-settings > .ok-note {
+  margin-bottom: 8px;
+}
+.ordin-reading-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.ordin-reading-text {
+  display: grid;
+  gap: 8px;
+  flex: 1 1 300px;
+  font-size: var(--o-text-label);
+  line-height: 1.5;
+}
+.ordin-settings-savebar {
+  position: sticky;
+  bottom: 8px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-top: 16px;
+  padding: 8px 12px;
+  border: 1px solid var(--o-line-strong);
+  border-radius: var(--o-radius-control);
+  background: var(--o-surface-raised);
+  box-shadow: var(--o-shadow-2);
+}
+.ordin-settings-savebar[data-changed] {
+  border-color: var(--o-ink);
+}
+.ordin-settings-feedback {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.ordin-settings-savebar-note {
+  color: var(--o-ink-2);
+  font: 500 var(--o-text-ui) / 1.4 var(--o-font-ui);
+}
+.ordin-settings-savebar .ordin-setting-saved,
+.ordin-settings-savebar .ordin-setting-error {
+  padding: 0;
+  background: none;
+}
+.ordin-settings-savebar .o-btn {
+  min-width: 168px;
+}
+
+/* ---------- What Ordin remembers ---------- */
+.ordin-memory-settings > .ordin-settings-card {
+  margin-bottom: 18px;
+}
+.ordin-memory-add {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.ordin-memory-add .ordin-field {
+  max-width: none;
+}
+.ordin-memory-add-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 10px;
+}
+.ordin-memory-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: var(--o-radius-full);
+  background: var(--o-hover);
+  color: var(--o-muted);
+  font: 600 var(--o-text-caption) / 1 var(--o-font-ui);
+}
+.ordin-settings .ordin-memory-list,
+.ordin-settings .ordin-audit-list {
+  border: 1px solid var(--o-line);
+  border-radius: var(--o-radius-control);
+  background: var(--o-surface-raised);
+  overflow: hidden;
+}
+.ordin-memory-list > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  min-height: 42px;
+  padding: 8px 10px;
+}
+.ordin-memory-list > li + li,
+.ordin-audit-list > li + li {
+  border-top: 1px solid var(--o-line);
+}
+.ordin-memory-confirm,
+.ordin-memory-edit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  flex: 1;
+  min-width: 0;
+}
+.ordin-memory-edit .ordin-field {
+  flex: 1 1 260px;
+  max-width: none;
+}
+.ordin-memory-text {
+  display: grid;
+  gap: 3px;
+  flex: 1 1 280px;
+  min-width: 0;
+  font-size: var(--o-text-label);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.ordin-memory-list li[data-off] .ordin-memory-text > span:first-child {
+  color: var(--o-muted);
+}
+.ordin-memory-meta {
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+}
+.ordin-memory-paused {
+  color: var(--o-warning);
+  font-weight: 600;
+}
+.ordin-memory-actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ordin-memory-clear {
+  margin-top: 18px;
+}
+.ordin-settings .ordin-memory-settings .ok-empty {
+  margin-top: 4px;
+}
+
+/* ---------- Privacy and backup ---------- */
+.ordin-protect-list {
+  display: grid;
+  gap: 12px;
+}
+.ordin-protect-list > .ordin-settings-card {
+  margin: 0;
+}
+.ordin-protect-card {
+  display: grid;
+  gap: 10px;
+}
+.ordin-protect-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.ordin-protect-head > div:first-child {
+  display: grid;
+  gap: 4px;
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.ordin-settings .ordin-protect-head h4 {
+  font: 600 var(--o-text-ui) / 1.3 var(--o-font-ui);
+}
+.ordin-protect-head p {
+  max-width: 58ch;
+  color: var(--o-muted);
+  line-height: 1.5;
+}
+.ordin-protect-form {
+  display: grid;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--o-line);
+}
+.ordin-password {
+  display: flex;
+  gap: 8px;
+  max-width: 560px;
+}
+.ordin-password .ordin-field {
+  flex: 1;
+  max-width: none;
+}
+.ordin-password .o-btn {
+  flex: none;
+  height: var(--o-control-md);
+  min-width: 72px;
+}
+.ordin-protect-warning svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+}
+.ordin-protect-steps {
+  display: grid;
+  gap: 12px;
+}
+.ordin-protect-steps > li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+}
+.ordin-protect-step-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--o-accent-soft);
+  color: var(--o-ink-2);
+  font: 600 var(--o-text-ui) / 1 var(--o-font-ui);
+}
+[data-done] > .ordin-protect-step-mark {
+  background: var(--o-success-soft);
+  color: var(--o-success);
+}
+.ordin-file-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+.ordin-file-picker .o-btn {
+  height: var(--o-control-md);
+  padding: 0 18px;
+}
+.ordin-file-picker:has(input:focus-visible) .o-btn {
+  outline: 2px solid var(--o-focus);
+  outline-offset: 2px;
+}
+.ordin-file-name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--o-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ordin-file-name[data-chosen] {
+  color: var(--o-ink);
+  font-weight: 600;
+}
+.ordin-protect-confirm {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 32px;
+  font: 500 var(--o-text-ui) / 1.4 var(--o-font-ui);
+  cursor: pointer;
+}
+.ordin-settings .ordin-protect-confirm input {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--o-radius-xs);
+}
+.ordin-settings .ordin-protect-confirm input::after {
+  width: 11px;
+  height: 5px;
+}
+.ordin-protect .o-callout ul {
+  margin-top: 6px;
+  padding-left: 18px;
+  list-style: disc;
+  font-weight: 400;
+}
+.ordin-audit-status {
+  margin-bottom: 12px;
+}
+.ordin-audit-status .ok-status {
+  white-space: normal;
+  min-height: 32px;
+}
+.ordin-audit-list > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 20px;
+  min-height: 42px;
+  padding: 8px 10px;
+}
+.ordin-audit-action {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.ordin-audit-action strong {
+  font: 600 var(--o-text-ui) / 1.35 var(--o-font-ui);
+}
+.ordin-audit-action span,
+.ordin-audit-list time {
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+}
+.ordin-audit-digests {
+  grid-column: 1 / -1;
+  color: var(--o-subtle);
+  font: 400 var(--o-text-caption) / 1.4 var(--o-font-mono);
+}
+.ordin-settings .ordin-audit-codes {
+  margin-top: 12px;
+}
+
+/* ---------- Updates ---------- */
+.ordin-update {
+  display: grid;
+  gap: 12px;
+}
+.ordin-update-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.ordin-update-text {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.ordin-settings .ordin-update-text h3 {
+  font: 600 var(--o-text-h2) / 1.2 var(--o-font-ui);
+  letter-spacing: -0.015em;
+}
+.ordin-update-text p:empty {
+  display: none;
+}
+.ordin-update-detail {
+  max-width: 60ch;
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+  line-height: 1.5;
+}
+
+/* ---------- Mobile companion (not listed yet; kept for when it ships) ---------- */
+.ordin-provider-summary {
+  display: grid;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+.ordin-provider-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ordin-provider-name h3 {
+  font: 600 var(--o-text-ui) / 1.35 var(--o-font-ui);
+}
+.ordin-provider-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--o-radius-sm);
+  background: var(--o-accent-soft);
+  font-weight: 600;
+}
+.ordin-provider-key-line {
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+}
+.ordin-mobile-network {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  border-top: 1px solid var(--o-line);
+  background: var(--o-line);
+  border-radius: 0 0 var(--o-radius-control) var(--o-radius-control);
+  overflow: hidden;
+}
+.ordin-mobile-network > div {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+  padding: var(--o-space-3) var(--o-space-4);
+  background: var(--o-surface-sunken);
+}
+.ordin-mobile-network-label {
+  color: var(--o-subtle);
+  font: 600 var(--o-text-caption) / 1.4 var(--o-font-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ordin-mobile-network strong {
+  overflow-wrap: anywhere;
+  color: var(--o-ink-2);
+  font-size: var(--o-text-label);
+  font-weight: 500;
+  line-height: 1.45;
+}
+.ordin-mobile-fingerprint {
+  font-family: var(--o-font-mono);
+  letter-spacing: 0.03em;
+}
+.ordin-mobile-pairing-active {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--o-space-5);
+  padding: var(--o-space-4);
+  align-items: center;
+}
+.ordin-mobile-qr-frame {
+  display: grid;
+  place-items: center;
+  width: 304px;
+  height: 304px;
+  padding: 7px;
+  border: 1px solid var(--o-line);
+  border-radius: var(--o-radius-control);
+  background: #ffffff;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--o-scrim) 8%, transparent);
+}
+.ordin-mobile-qr {
+  display: grid;
+  place-items: center;
+  width: 288px;
+  height: 288px;
+  overflow: hidden;
+}
+.ordin-mobile-qr canvas {
+  display: block;
+  width: 288px;
+  height: 288px;
+}
+.ordin-mobile-qr-frame .ordin-setting-error {
+  max-width: 248px;
+  margin: 0;
+  padding: var(--o-space-3);
+  text-align: center;
+}
+.ordin-mobile-pairing-copy {
+  display: grid;
+  align-content: center;
+  gap: var(--o-space-3);
+  min-width: 0;
+}
+.ordin-mobile-pairing-copy h3 {
+  color: var(--o-ink);
+  font: 600 var(--o-text-body) / 1.35 var(--o-font-ui);
+}
+.ordin-mobile-pairing-copy > p {
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+  line-height: 1.5;
+}
+.ordin-mobile-pairing-copy .ordin-mobile-pairing-network-note {
+  color: var(--o-subtle);
+  font-size: var(--o-text-caption);
+}
+.ordin-mobile-devices {
+  display: grid;
+}
+.ordin-mobile-device + .ordin-mobile-device {
+  border-top: 1px solid var(--o-line);
+}
+.ordin-mobile-device-main {
+  display: flex;
+  align-items: center;
+  gap: var(--o-space-3);
+  min-height: 42px;
+  padding: var(--o-space-3) var(--o-space-4);
+}
+.ordin-mobile-device-main .ordin-provider-summary {
+  flex: 1 1 auto;
+}
+.ordin-mobile-device .ordin-setting-confirm {
+  padding-left: 60px;
+}
+.ordin-mobile-presence[data-connected='true'] {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--o-success);
+  font-weight: 500;
+}
+.ordin-mobile-presence[data-connected='true']::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--o-success);
+}
+.ordin-mobile-activity-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ordin-mobile-activity-item {
+  display: flex;
+  gap: var(--o-space-3);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--o-space-3) var(--o-space-4);
+}
+.ordin-mobile-activity-item + .ordin-mobile-activity-item {
+  border-top: 1px solid var(--o-line);
+}
+.ordin-mobile-activity-main {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.ordin-mobile-activity-open {
+  flex: none;
+  font-size: var(--o-text-caption);
+}
+.ordin-mobile-activity-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: baseline;
+  min-width: 0;
+  color: var(--o-ink);
+  font-size: var(--o-text-label);
+  line-height: 1.45;
+}
+.ordin-mobile-activity-heading strong {
+  font-weight: 600;
+}
+.ordin-mobile-activity-heading span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--o-ink-2);
+}
+.ordin-mobile-activity-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 7px;
+  color: var(--o-muted);
+  font-size: var(--o-text-caption);
+  line-height: 1.45;
+}
+.ordin-mobile-activity-meta time {
+  font-variant-numeric: tabular-nums;
+}
+
+@container (max-width: 780px) {
+  .ordin-settings .ordin-settings-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .ordin-settings-nav {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding: 0 0 10px;
+    border: none;
+    border-bottom: 1px solid var(--o-line);
+  }
+  .ordin-settings-nav .ok-title {
+    margin: 0 0 10px;
+  }
+  .ordin-settings .ordin-settings-tabs {
+    grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  }
+}
+@container (max-width: 560px) {
+  .ordin-settings-general .ordin-settings-group {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 12px;
+  }
+  .ordin-settings-general .ordin-settings-group > div {
+    grid-area: auto;
+    margin-top: 6px;
+  }
+  .ordin-setting-row > select.ordin-field,
+  .ordin-setting-row > .ordin-model-choice {
+    width: 100%;
+  }
+}
+@media (max-width: 760px) {
+  .ordin-settings {
+    padding: 16px;
+  }
+}

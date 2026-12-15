@@ -1,0 +1,978 @@
+/*
+ * My findings and Hearing, inside the Review page. My findings is a list of
+ * cards with its expert tools each in a named view (suggestions, by charge,
+ * by file, witnesses, make a document). Hearing is three steps over one
+ * list. Shared pieces (chips, pills, form controls) live in review-suite.css.
+ */
+.ordin-defense,
+.ordin-hearing-binder {
+  display: grid;
+  gap: var(--o-space-5);
+  min-width: 0;
+  container-type: inline-size;
+}
+.ordin-defense :where(h2, h3, h4, p, dl, dd, ol, ul, blockquote),
+.ordin-hearing-binder :where(h2, h3, h4, p, dl, dd, ol, ul, blockquote) {
+  margin: 0;
+}
+.ordin-defense :where(ol, ul),
+.ordin-hearing-binder :where(ol, ul) {
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Top of My findings ---------- */
+.odf-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.odf-top-text {
+  display: grid;
+  gap: 4px;
+  flex: 1 1 360px;
+  min-width: 0;
+}
+.odf-top-text p {
+  max-width: 64ch;
+  color: var(--o-muted);
+  font-size: var(--o-text-ui);
+  line-height: 1.5;
+}
+.odf-tabs {
+  justify-self: start;
+}
+.odf-panel {
+  min-width: 0;
+}
+.odf-view {
+  display: grid;
+  gap: var(--o-space-4);
+  min-width: 0;
+}
+.odf-view[hidden] {
+  display: none;
+}
+.odf-view > .ordin-rs-head,
+.ordin-defense-issue-spotter > .ordin-rs-head {
+  margin-bottom: 0;
+}
+.ordin-defense-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ordin-defense-filters {
+  justify-content: space-between;
+  margin-bottom: 0;
+}
+.odf-busy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---------- Forms ---------- */
+.ordin-defense-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  min-width: 0;
+}
+form.ordin-defense-form {
+  padding: 12px;
+  border: 1px solid var(--o-line);
+  border-radius: var(--o-radius-control);
+  background: var(--o-surface-raised);
+}
+.ordin-defense-form .wide {
+  grid-column: 1 / -1;
+}
+.ordin-defense-form label {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+  color: var(--o-ink-2);
+  font: 500 var(--o-text-label) / 1.3 var(--o-font-ui);
+}
+.ordin-defense-form label.ordin-defense-check,
+.ordin-defense-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 30px;
+  color: var(--o-ink);
+  font: 500 var(--o-text-ui) / 1.3 var(--o-font-ui);
+  cursor: pointer;
+}
+.ordin-defense-check svg {
+  width: 16px;
+  height: 16px;
+  color: var(--o-muted);
+}
+.odf-form-title {
+  font: 600 var(--o-text-h3) / 1.3 var(--o-font-ui);
+}
+.odf-form-more {
+  background: transparent;
+}
+.ordin-defense-form details:not(.ok-more) {
+  display: grid;
+  gap: 12px;
+}
+.ordin-defense-form details:not(.ok-more)[open] > summary {
+  margin-bottom: 12px;
+}
+.ordin-defense-form details:not(.ok-more) > label {
+  margin-bottom: 12px;
+}
+.ordin-defense-form blockquote {
+  padding: 12px 14px;
+  border-radius: var(--o-radius-md);
+  background: var(--o-surface-sunken);
+  font-size: var(--o-text-ui);
+}
+.ordin-review-btn svg {
+  width: 16px;
+  height: 16px;
+}
+@container (max-width: 620px) {
+  .ordin-defense-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- A finding ---------- */
+.ordin-defense-findings {
+  display: grid;
+  gap: 6px;
+}
+.ordin-finding {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px 8px;
+  transition: border-color var(--o-dur-fast) var(--o-ease-out);
+  border-top: 1px solid var(--o-line);
+}
+.ordin-finding[data-selected] {
+  border-color: var(--o-line);
+  box-shadow: inset 3px 0 var(--o-ink);
+  background: var(--o-slate-soft);
+}
+.ordin-finding-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.ordin-finding-title {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+.ordin-finding-charge {
+  color: var(--o-subtle);
+  font: 600 var(--o-text-caption) / 1.3 var(--o-font-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ordin-finding-title h3 {
+  color: var(--o-ink);
+  font: 600 var(--o-text-h3) / 1.3 var(--o-font-ui);
+  letter-spacing: -0.01em;
+}
+.ordin-finding-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.ordin-finding-what {
+  display: grid;
+  gap: 8px;
+}
+.ordin-finding-label,
+.ordin-finding-body dt,
+.ordin-pair-side dt,
+.ordin-pair-reason dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--o-muted);
+  font: 500 var(--o-text-label) / 1.3 var(--o-font-ui);
+}
+.ordin-finding-label svg {
+  width: 14px;
+  height: 14px;
+}
+.ordin-finding-quote {
+  max-width: 76ch;
+  color: var(--o-ink);
+  font-size: var(--o-text-read);
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+.ordin-finding-quote[data-superseded] {
+  color: var(--o-muted);
+  font-size: var(--o-text-ui);
+}
+.ordin-finding-correction {
+  display: grid;
+  gap: 6px;
+  padding: 9px 12px;
+  border-radius: var(--o-radius-control);
+  background: var(--o-success-soft);
+}
+.ordin-finding-correction .ordin-finding-label {
+  color: var(--o-success);
+}
+.ordin-finding-correction > p:last-child {
+  max-width: 76ch;
+  font-size: var(--o-text-read);
+  line-height: 1.5;
+}
+.ordin-finding-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 10px 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--o-line);
+}
+.ordin-finding-body > div {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 6px;
+  min-width: 0;
+}
+.ordin-finding-body dd {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--o-ink);
+  font-size: var(--o-text-ui);
+  line-height: 1.5;
+}
+.ordin-finding-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+.ordin-finding-foot > form {
+  flex: 1 1 100%;
+}
+.ordin-finding-blocked {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 60ch;
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+  line-height: 1.45;
+}
+.ordin-finding-blocked svg {
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+}
+.ordin-finding-blocked strong {
+  color: var(--o-ink-2);
+  font-weight: 600;
+}
+.ordin-finding > details > p {
+  padding: 4px 4px 0;
+  color: var(--o-ink-2);
+  font-size: var(--o-text-label);
+}
+
+/* Law attached to a finding. */
+.ordin-finding-authorities {
+  display: grid;
+  gap: 10px;
+}
+.ordin-finding-authorities h4 {
+  font: 600 var(--o-text-ui) / 1.3 var(--o-font-ui);
+}
+.ordin-authority {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: var(--o-radius-control);
+  background: var(--o-surface-sunken);
+  font-size: var(--o-text-ui);
+  line-height: 1.5;
+}
+.ordin-authority-cite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.ordin-authority-cite strong {
+  flex-basis: 100%;
+  font-weight: 600;
+}
+.ordin-authority blockquote {
+  padding-inline-start: 14px;
+  border-inline-start: 3px solid var(--o-line-strong);
+  color: var(--o-ink-2);
+}
+.ordin-authority-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ordin-authority-topics span {
+  padding: 2px 8px;
+  border-radius: var(--o-radius-xs);
+  background: var(--o-hover);
+  font-size: var(--o-text-caption);
+}
+
+/* The bar that follows the list once something is selected. */
+.odf-selected {
+  position: sticky;
+  bottom: 16px;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  justify-self: center;
+  padding: 6px 8px 6px 12px;
+  border: 1px solid var(--o-line-strong);
+  border-radius: var(--o-radius-control);
+  background: var(--o-surface-raised);
+  box-shadow: var(--o-shadow-2);
+}
+.odf-selected strong {
+  margin-inline-end: 6px;
+  font: 600 var(--o-text-ui) / 1.3 var(--o-font-ui);
+}
+
+/* ---------- Suggestions ---------- */
+.ordin-defense-issue-spotter {
+  display: grid;
+  gap: var(--o-space-4);
+  min-width: 0;
+}
+.ordin-issue-spotter-list {
+  display: grid;
+  gap: 6px;
+}
+.ordin-issue-spotter-list article {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 12px 8px;
+  border-top: 1px solid var(--o-line);
+}
+.ordin-issue-spotter-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 16px;
+  width: 100%;
+}
+.ordin-issue-spotter-head h4 {
+  flex: 1 1 260px;
+  font: 600 var(--o-text-h3) / 1.3 var(--o-font-ui);
+  letter-spacing: -0.01em;
+}
+.ordin-issue-spotter-list article > p:not(.ordin-rs-fineprint) {
+  max-width: 76ch;
+  font-size: var(--o-text-read);
+  line-height: 1.5;
+}
+.ordin-issue-spotter-list details {
+  width: 100%;
+}
+.ordin-issue-spotter-list details ul {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+.ordin-issue-spotter-list details li {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: var(--o-radius-control);
+  background: var(--o-surface-sunken);
+}
+.ordin-issue-spotter-list blockquote {
+  max-width: 76ch;
+  font-size: var(--o-text-ui);
+  line-height: 1.5;
+}
+.ordin-issue-spotter-list small {
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+}
+
+/* ---------- By charge ---------- */
+.ordin-counts {
+  display: grid;
+  gap: 6px;
+}
+.ordin-counts > section {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 12px 8px;
+  font-size: var(--o-text-ui);
+  line-height: 1.5;
+  border-top: 1px solid var(--o-line);
+}
+.ordin-counts h4 {
+  font: 600 var(--o-text-h3) / 1.3 var(--o-font-ui);
+}
+.ordin-counts section > strong {
+  margin-top: 6px;
+  font-weight: 600;
+}
+.ordin-counts ul {
+  display: grid;
+  gap: 8px;
+  padding-inline-start: 20px;
+  list-style: disc;
+}
+.ordin-counts li > p {
+  margin-top: 4px;
+  color: var(--o-ink-2);
+}
+
+/* ---------- By file ---------- */
+.ordin-defense-progress {
+  display: grid;
+  gap: 6px;
+  min-width: 240px;
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+}
+.ordin-defense-tools-end {
+  margin-inline-start: auto;
+}
+.ordin-defense-list {
+  border-block: 1px solid var(--o-line);
+}
+.ordin-defense-list:empty {
+  display: none;
+}
+.ordin-defense-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  min-height: 40px;
+  padding: 5px 8px;
+}
+.ordin-defense-list li + li {
+  border-top: 1px solid var(--o-line);
+}
+.ordin-defense-list .ordin-rs-glyph {
+  width: 18px;
+  height: 18px;
+  color: var(--o-subtle);
+}
+.ordin-defense-file {
+  flex: 1 1 240px;
+  min-width: 0;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--o-ink);
+  font: 600 var(--o-text-ui) / 1.3 var(--o-font-ui);
+  text-align: start;
+  cursor: pointer;
+}
+.ordin-defense-file:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ordin-defense-list li > span {
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+}
+.ordin-defense-list .ordin-defense-file-count {
+  min-width: 96px;
+  color: var(--o-ink);
+  font-weight: 600;
+  text-align: end;
+}
+.ordin-defense-list .ordin-defense-file-count[data-empty] {
+  color: var(--o-muted);
+  font-weight: 400;
+}
+
+/* ---------- Witness comparisons: two accounts side by side ---------- */
+.ordin-casebook-list {
+  display: grid;
+  gap: 6px;
+}
+.ordin-pair,
+.ordin-binder-point {
+  display: grid;
+  gap: 10px;
+  padding: 12px 8px;
+  border-top: 1px solid var(--o-line);
+}
+.ordin-pair-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.ordin-pair-head h3,
+.ordin-binder-point h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 var(--o-text-h3) / 1.3 var(--o-font-ui);
+}
+.ordin-pair-head p {
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+}
+.ordin-pair-sides {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 12px;
+}
+.ordin-pair-side {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 6px;
+  min-width: 0;
+  padding: 4px 10px;
+  border-inline-start: 2px solid var(--o-line-strong);
+}
+.ordin-pair-side dt:not(:first-child) {
+  margin-top: 8px;
+}
+.ordin-pair-side dd {
+  min-width: 0;
+  max-width: 100%;
+  font-size: var(--o-text-ui);
+  line-height: 1.5;
+}
+.ordin-pair-side dt.ordin-pair-label {
+  color: var(--o-ink-2);
+  font-weight: 600;
+}
+.ordin-pair-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--o-accent);
+  color: var(--o-on-accent);
+  font: 600 var(--o-text-caption) / 1 var(--o-font-ui);
+}
+.ordin-pair-side dd.ordin-pair-quote {
+  font-size: var(--o-text-read);
+}
+.ordin-pair-reason {
+  display: grid;
+  gap: 4px;
+}
+.ordin-pair-reason dd,
+.ordin-binder-note {
+  max-width: 76ch;
+  font-size: var(--o-text-ui);
+  line-height: 1.5;
+}
+.ordin-pair-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ordin-pair-foot > form {
+  flex: 1 1 100%;
+}
+.ordin-pair-foot > :last-child:not(form) {
+  margin-inline-start: auto;
+}
+
+/* ---------- Make a document: three numbered steps ---------- */
+.ordin-packet-steps {
+  display: grid;
+  gap: 6px;
+}
+.ordin-packet-step {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 10px;
+  padding: 12px 8px;
+  border-top: 1px solid var(--o-line);
+}
+.ordin-packet-num,
+.ordin-binder-step-num {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--o-radius-xs);
+  background: var(--o-slate-soft);
+  color: var(--o-ink);
+  font: 600 var(--o-text-ui) / 1 var(--o-font-ui);
+  font-size: var(--o-text-label);
+}
+.ordin-packet-step-body {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.ordin-packet-step-body h3 {
+  padding-top: 2px;
+  font: 600 var(--o-text-h3) / 1.3 var(--o-font-ui);
+}
+.ordin-packet-config label {
+  display: grid;
+  gap: 6px;
+  max-width: 560px;
+  color: var(--o-ink-2);
+  font: 500 var(--o-text-label) / 1.3 var(--o-font-ui);
+}
+.ordin-packet-boundary {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.ordin-packet-boundary svg {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+}
+.odf-pick {
+  display: grid;
+  border: 1px solid var(--o-line);
+  border-radius: var(--o-radius-md);
+}
+.odf-pick li + li {
+  border-top: 1px solid var(--o-line);
+}
+.odf-pick label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.odf-pick label:hover {
+  background: var(--o-hover);
+}
+.odf-pick label > span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.odf-pick strong {
+  font: 600 var(--o-text-ui) / 1.3 var(--o-font-ui);
+}
+.odf-pick small {
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+}
+.ordin-packet-preview {
+  display: grid;
+  gap: 12px;
+}
+.ordin-packet-preview-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--o-ink-2);
+  font-size: var(--o-text-ui);
+}
+.ordin-packet-preview pre,
+.ordin-defense .ordin-packet-paper {
+  box-sizing: border-box;
+  width: 100%;
+  max-height: 520px;
+  margin: 0;
+  padding: 24px;
+  overflow: auto;
+  border: 1px solid var(--o-line-strong);
+  border-radius: var(--o-radius-md);
+  background: var(--o-surface-raised);
+  color: var(--o-ink);
+  font: 400 var(--o-text-ui) / 1.6 var(--o-font-mono);
+  white-space: pre-wrap;
+}
+.ordin-defense .ordin-packet-paper {
+  max-height: none;
+}
+.ordin-packet-motion {
+  display: grid;
+  gap: 12px;
+}
+.ordin-packet-draft-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--o-ink-2);
+  font-size: var(--o-text-ui);
+}
+.ordin-packet-checks {
+  display: grid;
+  gap: 8px;
+}
+.ordin-packet-checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--o-radius-md);
+  background: var(--o-surface-sunken);
+  font-size: var(--o-text-ui);
+  line-height: 1.45;
+}
+.ordin-packet-checks svg {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+}
+.ordin-packet-checks li[data-level='pass'] {
+  background: var(--o-success-soft);
+  color: var(--o-success);
+}
+.ordin-packet-checks li[data-level='warning'] {
+  background: var(--o-warning-soft);
+  color: var(--o-warning);
+}
+.ordin-packet-checks li[data-level='error'] {
+  background: var(--o-danger-soft);
+  color: var(--o-danger);
+}
+
+/* ---------- Hearing ---------- */
+.ordin-hearing-binder > .ordin-rs-head {
+  margin-bottom: 0;
+}
+.ordin-binder-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  color: var(--o-muted);
+  font-size: var(--o-text-ui);
+}
+.ordin-binder-meta strong {
+  color: var(--o-ink);
+  font-weight: 600;
+}
+.ordin-binder-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 14px;
+}
+.ordin-binder-steps > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  min-width: 0;
+  justify-items: start;
+  gap: 10px;
+  padding: 12px 8px;
+  border-top: 1px solid var(--o-line);
+}
+.ordin-binder-steps h3 {
+  font: 600 var(--o-text-h3) / 1.3 var(--o-font-ui);
+  letter-spacing: -0.01em;
+}
+.ordin-binder-steps .o-btn {
+  height: auto;
+  min-height: var(--o-control-md);
+  padding-block: 5px;
+  line-height: 1.3;
+  text-align: start;
+  white-space: normal;
+}
+.ordin-binder-steps p {
+  color: var(--o-muted);
+  font-size: var(--o-text-ui);
+  line-height: 1.5;
+}
+.ordin-binder-notice > svg {
+  width: 20px;
+  height: 20px;
+}
+.ordin-binder-exhibits,
+.ordin-binder-outline {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.ordin-binder-label {
+  font: 600 var(--o-text-h3) / 1.3 var(--o-font-ui);
+  letter-spacing: -0.01em;
+}
+.ordin-binder-exhibits > ol {
+  border-block: 1px solid var(--o-line);
+}
+.ordin-binder-exhibits > ol > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 9px 8px;
+}
+.ordin-binder-exhibits > ol > li + li {
+  border-top: 1px solid var(--o-line);
+}
+.ordin-binder-exhibits > ol > li[data-rehearsing='true'] {
+  background: var(--o-accent-soft);
+}
+.ordin-binder-num {
+  flex: none;
+  align-self: flex-start;
+  width: 32px;
+  padding-top: 2px;
+  color: var(--o-muted);
+  font: 600 var(--o-text-read) / 1.3 var(--o-font-ui);
+}
+.ordin-binder-exhibit {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  flex: 1 1 300px;
+  min-width: 0;
+}
+.ordin-binder-exhibit strong {
+  font: 600 var(--o-text-read) / 1.3 var(--o-font-ui);
+}
+.ordin-hearing-edit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-inline-start: -10px;
+}
+.ordin-hearing-edit button {
+  min-height: var(--o-control-sm);
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--o-radius-sm);
+  background: transparent;
+  color: var(--o-ink-2);
+  font: 500 var(--o-text-label) / 1 var(--o-font-ui);
+  text-decoration: underline;
+  text-decoration-color: var(--o-line-strong);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.ordin-hearing-edit button:hover:not(:disabled) {
+  background: var(--o-hover);
+  color: var(--o-ink);
+}
+.ordin-hearing-edit button:disabled {
+  color: var(--o-disabled);
+  text-decoration: none;
+  cursor: default;
+}
+.ordin-binder-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  color: var(--o-ink-2);
+  font: 500 var(--o-text-label) / 1.3 var(--o-font-ui);
+}
+.ordin-binder-status svg {
+  width: 18px;
+  height: 18px;
+}
+.ordin-binder-status select {
+  width: auto;
+  min-width: 150px;
+}
+.ordin-binder-exhibits li[data-status='admitted'] .ordin-binder-status svg {
+  color: var(--o-success);
+}
+.ordin-binder-present {
+  flex: none;
+}
+.ordin-binder-outline-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 8px;
+  border-top: 1px solid var(--o-line);
+}
+.ordin-binder-outline-empty p {
+  flex: 1 1 320px;
+  max-width: 64ch;
+}
+
+/* Lawyer-selected passages stay quiet until their sources are opened. */
+.odf-saved li {
+  border-bottom: 1px solid var(--o-line);
+  padding: 7px 0;
+  overflow-wrap: anywhere;
+}
+.odf-saved li > button[aria-expanded] {
+  display: flex;
+  align-items: baseline;
+  width: 100%;
+  text-align: left;
+  gap: 10px;
+  color: var(--o-ink);
+  font: 500 var(--o-text-ui)/1.45 var(--o-font-ui);
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.odf-saved li > button[aria-expanded]:hover {
+  background: var(--o-hover);
+}
+.odf-saved li > button[aria-expanded]::before {
+  content: '›';
+  color: var(--o-muted);
+}
+.odf-saved li > button[aria-expanded='true']::before {
+  transform: rotate(90deg);
+}
+.odf-saved small {
+  color: var(--o-muted);
+  margin-inline-start: auto;
+  white-space: nowrap;
+  font-size: var(--o-text-label);
+}
+.odf-passages {
+  display: grid;
+  gap: 12px;
+  padding: 10px 16px;
+}
+.odf-passages blockquote {
+  margin-block-start: 6px;
+  padding-inline-start: 10px;
+  border-inline-start: 2px solid var(--o-line);
+  color: var(--o-ink-2);
+  font: 400 var(--o-text-ui)/1.5 var(--o-font-ui);
+}
+.ordin-defense-filters > select {
+  width: auto;
+  max-width: 100%;
+}

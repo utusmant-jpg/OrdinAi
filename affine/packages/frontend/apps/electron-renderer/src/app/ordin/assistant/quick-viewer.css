@@ -1,0 +1,69 @@
+.oq-view .odi-head {
+  align-items: center;
+  padding-block: 9px;
+  border-bottom: 1px solid var(--o-line);
+}
+.oq-view .odi-head .o-btn svg {
+  width: 16px;
+  height: 16px;
+}
+.oq-view .oq-reading {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+}
+.oq-view .rec-panel.oq-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.oq-tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  padding: 8px var(--odi-pad);
+  gap: 10px;
+  border-bottom: 1px solid var(--o-line);
+  color: var(--o-muted);
+}
+.oq-tools .o-input {
+  flex: 1;
+  min-width: 0;
+  height: var(--o-control-sm);
+  font-size: var(--o-text-label);
+}
+.oq-text {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--odi-pad) var(--odi-pad);
+  font: 400 var(--o-text-ui)/1.55 var(--o-font-ui);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  tab-size: 4;
+}
+.oq-text p {
+  margin: 10px 0;
+}
+.oq-moment {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--o-line);
+}
+.oq-moment[data-current] {
+  background: var(--o-hover);
+  border-radius: var(--o-radius-control);
+}
+.oq-moment .ok-link {
+  color: var(--o-ink-2);
+  font-size: var(--o-text-caption);
+  font-variant-numeric: tabular-nums;
+}
+.oq-moment strong {
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+}

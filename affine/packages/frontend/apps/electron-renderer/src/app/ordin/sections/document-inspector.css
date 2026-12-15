@@ -1,0 +1,1285 @@
+/*
+ * One open file in the viewer pane (odi-*), read top to bottom:
+ * the file's name and what it is, the few things you can do with it, then
+ * the file itself. Recordings bring their own player styles.
+ */
+.odi-inspector {
+  --odi-pad: 10px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  color: var(--o-ink);
+  background: var(--o-surface);
+  font-size: var(--o-text-ui);
+  container: ordin-inspector / inline-size;
+}
+.odi-inspector [hidden] {
+  display: none !important;
+}
+
+/* ---------- The file's name and what it is ---------- */
+.odi-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px var(--odi-pad) 4px;
+}
+.odi-head > .ok-row-icon {
+  width: 22px;
+  height: 22px;
+  background: transparent;
+  color: var(--o-muted);
+}
+.odi-heading {
+  flex: 1;
+  min-width: 0;
+}
+.odi-heading h2 {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--o-ink);
+  font: 600 15px/1.35 var(--o-font-ui);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.odi-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 0;
+  margin: 1px 0 0;
+  color: var(--o-muted);
+  font: 400 var(--o-text-caption) / 1.4 var(--o-font-ui);
+  font-variant-numeric: tabular-nums;
+}
+.odi-sub > span:not(.ok-status):not(:first-child)::before {
+  content: '·';
+  margin: 0 8px;
+  color: var(--o-subtle);
+}
+.odi-sub > .odi-where {
+  overflow-wrap: anywhere;
+}
+.odi-sub > .ok-status {
+  margin-left: 10px;
+}
+.odi-close {
+  flex: none;
+}
+
+/* ---------- What you can do with it ---------- */
+.odi-actions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  padding: 1px var(--odi-pad) 5px;
+  border-bottom: 1px solid var(--o-line);
+}
+.odi-actions .o-btn {
+  padding-inline: 8px;
+  border-color: transparent;
+  background: transparent;
+  font-size: var(--o-text-label);
+  height: var(--o-control-sm);
+}
+.odi-actions .o-btn:hover:not(:disabled) {
+  background: var(--o-hover);
+}
+.odi-actions .o-btn svg {
+  width: 15px;
+  height: 15px;
+}
+.odi-actions .o-btn[aria-expanded='true'],
+.odi-actions .o-btn[aria-pressed='true'] {
+  border-color: var(--o-line);
+  background: var(--o-accent-soft);
+}
+.odi-more {
+  margin-left: auto;
+}
+.odi-menu {
+  position: absolute;
+  top: calc(100% - 2px);
+  right: var(--odi-pad);
+  z-index: 6;
+  display: grid;
+  gap: 2px;
+  box-sizing: border-box;
+  width: min(380px, calc(100% - 2 * var(--odi-pad)));
+  padding: 4px;
+  border-radius: var(--o-radius-lg);
+  background: var(--o-surface-raised);
+  box-shadow: var(--o-shadow-2);
+  animation: o-pop-in var(--o-dur) var(--o-ease-out);
+}
+.odi-menu > button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: var(--o-radius-md);
+  background: transparent;
+  color: var(--o-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.odi-menu > button:hover:not(:disabled),
+.odi-menu > button:focus-visible {
+  background: var(--o-hover);
+}
+.odi-menu > button:disabled {
+  color: var(--o-disabled);
+  cursor: default;
+}
+.odi-menu-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--o-radius-md);
+  background: transparent;
+  color: var(--o-ink-2);
+}
+.odi-menu-icon svg {
+  width: 16px;
+  height: 16px;
+}
+.odi-menu-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.odi-menu-text strong {
+  font: 600 var(--o-text-ui) / 1.3 var(--o-font-ui);
+}
+.odi-menu-text small {
+  color: var(--o-muted);
+  font: 400 var(--o-text-label) / 1.35 var(--o-font-ui);
+}
+
+/* Small round-cornered buttons that carry only an arrow, +, − or ×. */
+.odi-pager > button:not(.o-btn),
+.odi-zoom > button:not(.o-btn),
+.odi-find-line > button,
+.odi-details > header > button {
+  flex: none;
+  width: var(--o-control-sm);
+  height: var(--o-control-sm);
+  border: 0;
+  border-radius: var(--o-radius-control);
+  background: transparent;
+  color: var(--o-ink);
+}
+.odi-pager > button:not(.o-btn):hover:not(:disabled),
+.odi-zoom > button:not(.o-btn):hover:not(:disabled),
+.odi-find-line > button:hover:not(:disabled),
+.odi-details > header > button:hover {
+  background: var(--o-hover);
+}
+.odi-pager > button:not(.o-btn):disabled,
+.odi-zoom > button:not(.o-btn):disabled,
+.odi-find-line > button:disabled {
+  border-color: var(--o-line);
+  background: transparent;
+  color: var(--o-disabled);
+}
+.odi-pager > button:not(.o-btn) svg,
+.odi-zoom > button:not(.o-btn) svg,
+.odi-find-line > button svg,
+.odi-details > header > button svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ---------- Find in this file ---------- */
+.odi-find {
+  padding: 12px var(--odi-pad) 14px;
+  border-bottom: 1px solid var(--o-line);
+  background: var(--o-surface-sunken);
+  animation: o-fade-in var(--o-dur) var(--o-ease-out);
+}
+.odi-find-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.odi-find-field {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  height: 32px;
+  border: 1px solid var(--o-control-border);
+  border-radius: var(--o-radius-md);
+  background: var(--o-surface-raised);
+}
+.odi-find-field:focus-within {
+  border-color: var(--o-focus);
+  box-shadow: var(--o-ring);
+}
+.odi-find-field > svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0 6px 0 12px;
+  color: var(--o-subtle);
+}
+.odi-find-line input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 100%;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--o-ink);
+  font: 400 var(--o-text-read) / 1 var(--o-font-ui);
+  outline: none;
+}
+.odi-find-line input::placeholder {
+  color: var(--o-placeholder);
+}
+.odi-find-count {
+  flex: none;
+  padding: 0 12px 0 6px;
+  color: var(--o-muted);
+  font: 600 var(--o-text-label) / 1 var(--o-font-ui);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.odi-find-info,
+.odi-match {
+  margin: 10px 0 0;
+  overflow-wrap: anywhere;
+}
+.odi-find-info {
+  color: var(--o-muted);
+  font-size: var(--o-text-ui);
+  line-height: 1.45;
+}
+.odi-match {
+  display: grid;
+  gap: 4px;
+  padding: 10px 14px;
+  border-radius: var(--o-radius-md);
+  background: var(--o-surface-raised);
+  box-shadow: inset 0 0 0 1px var(--o-line);
+  font: 400 var(--o-text-ui) / 1.5 var(--o-font-ui);
+}
+.odi-match strong {
+  color: var(--o-muted);
+  font: 600 var(--o-text-label) / 1.4 var(--o-font-ui);
+  font-variant-numeric: tabular-nums;
+}
+.odi-match span {
+  color: var(--o-ink);
+}
+.odi-match mark,
+.odi-text mark {
+  border-radius: 2px;
+  background: var(--o-highlight);
+  color: var(--o-highlight-ink);
+}
+.odi-match mark {
+  padding: 0 2px;
+  box-shadow: 0 0 0 1px var(--o-highlight-strong);
+}
+
+/* ---------- File details ---------- */
+.odi-details {
+  padding: 12px var(--odi-pad) 16px;
+  border-bottom: 1px solid var(--o-line);
+  background: var(--o-surface-sunken);
+  animation: o-fade-in var(--o-dur) var(--o-ease-out);
+}
+.odi-details > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.odi-details h3,
+.odi-task-head h3 {
+  margin: 0;
+  color: var(--o-ink);
+  font: 600 var(--o-text-read) / 1.3 var(--o-font-ui);
+}
+.odi-details dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 8px 20px;
+  margin: 0;
+  font: 400 var(--o-text-ui) / 1.45 var(--o-font-ui);
+}
+.odi-details dt {
+  color: var(--o-muted);
+}
+.odi-details dd {
+  margin: 0;
+  color: var(--o-ink);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.odi-details dd + dd {
+  grid-column: 2;
+  color: var(--o-muted);
+}
+.odi-notice,
+.odi-foot-notice {
+  margin: 0;
+  padding: 6px var(--odi-pad, 12px);
+  border-bottom: 1px solid var(--o-line);
+  background: var(--o-info-soft);
+  color: var(--o-info);
+  font-size: var(--o-text-ui);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.odi-foot-notice {
+  border-top: 1px solid var(--o-line);
+  border-bottom: 0;
+  background: var(--o-warning-soft);
+  color: var(--o-warning);
+}
+
+/* ---------- Your note ---------- */
+.odi-mark {
+  display: grid;
+  gap: 8px;
+  padding: 12px var(--odi-pad) 14px;
+  border-bottom: 1px solid var(--o-line);
+  background: color-mix(in srgb, var(--o-highlight) 34%, var(--o-surface));
+  box-shadow: inset 4px 0 0 var(--o-highlight-strong);
+}
+.odi-mark-flag {
+  display: inline-block;
+  flex: none;
+  width: 12px;
+  height: 15px;
+  background: var(--o-highlight-strong);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+}
+.odi-mark-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--o-ink);
+  font: 600 var(--o-text-ui) / 1.3 var(--o-font-ui);
+}
+.odi-mark-where {
+  margin-left: auto;
+  overflow: hidden;
+  color: var(--o-muted);
+  font-weight: 500;
+  font-size: var(--o-text-label);
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.odi-mark-hint {
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+}
+.odi-mark textarea,
+.odi-input,
+.odi-select {
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid var(--o-control-border);
+  border-radius: var(--o-radius-control);
+  background: var(--o-surface-raised);
+  color: var(--o-ink);
+  font: 400 var(--o-text-ui) / 1.4 var(--o-font-ui);
+  transition:
+    border-color var(--o-dur-fast) var(--o-ease-out),
+    box-shadow var(--o-dur-fast) var(--o-ease-out);
+}
+.odi-mark textarea {
+  min-height: 64px;
+  padding: 10px 12px;
+  resize: vertical;
+  font-size: var(--o-text-read);
+  line-height: 1.5;
+}
+.odi-input {
+  height: var(--o-control-md);
+  padding: 0 10px;
+  font-variant-numeric: tabular-nums;
+}
+.odi-select {
+  height: var(--o-control-md);
+  padding: 0 32px 0 12px;
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--o-muted) 50%),
+    linear-gradient(135deg, var(--o-muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 17px) 50%,
+    calc(100% - 12px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.odi-mark textarea:hover,
+.odi-input:hover,
+.odi-select:hover {
+  border-color: var(--o-n-400);
+}
+.odi-mark textarea:focus-visible,
+.odi-input:focus-visible,
+.odi-select:focus-visible {
+  border-color: var(--o-accent);
+  outline: none;
+  box-shadow: var(--o-ring);
+}
+
+/* ---------- A task that takes the file's place for a while ---------- */
+.odi-task {
+  flex: 1 0 auto;
+  background: var(--o-surface);
+}
+.odi-task-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 6px var(--odi-pad);
+  border-bottom: 1px solid var(--o-line);
+  background: var(--o-surface);
+}
+
+/* ---------- Original / Text, and zoom ---------- */
+.odi-viewrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 6px;
+  padding: 4px var(--odi-pad);
+  border-bottom: 1px solid var(--o-line);
+}
+.odi-view-tools {
+  display: flex;
+  margin-left: auto;
+}
+.odi-view-tools:empty {
+  display: none;
+}
+.odi-viewbar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 5px var(--odi-pad);
+  border-bottom: 1px solid var(--o-line);
+}
+.odi-zoom {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.odi-zoom-word {
+  margin-right: 2px;
+  color: var(--o-muted);
+  font: 500 var(--o-text-label) / 1 var(--o-font-ui);
+}
+.odi-zoom > button:not(.o-btn) {
+  width: var(--o-control-sm);
+  height: var(--o-control-sm);
+}
+.odi-zoom-value {
+  min-width: 46px;
+  color: var(--o-ink);
+  font: 600 var(--o-text-ui) / 1 var(--o-font-ui);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.odi-zoom-fit {
+  margin-left: 4px;
+}
+
+/* ---------- The file itself ---------- */
+.odi-content,
+.odi-view {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+/* The player, its transcript and case moments scroll together; nothing
+   under the video is cut off by the pane. */
+.odi-view.odi-playback {
+  overflow-y: auto;
+}
+.odi-playback > * {
+  flex: none;
+}
+/* Shared by the recording and phone-message views. */
+.odi-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  min-width: 0;
+  padding: 6px var(--odi-pad, 12px);
+  border-bottom: 1px solid var(--o-line);
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+}
+.odi-controls form {
+  margin: 0;
+}
+.odi-controls label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+.odi-controls :focus-visible {
+  outline: 2px solid var(--o-focus);
+  outline-offset: 1px;
+}
+
+/* A page or photo, centred on a quiet ground. */
+.odi-sheet-scroll {
+  --odi-desk: var(--o-n-150);
+  box-sizing: border-box;
+  display: block;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  max-height: 68vh;
+  padding: 24px clamp(14px, 5%, 40px) 32px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--odi-desk);
+}
+:root[data-theme='dark'] .odi-sheet-scroll {
+  --odi-desk: var(--o-bg);
+}
+.odi-inspector .odi-sheet-scroll {
+  max-height: none;
+}
+.odi-sheet-scroll:focus-visible,
+.odi-text:focus-visible {
+  outline: 2px solid var(--o-focus);
+  outline-offset: -2px;
+}
+.odi-page {
+  display: block;
+  height: auto;
+  max-width: none;
+  margin: 0 auto;
+  border-radius: 2px;
+  background: var(--o-n-0);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--o-ink) 9%, transparent),
+    0 2px 8px color-mix(in srgb, var(--o-ink) 9%, transparent);
+  animation: o-fade-in var(--o-dur) var(--o-ease-out);
+}
+:root[data-theme='dark'] .odi-page {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--o-ink) 8%, transparent);
+}
+.odi-image {
+  display: block;
+  height: auto;
+  max-width: none;
+  margin: 0 auto;
+  border-radius: var(--o-radius-xs);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--o-ink) 9%, transparent);
+}
+.odi-page-loading {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  max-width: none;
+  margin: 0 auto;
+}
+.odi-page-skeleton {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 8.5 / 11;
+  padding: 12% 11%;
+  border-radius: 2px;
+  background: var(--o-surface-raised);
+  box-shadow: 0 0 0 1px var(--o-line);
+}
+.odi-page-skeleton i:first-child {
+  width: 55%;
+  height: 16px;
+  margin-bottom: 12px;
+}
+.odi-page-skeleton i:nth-child(3) {
+  width: 92%;
+}
+.odi-page-skeleton i:last-child {
+  width: 70%;
+}
+.odi-page-loading .odi-loading {
+  padding: 0;
+}
+.odi-view-note {
+  margin: 0;
+  padding: 6px var(--odi-pad, 12px);
+  border-top: 1px solid var(--o-line);
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+  line-height: 1.45;
+}
+
+/* Turning pages: large, centred, under the page. */
+.odi-pagebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 16px;
+  padding: 6px var(--odi-pad, 12px);
+  border-top: 1px solid var(--o-line);
+  background: var(--o-surface);
+}
+.odi-pager {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.odi-pager > button:not(.o-btn) {
+  width: 44px;
+  height: 44px;
+}
+.odi-page-entry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px;
+  color: var(--o-ink);
+  font: 500 var(--o-text-read) / 1 var(--o-font-ui);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.odi-page-entry input {
+  box-sizing: content-box;
+  height: 38px;
+  padding: 0 6px;
+  border: 1px solid var(--o-control-border);
+  border-radius: var(--o-radius-control);
+  background: var(--o-surface-raised);
+  color: var(--o-ink);
+  font: 600 var(--o-text-read) / 1 var(--o-font-ui);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  outline: none;
+}
+.odi-page-entry input:focus-visible {
+  border-color: var(--o-accent);
+  box-shadow: var(--o-ring);
+}
+.odi-page-count {
+  color: var(--o-muted);
+}
+.odi-pagebar-side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.odi-pagebar-side:empty {
+  display: none;
+}
+.odi-pagebar-side .o-btn {
+  height: var(--o-control-md);
+  font-size: var(--o-text-ui);
+}
+
+/* ---------- A quiet fold for things rarely needed ---------- */
+.odi-fold {
+  border-top: 1px solid var(--o-line);
+  white-space: normal;
+}
+.odi-fold > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--odi-pad, 18px);
+  color: var(--o-ink-2);
+  font: 500 var(--o-text-ui) / 1.3 var(--o-font-ui);
+  cursor: pointer;
+}
+.odi-fold > summary:hover {
+  background: var(--o-hover);
+  color: var(--o-ink);
+}
+.odi-fold-body {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 4px var(--odi-pad, 18px) 14px;
+  color: var(--o-muted);
+  font: 400 var(--o-text-label) / 1.5 var(--o-font-ui);
+  overflow-wrap: anywhere;
+}
+.odi-fold-body p {
+  margin: 0;
+}
+.odi-text .odi-reading {
+  margin: 0 0 14px;
+  border: 1px solid var(--o-line);
+  border-radius: var(--o-radius-md);
+  font-family: var(--o-font-ui);
+}
+.odi-text .odi-reading > summary {
+  padding: 0 14px;
+  border-radius: inherit;
+}
+.odi-text .odi-reading .odi-fold-body {
+  padding: 4px 14px 14px;
+}
+
+/* ---------- Nothing to show, loading, and things that went wrong ---------- */
+.odi-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  max-width: 56ch;
+  padding: 28px var(--odi-pad, 18px);
+  color: var(--o-muted);
+  font-size: var(--o-text-ui);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.odi-empty h3,
+.odi-empty p,
+.odi-text p {
+  margin: 0;
+}
+.odi-empty h3 {
+  color: var(--o-ink);
+  font: 600 var(--o-text-h3) / 1.3 var(--o-font-ui);
+}
+.odi-empty > div,
+.odi-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.odi-empty-card {
+  box-sizing: border-box;
+  align-items: center;
+  width: min(440px, calc(100% - 32px));
+  margin: 32px auto;
+  padding: 28px 24px;
+  border-radius: var(--o-radius-lg);
+  background: var(--o-surface-raised);
+  box-shadow: inset 0 0 0 1px var(--o-line);
+  text-align: center;
+}
+.odi-empty-card .odi-empty-actions {
+  justify-content: center;
+}
+.odi-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--o-radius-md);
+  background: var(--o-warning-soft);
+  color: var(--o-warning);
+  font: 700 22px/1 var(--o-font-ui);
+}
+.odi-relink-notice {
+  flex-basis: 100%;
+  color: var(--o-ink-2);
+}
+.odi-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 24px var(--odi-pad, 18px);
+  color: var(--o-muted);
+  font-size: var(--o-text-ui);
+}
+
+/* ---------- Reading the text ---------- */
+.odi-readbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 6px var(--odi-pad, 12px);
+  border-bottom: 1px solid var(--o-line);
+}
+.odi-readbar .o-btn svg {
+  width: 18px;
+  height: 18px;
+}
+.odi-readbar-jump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+.odi-part {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--o-muted);
+  font: 500 var(--o-text-ui) / 1 var(--o-font-ui);
+}
+.odi-location {
+  max-width: min(100%, 260px);
+}
+.odi-reader-pages {
+  color: var(--o-ink);
+  font: 500 var(--o-text-ui) / 1 var(--o-font-ui);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.odi-goto {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+.odi-goto label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--o-muted);
+  font: 500 var(--o-text-ui) / 1 var(--o-font-ui);
+  white-space: nowrap;
+}
+.odi-goto .odi-input {
+  width: 96px;
+}
+.odi-text {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 22px clamp(18px, 6%, 40px) 40px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--o-ink);
+  background: var(--o-surface-raised);
+  font-size: var(--o-text-read);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.odi-text-doc {
+  font-family: var(--o-font-doc);
+  font-size: var(--o-text-doc);
+  line-height: 1.7;
+}
+.odi-text-doc > p {
+  max-width: 68ch;
+}
+.odi-text-plain {
+  padding: 0 0 40px;
+  font: 400 14px/1.75 var(--o-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.odi-text-plain > strong {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: block;
+  padding: 8px clamp(18px, 6%, 40px);
+  border-bottom: 1px solid var(--o-line);
+  background: var(--o-surface-raised);
+  color: var(--o-muted);
+  font: 600 var(--o-text-label) / 1.4 var(--o-font-ui);
+}
+.odi-text-plain > p {
+  padding: 14px clamp(18px, 6%, 40px) 0;
+}
+.odi-pinpoint-note {
+  max-width: 68ch;
+  margin: 0 0 14px !important;
+  padding: 10px 14px;
+  border-radius: var(--o-radius-md);
+  background: var(--o-info-soft);
+  color: var(--o-info);
+  font: 400 var(--o-text-ui) / 1.45 var(--o-font-ui);
+  white-space: normal;
+}
+.odi-pinpoint-note[data-tone='warning'] {
+  background: var(--o-warning-soft);
+  color: var(--o-warning);
+}
+.odi-text mark {
+  padding: 2px 0;
+  box-shadow: 0 0 0 2px var(--o-highlight);
+}
+.odi-text mark.odi-text-location {
+  box-shadow:
+    0 0 0 2px var(--o-highlight),
+    -6px 0 0 2px var(--o-highlight-strong);
+}
+.odi-text-location span {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.odi-source-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--o-ink);
+  font: 400 var(--o-text-ui) / 1.45 var(--o-font-ui);
+  font-variant-numeric: tabular-nums;
+  white-space: normal;
+}
+.odi-source-table :is(th, td) {
+  min-width: 6rem;
+  max-width: 24rem;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--o-line);
+  border-inline-end: 1px solid var(--o-line);
+  text-align: start;
+  vertical-align: top;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.odi-source-table th {
+  position: sticky;
+  top: 0;
+  background: var(--o-surface-sunken);
+  color: var(--o-muted);
+  font-weight: 600;
+}
+
+/* ---------- Questions about this file ---------- */
+.odi-source-chat {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 52%;
+  min-height: 260px;
+  border-top: 2px solid var(--o-line-strong);
+  background: var(--o-surface);
+}
+.odi-chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px var(--odi-pad);
+  border-bottom: 1px solid var(--o-line);
+}
+.odi-chat-title {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.odi-chat-title strong {
+  font: 600 var(--o-text-ui) / 1.3 var(--o-font-ui);
+}
+.odi-chat-title small {
+  color: var(--o-muted);
+  font: 400 var(--o-text-label) / 1.3 var(--o-font-ui);
+}
+.odi-source-chat > .ordin-assistant {
+  flex: 1;
+  min-height: 0;
+}
+
+/* ---------- Make a redacted copy (odr-*) ---------- */
+.odr {
+  display: grid;
+  gap: 16px;
+  padding: 16px var(--odi-pad, 18px) 24px;
+  color: var(--o-ink);
+  font: 400 var(--o-text-ui) / 1.5 var(--o-font-ui);
+}
+.odr-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--o-muted);
+  font-weight: 500;
+}
+.odr-steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.odr-step-dot {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--o-radius-full);
+  background: var(--o-accent-soft);
+  color: var(--o-ink-2);
+  font: 600 var(--o-text-label) / 1 var(--o-font-ui);
+}
+.odr-steps li[data-state='current'] {
+  color: var(--o-ink);
+  font-weight: 600;
+}
+.odr-steps li[data-state='current'] .odr-step-dot {
+  background: var(--o-accent);
+  color: var(--o-on-accent);
+}
+.odr-steps li[data-state='done'] .odr-step-dot {
+  background: var(--o-success-soft);
+  color: var(--o-success);
+}
+.odr-lede {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--o-ink-2);
+}
+.odr-fields {
+  display: grid;
+  gap: 16px;
+}
+.odr-fields label {
+  display: grid;
+  gap: 4px;
+}
+.odr-label {
+  margin: 0;
+  color: var(--o-ink);
+  font-weight: 600;
+}
+.odr-hint {
+  margin: 0;
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+  line-height: 1.45;
+}
+.odr-fields :is(input, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--o-control-border);
+  border-radius: var(--o-radius-control);
+  background: var(--o-surface-raised);
+  color: var(--o-ink);
+  font: 400 var(--o-text-read) / 1.45 var(--o-font-ui);
+  resize: vertical;
+}
+.odr-fields :is(input, textarea)::placeholder {
+  color: var(--o-placeholder);
+}
+.odr-fields :is(input, textarea):focus-visible {
+  border-color: var(--o-accent);
+  outline: none;
+  box-shadow: var(--o-ring);
+}
+.odr-action,
+.odr-save {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.odr-preview {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--o-radius-lg);
+  background: var(--o-surface-sunken);
+  box-shadow: inset 0 0 0 1px var(--o-line);
+}
+.odr-preview-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.odr-preview-head h4 {
+  margin: 0;
+  font: 600 var(--o-text-read) / 1.3 var(--o-font-ui);
+}
+.odr-preview-head .ok-status {
+  white-space: normal;
+}
+.odr-summary {
+  margin: 0;
+  color: var(--o-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.odr-pages {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: 14px;
+}
+.odr-pages figure {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+.odr-pages figcaption {
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+}
+.odr-pages img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--o-n-0);
+  box-shadow: 0 0 0 1px var(--o-line-strong);
+}
+.odr-preview pre {
+  max-height: 180px;
+  margin: 0;
+  padding: 12px 14px;
+  overflow: auto;
+  border-radius: var(--o-radius-md);
+  background: var(--o-surface-raised);
+  box-shadow: inset 0 0 0 1px var(--o-line);
+  color: var(--o-ink);
+  font: 400 14px/1.6 var(--o-font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.odr-technical {
+  border: 1px solid var(--o-line);
+  border-radius: var(--o-radius-md);
+  background: var(--o-surface-raised);
+}
+.odr-technical > summary {
+  padding: 0 14px;
+  border-radius: inherit;
+}
+.odr-hashes,
+.odr-regions {
+  margin: 0;
+  padding: 0 14px 12px;
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+.odr-hashes dd {
+  margin: 0 0 8px;
+}
+.odr-hashes code {
+  font: 400 12.5px/1.5 var(--o-font-mono);
+}
+.odr-notice {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--o-radius-md);
+  background: var(--o-info-soft);
+  color: var(--o-info);
+  overflow-wrap: anywhere;
+}
+
+/* Fields draw their own focus ring; the pane's outline would double it. */
+.odi-inspector
+  :is(
+    .odi-find-line input,
+    .odi-mark textarea,
+    .odi-page-entry input,
+    .odi-input,
+    .odi-select,
+    .odr-fields input,
+    .odr-fields textarea
+  ):focus-visible,
+.os-compare-picker > select:focus-visible {
+  outline: 0;
+}
+
+/* ---------- Narrow panes ---------- */
+/* Words alone keep the four actions on one row in the usual pane width. */
+@container ordin-inspector (max-width: 540px) {
+  .odi-actions > .o-btn,
+  .odi-more,
+  .odi-more > .o-btn {
+    flex: 1 1 auto;
+  }
+  .odi-actions .o-btn > svg {
+    display: none;
+  }
+  .odi-more {
+    display: flex;
+    margin-left: 0;
+  }
+  .odi-zoom-word {
+    display: none;
+  }
+}
+@container ordin-inspector (max-width: 362px) {
+  .odi-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .odi-actions .o-btn > svg {
+    display: block;
+  }
+}
+@container ordin-inspector (max-width: 420px) {
+  .odi-inspector {
+    --odi-pad: 12px;
+  }
+  .odi-head > .ok-row-icon {
+    display: none;
+  }
+  .odi-heading h2 {
+    font-size: var(--o-text-ui);
+  }
+  .odi-zoom-fit {
+    display: none;
+  }
+}
+
+/* A stacked comparison, open search or file chat may leave less vertical
+   space than the controls need. Let each inspector scroll independently
+   while keeping its evidence and bottom actions reachable. */
+.odi-inspector > :not(.odi-content),
+.odi-inspector .odi-view > :not(.odi-sheet-scroll, .odi-text) {
+  flex-shrink: 0;
+}
+.odi-inspector > .odi-content {
+  min-height: 10rem;
+}
+.odi-inspector > .odi-content:has(.odi-sheet-scroll, .odi-text, .odi-empty),
+.odi-inspector .odi-view:not(.odi-playback) {
+  flex: 1 0 auto;
+}
+.odi-inspector :is(.odi-sheet-scroll, .odi-text) {
+  contain: size;
+  min-height: 14rem;
+  overscroll-behavior-y: auto;
+}

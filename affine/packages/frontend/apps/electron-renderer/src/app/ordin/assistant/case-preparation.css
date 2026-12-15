@@ -1,0 +1,233 @@
+/*
+ * Matter recording preparation: one compact card with a plain status, a calm
+ * progress meter and one-line provider consent. Used on Files, matter home
+ * and the chat case picker.
+ */
+.ordin-prep {
+  container: ordin-prep / inline-size;
+  margin: 0 0 4px;
+  color: var(--o-ink);
+  font: 400 var(--o-text-ui) / var(--o-leading-ui, 1.45) var(--o-font-ui);
+  text-align: start;
+  border-bottom: 1px solid var(--o-line);
+}
+.ordin-prep.ordin-prep p {
+  max-width: none;
+  margin: 0;
+}
+.ordin-coverage + .ordin-prep {
+  margin-top: var(--o-space-3);
+}
+.ordin-prep svg {
+  flex: none;
+}
+
+/* ---------- Title row ---------- */
+.ordin-prep-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  min-height: 30px;
+  padding: 3px 0;
+}
+.ordin-prep-glyph {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--o-muted);
+}
+.ordin-prep-glyph svg {
+  width: 14px;
+  height: 14px;
+}
+.ordin-prep .ordin-prep-head h3 {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--o-ink);
+  font: 550 var(--o-text-label) / 18px var(--o-font-ui);
+  letter-spacing: -0.003em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ordin-prep-head .o-pill .o-spinner {
+  width: 10px;
+  height: 10px;
+  border-width: 1.5px;
+}
+.ordin-prep-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: auto;
+}
+
+/* Thin completion meter (tiles and the live progress row). */
+.ordin-prep-meter {
+  display: flex;
+  height: 3px;
+  margin-top: 4px;
+  overflow: hidden;
+  border-radius: var(--o-radius-full);
+  background: var(--o-line);
+}
+.ordin-prep-meter > span {
+  border-radius: inherit;
+  background: var(--tile-tone, var(--o-accent));
+  transition: width var(--o-dur-slow) var(--o-ease-out);
+}
+.ordin-prep-meter[data-indeterminate] > span {
+  width: 32%;
+  animation: ordin-prep-sweep 1.3s var(--o-ease-in-out) infinite;
+}
+@keyframes ordin-prep-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(320%);
+  }
+}
+
+/* ---------- Body: progress, callouts, status rows ---------- */
+.ordin-prep-body {
+  display: grid;
+  gap: 3px;
+  padding: 0 0 5px;
+}
+.ordin-prep-progress {
+  display: grid;
+  gap: 4px;
+}
+.ordin-prep-progress[data-muted] {
+  border-color: var(--o-line);
+  background: var(--o-surface-sunken);
+}
+.ordin-prep-progress-copy {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+.ordin-prep-progress-label {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--o-ink-2);
+  font: 400 var(--o-text-ui) / 20px var(--o-font-ui);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ordin-prep-progress-label strong {
+  color: var(--o-ink);
+  font-weight: 500;
+}
+.ordin-prep-progress-count {
+  color: var(--o-accent-ink);
+  font: 500 var(--o-text-label) / 20px var(--o-font-ui);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ordin-prep-progress .ordin-prep-meter {
+  grid-column: 1 / -1;
+  background: color-mix(in srgb, var(--o-accent) 16%, transparent);
+}
+
+.ordin-prep-consent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 4px 8px;
+  border-radius: var(--o-radius-control);
+  background: var(--o-info-soft);
+  color: var(--o-info);
+}
+.ordin-prep-consent svg {
+  width: 16px;
+  height: 16px;
+}
+.ordin-prep .ordin-prep-consent p {
+  min-width: 0;
+  color: var(--o-ink-2);
+  font: 400 var(--o-text-ui) / 20px var(--o-font-ui);
+}
+.ordin-prep-consent strong {
+  color: var(--o-ink);
+  font-weight: 600;
+}
+
+.ordin-prep .ordin-prep-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 2px 0;
+  color: var(--o-muted);
+  font: 400 var(--o-text-label) / 18px var(--o-font-ui);
+}
+.ordin-prep-row > svg,
+.ordin-prep-row > .o-spinner {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  color: var(--o-muted);
+}
+.ordin-prep-row > .o-spinner {
+  width: 12px;
+  height: 12px;
+  margin: 4px 2px 0;
+}
+.ordin-prep-row[data-tone='success'] > svg {
+  color: var(--o-success);
+}
+.ordin-prep-row[data-tone='warning'] > svg {
+  color: var(--o-ink-2);
+}
+
+/* ---------- Helper line ---------- */
+.ordin-prep-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 20px;
+}
+.ordin-prep .ordin-prep-helper {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-inline-start: 19px;
+  color: var(--o-subtle);
+  font: 400 var(--o-text-label) / 18px var(--o-font-ui);
+}
+.ordin-prep-helper > svg {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 13px;
+  height: 13px;
+}
+.ordin-prep-helper > span + span {
+  margin-inline-start: 6px;
+}
+/* ---------- Narrow hosts (chat case picker, document dock open) ---------- */
+@container ordin-prep (max-width: 520px) {
+  .ordin-prep-actions {
+    flex-basis: 100%;
+    justify-content: flex-end;
+    margin-inline-start: 0;
+  }
+}
+
+.ordin-prep-cost {
+  margin: 4px 0 0;
+  color: var(--o-ink-2);
+  font: 400 var(--o-text-ui) / 20px var(--o-font-ui);
+}
+.ordin-prep-cost summary {
+  cursor: pointer;
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+}

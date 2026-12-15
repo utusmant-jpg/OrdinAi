@@ -1,0 +1,120 @@
+name: Signed Windows installers
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish both signed installers to GitHub Releases
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: windows-release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.repository == 'utusmant-jpg/OrdinAi' && github.ref == 'refs/heads/main'
+    runs-on: windows-2025
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      id-token: write
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check the signing profile
+        env:
+          ENDPOINT: ${{ vars.AZURE_SIGNING_ENDPOINT }}
+          ACCOUNT: ${{ vars.AZURE_SIGNING_ACCOUNT }}
+          PROFILE: ${{ vars.AZURE_SIGNING_PROFILE }}
+        run: |
+          if (!$env:PROFILE -or !$env:ACCOUNT -or $env:ENDPOINT -notmatch '^https://[a-z0-9-]+\.codesigning\.azure\.net/?$') {
+            throw 'Set up Microsoft Public Trust as described in docs/windows-signing.md.'
+          }
+          $metadata = Join-Path $env:RUNNER_TEMP 'signing.json'
+          @{
+            Endpoint = $env:ENDPOINT
+            CodeSigningAccountName = $env:ACCOUNT
+            CertificateProfileName = $env:PROFILE
+            CorrelationId = $env:GITHUB_SHA
+            ExcludeCredentials = @('ManagedIdentityCredential','WorkloadIdentityCredential','SharedTokenCacheCredential','VisualStudioCredential','VisualStudioCodeCredential','AzurePowerShellCredential','AzureDeveloperCliCredential','InteractiveBrowserCredential')
+          } | ConvertTo-Json | Set-Content $metadata -Encoding utf8NoBOM
+          "ORDIN_AZURE_SIGNING_METADATA=$metadata" >> $env:GITHUB_ENV
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.23.2'
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
+        with:
+          dotnet-version: 10.0.x
+      - name: Prepare NSIS, Windows SignTool and Microsoft Artifact Signing
+        run: |
+          choco install nsis -y --no-progress
+          if ($LASTEXITCODE) { throw 'NSIS installation failed' }
+          $sdk = Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin\10.0.*\x64\signtool.exe' |
+            Where-Object { [version]$_.Directory.Parent.Name -ge [version]'10.0.22621.0' } |
+            Sort-Object { [version]$_.Directory.Parent.Name } -Descending | Select-Object -First 1
+          if (!$sdk) { throw 'Windows SDK missing' }
+          $sdk.DirectoryName >> $env:GITHUB_PATH
+          'C:\Program Files (x86)\NSIS' >> $env:GITHUB_PATH
+          $zip = Join-Path $env:RUNNER_TEMP 'client.zip'
+          $client = Join-Path $env:RUNNER_TEMP 'client'
+          Invoke-WebRequest 'https://api.nuget.org/v3-flatcontainer/microsoft.artifactsigning.client/1.0.151/microsoft.artifactsigning.client.1.0.151.nupkg' -OutFile $zip
+          if ((Get-FileHash $zip).Hash -ne '35375a4bc4e1102da729fc3d8d9925f774c3baae6b8b7ff6398d948ca9ab0d8a') { throw 'Unexpected signing client' }
+          Expand-Archive $zip $client
+          "ORDIN_AZURE_SIGNING_DLIB=$client\bin\x64\Azure.CodeSigning.Dlib.dll" >> $env:GITHUB_ENV
+      - name: Build both architectures from main
+        run: |
+          foreach ($arch in 'x64','arm64') {
+            npm run windows:build -- --platform win32 --arch $arch --out "$env:RUNNER_TEMP\apps"
+            if ($LASTEXITCODE) { throw "Build failed for $arch" }
+          }
+      - uses: azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Sign, timestamp and verify
+        run: |
+          foreach ($arch in 'x64','arm64') {
+            npm run windows:installer -- "$env:RUNNER_TEMP\apps\Ordin-win32-$arch" "$env:RUNNER_TEMP\release" $arch
+            if ($LASTEXITCODE) { throw "Signing failed for $arch" }
+          }
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $tag = "v$version-" + $env:GITHUB_SHA.Substring(0,8)
+          "RELEASE_TAG=$tag" >> $env:GITHUB_ENV
+          Set-Location "$env:RUNNER_TEMP\release"
+          foreach ($file in 'Ordin-Setup-x64.exe','Ordin-Setup-ARM64.exe') {
+            $sig = Get-AuthenticodeSignature $file
+            if ($sig.Status -ne 'Valid' -or !$sig.TimeStamperCertificate) { throw "Invalid signature on $file" }
+            $hash = (Get-FileHash $file).Hash.ToLowerInvariant()
+            "$hash  $file" >> SHA256SUMS.txt
+            "$file verified for $($sig.SignerCertificate.Subject)" >> $env:GITHUB_STEP_SUMMARY
+          }
+          Get-Content SHA256SUMS.txt >> $env:GITHUB_STEP_SUMMARY
+      - name: Publish both downloads together
+        if: inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          Set-Location "$env:RUNNER_TEMP\release"
+          $tag = $env:RELEASE_TAG
+          $base = "https://github.com/$env:GH_REPO/releases/download/$tag"
+          $notes = "Choose [Windows x64 for Intel or AMD]($base/Ordin-Setup-x64.exe) or [Windows ARM64 for Snapdragon and Arm]($base/Ordin-Setup-ARM64.exe). Open the installer and choose whether to add a desktop shortcut."
+          gh release create $tag --draft --target $env:GITHUB_SHA --title "Ordin for Windows $tag" --notes $notes Ordin-Setup-x64.exe Ordin-Setup-ARM64.exe SHA256SUMS.txt
+          if ($LASTEXITCODE) { throw 'Upload failed' }
+          $uri = gh release view $tag --json apiUrl --jq .apiUrl
+          if ($LASTEXITCODE -or !$uri) { throw 'Unable to inspect draft release' }
+          $release = gh api $uri | ConvertFrom-Json
+          if ($LASTEXITCODE -or !$release.draft -or $release.target_commitish -ne $env:GITHUB_SHA) { throw 'Unexpected release target' }
+          foreach ($file in 'Ordin-Setup-x64.exe','Ordin-Setup-ARM64.exe','SHA256SUMS.txt') {
+            $asset = $release.assets | Where-Object name -eq $file
+            if ($asset.state -ne 'uploaded' -or $asset.digest -ne "sha256:$((Get-FileHash $file).Hash)") { throw "GitHub digest mismatch for $file" }
+          }
+          gh release edit $tag --draft=false --latest
+          if ($LASTEXITCODE) { throw 'Publication failed' }

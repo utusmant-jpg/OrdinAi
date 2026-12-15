@@ -1,0 +1,397 @@
+/*
+ * Things Ordin made: a Word document, slides, a spreadsheet or a picture.
+ * In the conversation each is a card that says what it is and offers
+ * labelled buttons; beside the conversation it is shown page by page.
+ */
+.ordin-work-card {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 12px;
+  max-width: 72ch;
+  margin-top: 18px;
+  padding-block: 12px;
+  border-block: 1px solid var(--o-line);
+}
+.ordin-work-card-preview {
+  display: grid;
+  place-items: center;
+  align-self: start;
+  width: 112px;
+  height: 112px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--o-line);
+  border-radius: var(--o-radius-md);
+  background: var(--o-surface-sunken);
+  color: var(--o-muted);
+  cursor: pointer;
+  transition: border-color var(--o-dur-fast) var(--o-ease-out);
+}
+.ordin-work-card-preview:not(:disabled):hover {
+  border-color: var(--o-ink);
+}
+.ordin-work-card-preview:disabled {
+  cursor: default;
+}
+.ordin-work-card-preview:focus-visible {
+  outline: 2px solid var(--o-focus);
+  outline-offset: 2px;
+}
+.ordin-work-card-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  background: var(--o-n-0);
+}
+.ordin-work-card-preview svg {
+  width: 40px;
+  height: 40px;
+}
+.ordin-work-card-body {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+.ordin-work-card-kind {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--o-muted);
+  font: 600 var(--o-text-label) / 1.3 var(--o-font-ui);
+}
+.ordin-work-card-kind svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  color: var(--o-ink-2);
+}
+.ordin-work-card-title {
+  margin: 0;
+  color: var(--o-ink);
+  font: 600 var(--o-text-h3) / 1.25 var(--o-font-ui);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.ordin-work-card-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+  line-height: 1.45;
+}
+.ordin-work-card-check.is-open {
+  color: var(--o-warning);
+  font-weight: 500;
+}
+.ordin-work-card-check svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  color: var(--o-warning-icon);
+}
+.ordin-work-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.ordin-work-card-actions .o-btn[data-variant='primary'] {
+  min-width: 68px;
+}
+.ordin-work-card-status {
+  margin: 4px 0 0;
+  color: var(--o-ink-2);
+  font-size: var(--o-text-label);
+}
+
+/* A picture drawn for the answer: shown whole, with its buttons below. */
+.ordin-work-figure {
+  display: grid;
+  gap: 12px;
+  max-width: 72ch;
+  margin: 18px 0 0;
+  padding-block: 6px;
+}
+.ordin-work-figure-image {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--o-line);
+  border-radius: var(--o-radius-md);
+  background: var(--o-n-0);
+  cursor: zoom-in;
+}
+.ordin-work-figure-image:disabled {
+  cursor: default;
+}
+.ordin-work-figure-image:focus-visible {
+  outline: 2px solid var(--o-focus);
+  outline-offset: 2px;
+}
+.ordin-work-figure-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ordin-work-figure figcaption {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 0 4px 2px;
+}
+.ordin-work-figure-title {
+  flex: 1 1 200px;
+  min-width: 0;
+  color: var(--o-ink);
+  font: 600 var(--o-text-read) / 1.3 var(--o-font-ui);
+  overflow-wrap: anywhere;
+}
+.ordin-work-figure-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ordin-standalone-work .ordin-work-figure > .ordin-work-card-body {
+  padding: 0 4px 4px;
+}
+.ordin-standalone-work .ordin-work-viewer {
+  margin-top: 12px;
+  border: 1px solid var(--o-line);
+  border-radius: var(--o-radius-lg);
+}
+
+/* Beside the conversation: the whole file, page by page. */
+.ordin-work-viewer {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  container-type: inline-size;
+}
+.ordin-work-viewer-head {
+  display: grid;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--o-line);
+}
+.ordin-work-viewer-head > div:first-child {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.ordin-work-viewer-head h2 {
+  margin: 0;
+  color: var(--o-ink);
+  font: 600 var(--o-text-h2) / 1.2 var(--o-font-ui);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.ordin-work-viewer-head .ordin-work-card-actions {
+  margin-top: 0;
+}
+.ordin-work-review,
+.ordin-work-editor {
+  border: 1px solid var(--o-line);
+  border-radius: var(--o-radius-lg);
+  background: var(--o-surface-raised);
+  font-size: var(--o-text-ui);
+}
+.ordin-work-review {
+  border-color: var(--o-warning-line);
+  background: var(--o-warning-soft);
+  color: var(--o-warning);
+}
+:is(.ordin-work-review, .ordin-work-editor) > summary {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 16px;
+  font-weight: 600;
+}
+.ordin-work-editor > summary {
+  color: var(--o-ink);
+}
+:is(.ordin-work-review, .ordin-work-editor) > ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0 16px 14px 36px;
+  line-height: 1.5;
+}
+.ordin-work-editor > ul {
+  padding-left: 16px;
+  list-style: none;
+}
+.ordin-work-editor fieldset {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0 16px 16px;
+  border: 0;
+}
+.ordin-work-editor label {
+  display: grid;
+  gap: 6px;
+  color: var(--o-ink);
+  font-size: var(--o-text-label);
+  font-weight: 600;
+}
+.ordin-work-editor label:has(input[type='checkbox']) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+.ordin-work-editor :is(input:not([type='checkbox']), select) {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--o-control-md);
+  padding: 0 12px;
+  border: 1px solid var(--o-control-border);
+  border-radius: var(--o-radius-control);
+  background: var(--o-surface);
+  color: var(--o-ink);
+  font: 400 var(--o-text-ui) / 1 var(--o-font-ui);
+}
+.ordin-work-editor fieldset > div:not(.ordin-work-card-actions) {
+  display: grid;
+  gap: 6px;
+}
+.ordin-work-editor p {
+  margin: 0;
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+  line-height: 1.5;
+}
+.ordin-work-editor > p[role='status'] {
+  padding: 0 16px 12px;
+}
+.ordin-work-editor > p[role='status']:empty {
+  display: none;
+}
+.ordin-work-editor button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ordin-work-count {
+  margin: 0;
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+}
+.ordin-work-pages {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 16px;
+  border-radius: var(--o-radius-lg);
+  background: var(--o-surface-sunken);
+  list-style: none;
+}
+.ordin-work-pages img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--o-line-strong);
+  border-radius: var(--o-radius-xs);
+  background: var(--o-n-0);
+}
+.ordin-work-empty {
+  padding: 32px 16px;
+  color: var(--o-muted);
+  font-size: var(--o-text-ui);
+  text-align: center;
+}
+
+/* What will be sent to an online service, before it is sent. */
+.ordin-consent-items {
+  display: grid;
+  gap: 6px;
+  max-height: 40vh;
+  margin: 4px 0 0;
+  padding: 12px 14px 12px 32px;
+  overflow: auto;
+  border: 1px solid var(--o-line);
+  border-radius: var(--o-radius-md);
+  background: var(--o-surface-sunken);
+  color: var(--o-ink);
+  font-size: var(--o-text-ui);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.ordin-consent-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+/* "Ordin will remember this", with Undo. */
+.ordin-learned {
+  max-width: 72ch;
+  margin: 16px 0 0;
+  padding: 14px 16px;
+  border: 1px solid var(--o-info-line);
+  border-radius: var(--o-radius-lg);
+  background: var(--o-info-soft);
+  color: var(--o-info);
+}
+.ordin-learned-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 0;
+  font: 600 var(--o-text-ui) / 1.3 var(--o-font-ui);
+}
+.ordin-learned-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+}
+.ordin-learned-actions .o-btn {
+  color: var(--o-ink);
+}
+.ordin-learned ul {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ordin-learned li {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  color: var(--o-ink);
+  font-size: var(--o-text-ui);
+  line-height: 1.5;
+}
+.ordin-learned-skill {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: var(--o-radius-tag);
+  background: var(--o-surface-raised);
+  color: var(--o-ink-2);
+  font-size: var(--o-text-caption);
+  font-weight: 600;
+}
+
+@container (max-width: 520px) {
+  .ordin-work-card {
+    grid-template-columns: 1fr;
+  }
+  .ordin-work-card-preview {
+    width: 100%;
+    height: 132px;
+  }
+}

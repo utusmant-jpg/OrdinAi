@@ -1,0 +1,159 @@
+.ort {
+  min-width: 0;
+  container-type: inline-size;
+  font-size: var(--o-text-ui);
+  color: var(--o-ink);
+  overflow-wrap: anywhere;
+}
+.ort p {
+  margin: 0;
+}
+.ort-bar,
+.ort-paging,
+.ort-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.ort-bar {
+  margin-bottom: 10px;
+}
+.ort-bar select.o-btn {
+  width: auto;
+  max-width: 100%;
+  font-size: var(--o-text-label);
+}
+.ort-bar .ov-filter {
+  margin-inline-start: auto;
+  min-width: min(190px, 100%);
+  flex-basis: 254px;
+}
+.ort-meta,
+.ort-paging {
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+  line-height: 1.45;
+}
+.ort-paging {
+  margin-top: 6px;
+  gap: 4px;
+}
+.ort-paging > span {
+  margin-inline-end: auto;
+}
+.ort ol {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0;
+}
+.ort ol > li {
+  border-top: 1px solid var(--o-line);
+}
+.ort-row {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr) auto 16px;
+  gap: 12px;
+  width: 100%;
+  text-align: start;
+  align-items: center;
+  padding: 11px 6px;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  line-height: 1.45;
+}
+.ort-row:hover,
+.ort-row[aria-expanded='true'] {
+  background: var(--o-hover);
+}
+.ort-row > svg {
+  width: 16px;
+  height: 16px;
+  color: var(--o-muted);
+}
+.ort-row[aria-expanded='true'] > svg {
+  transform: rotate(90deg);
+}
+.ort-row .ort-date {
+  color: var(--o-ink-2);
+  font-size: var(--o-text-label);
+  font-weight: 600;
+}
+.ort-title strong {
+  font-weight: 600;
+}
+.ort-excerpt {
+  display: block;
+  color: var(--o-muted);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ort-expand {
+  margin-inline: 116px 8px;
+  padding-inline-start: 16px;
+  border-inline-start: 1px solid var(--o-line-strong);
+}
+.ort-expand .ort-observations > li:first-child {
+  border-top: none;
+}
+.ort-event {
+  display: grid;
+  gap: 6px;
+  padding: 12px 4px;
+  line-height: 1.5;
+}
+.ort-event > p {
+  font-size: var(--o-text-body);
+  max-width: 90ch;
+}
+.ort-event details {
+  min-width: 0;
+}
+.ort-event summary {
+  cursor: pointer;
+  font-size: var(--o-text-label);
+  color: var(--o-ink-2);
+  padding: 4px 0;
+}
+.ort-event summary:hover {
+  text-decoration: underline;
+}
+.ort-tools details[open] {
+  flex-basis: 100%;
+}
+@container (max-width: 700px) {
+  .ort-row {
+    grid-template-columns: minmax(0, 1fr) auto 16px;
+    gap: 3px 8px;
+  }
+  .ort-title {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  .ort-expand {
+    margin-inline: 4px;
+    padding-inline-start: 9px;
+  }
+  .ort-bar .ov-filter {
+    flex: 1 1 100%;
+  }
+}
+.ort-paging input {
+  width: 6.5ch;
+  min-height: 24px;
+  border: 1px solid var(--o-control-border);
+  background: transparent;
+  border-radius: var(--o-radius-control);
+  color: var(--o-ink);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  appearance: textfield;
+}
+.ort-paging input::-webkit-inner-spin-button {
+  appearance: none;
+}

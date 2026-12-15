@@ -1,0 +1,204 @@
+/* Saved prompts: a plain list of reusable instructions, each with labelled
+ * buttons, and one form to write a new one. */
+.ordin-workflows {
+  display: grid;
+  gap: 18px;
+  color: var(--o-ink);
+  font-size: var(--o-text-ui);
+  line-height: var(--o-leading-ui);
+}
+:root[data-theme='dark'] .ordin-workflows {
+  color-scheme: dark;
+}
+.ordin-workflows :is(h2, p, ul) {
+  margin: 0;
+}
+
+/* ---------- Find, and which case to start in ---------- */
+.ordin-workflows-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 20px;
+}
+.ordin-workflows-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 280px;
+  min-width: 0;
+}
+.ordin-workflows-search svg {
+  position: absolute;
+  left: 14px;
+  width: 20px;
+  height: 20px;
+  color: var(--o-subtle);
+  pointer-events: none;
+}
+.ordin-workflows-search input,
+.ordin-workflows .ordin-workflow-select,
+.ordin-workflows .ordin-workflow-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--o-control-lg);
+  padding: 0 14px;
+  border: 1px solid var(--o-control-border);
+  border-radius: var(--o-radius-control);
+  background-color: var(--o-surface-raised);
+  box-shadow: none;
+  color: var(--o-ink);
+  font: 400 var(--o-text-read) / 1.3 var(--o-font-ui);
+  transition:
+    border-color var(--o-dur-fast) var(--o-ease-out),
+    box-shadow var(--o-dur-fast) var(--o-ease-out);
+}
+.ordin-workflows-search input {
+  padding-left: 44px;
+}
+.ordin-workflows :is(input, textarea)::placeholder {
+  color: var(--o-placeholder);
+}
+.ordin-workflows-search input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+.ordin-workflows :is(input, select, textarea):hover:not(:focus) {
+  border-color: var(--o-n-400);
+}
+.ordin-workflows :is(input, select, textarea):focus-visible {
+  border-color: var(--o-focus);
+  outline: none;
+  box-shadow: var(--o-ring);
+}
+.ordin-workflow-context {
+  display: grid;
+  gap: 6px;
+  flex: 0 1 300px;
+  min-width: 220px;
+}
+.ordin-workflow-context label,
+.ordin-workflow-field label {
+  color: var(--o-ink);
+  font: 600 var(--o-text-ui) / 1.3 var(--o-font-ui);
+}
+.ordin-workflows .ordin-workflow-select {
+  padding-inline-end: 36px;
+  background-position:
+    calc(100% - 19px) 52%,
+    calc(100% - 14px) 52%;
+  background-size: 5px 5px;
+  font-weight: 500;
+}
+
+/* ---------- Lists ---------- */
+.ordin-workflow-section {
+  display: grid;
+  gap: 8px;
+}
+.ordin-workflow-section-desc {
+  margin-top: -6px;
+  color: var(--o-muted);
+}
+.ordin-prompt-list {
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+  border-block: 1px solid var(--o-line);
+}
+.ordin-prompt-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  min-height: 48px;
+  padding: 8px;
+}
+.ordin-prompt-row + .ordin-prompt-row {
+  border-top: 1px solid var(--o-line);
+}
+.ordin-prompt-row[data-removing] {
+  background: var(--o-surface-sunken);
+}
+.ordin-prompt-text {
+  display: grid;
+  gap: 3px;
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.ordin-prompt-text strong {
+  font: 600 var(--o-text-read) / 1.3 var(--o-font-ui);
+  overflow-wrap: anywhere;
+}
+.ordin-prompt-text p {
+  display: -webkit-box;
+  max-width: 78ch;
+  overflow: hidden;
+  color: var(--o-muted);
+  font-size: var(--o-text-ui);
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.ordin-prompt-actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.ordin-prompt-question {
+  margin-right: 6px;
+  font-weight: 600;
+}
+.ordin-workflow-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  padding: 12px 4px;
+  border-top: 1px solid var(--o-line);
+}
+.ordin-workflow-empty strong {
+  font: 600 var(--o-text-read) / 1.3 var(--o-font-ui);
+}
+.ordin-workflow-empty p {
+  margin-top: 3px;
+  color: var(--o-muted);
+}
+
+/* ---------- The form ---------- */
+.ordin-workflow-editor {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--o-line-strong);
+  border-radius: var(--o-radius-control);
+  background: var(--o-surface-raised);
+  animation: o-rise-in var(--o-dur) var(--o-ease-out) both;
+}
+.ordin-sections .ordin-workflow-editor h2 {
+  font: 600 var(--o-text-h2) / 1.25 var(--o-font-ui);
+  letter-spacing: -0.015em;
+}
+.ordin-workflow-field {
+  display: grid;
+  gap: 8px;
+}
+.ordin-workflows textarea.ordin-workflow-input {
+  height: auto;
+  min-height: 150px;
+  padding: 12px 14px;
+  line-height: 1.5;
+  resize: vertical;
+}
+.ordin-workflow-help {
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+}
+.ordin-workflow-editor-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

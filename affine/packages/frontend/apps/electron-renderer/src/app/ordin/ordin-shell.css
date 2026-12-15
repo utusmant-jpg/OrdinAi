@@ -1,0 +1,569 @@
+/* App shell: sidebar, current matter, command palette, dialogs. */
+.ordin-shell {
+  --os-line: var(--o-line);
+  --os-ink: var(--o-ink);
+  --os-muted: var(--o-muted);
+  --os-paper: var(--o-surface);
+  --os-rail: var(--o-rail);
+  --os-hover: var(--o-hover);
+  --os-accent: var(--o-accent);
+  --os-control-radius: var(--o-radius-sm);
+  --os-panel-radius: var(--o-radius-lg);
+  --os-feedback-duration: var(--o-dur-fast);
+  display: grid;
+  height: 100dvh;
+  overflow: hidden;
+  color: var(--o-ink);
+  background: var(--o-frame);
+  font-size: var(--o-text-ui);
+}
+
+/*
+ * Window frame. The app draws its own title bar: Windows and Linux paint only
+ * the caption buttons over the top-right corner (window controls overlay), in
+ * the frame's colors. The strip above the workbench drags the window; the
+ * env() values are 0 wherever there is no overlay, as in a browser or a test.
+ */
+.os-titlebar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 0;
+  height: env(titlebar-area-height, 0px);
+  -webkit-app-region: drag;
+  app-region: drag;
+}
+:where(
+    .ordin-shell,
+    [role='dialog'],
+    [role='menu'],
+    [role='listbox'],
+    [data-radix-popper-content-wrapper]
+  )
+  :where(button, a, input, select, textarea, summary, label, [tabindex]),
+:where([role='dialog'], [role='menu'], [role='listbox']) {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+
+/* ---------- Loading ---------- */
+.os-splash {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  height: 100dvh;
+  color: var(--o-frame-muted);
+  background: var(--o-frame);
+  font: var(--o-text-ui) var(--o-font-ui);
+  animation: o-fade-in var(--o-dur-slow) var(--o-ease-out) 120ms both;
+}
+.os-splash .os-mark {
+  width: 40px;
+  height: 40px;
+}
+.os-splash-text {
+  letter-spacing: 0.01em;
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .os-splash .os-mark rect {
+    transform-origin: center;
+    animation: os-orbit 1.6s var(--o-ease-out) infinite;
+  }
+  .os-splash-text {
+    background: linear-gradient(
+        100deg,
+        currentColor 38%,
+        white 50%,
+        currentColor 62%
+      )
+      100% 0 / 250% 100%;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: os-glint 1.6s ease-in-out infinite;
+  }
+}
+@keyframes os-orbit {
+  75%,
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@keyframes os-glint {
+  to {
+    background-position: 0 0;
+  }
+}
+
+/* ---------- Sidebar ---------- */
+/*
+ * The sidebar sits on the charcoal frame, like the website's navigation:
+ * the shared tokens are re-pointed at the frame's colors inside it.
+ */
+.os-sidebar {
+  --o-ink: var(--o-frame-ink);
+  --o-ink-2: var(--o-frame-ink-2);
+  --o-muted: var(--o-frame-muted);
+  --o-subtle: var(--o-frame-muted);
+  --o-placeholder: var(--o-frame-muted);
+  --o-hover: var(--o-frame-hover);
+  --o-press: var(--o-frame-press);
+  --o-line: var(--o-frame-line);
+  --o-line-strong: rgb(242 244 245 / 18%);
+  --o-control-border: rgb(242 244 245 / 22%);
+  --o-surface: var(--o-frame-raised);
+  --o-surface-sunken: var(--o-frame-raised);
+  --o-surface-raised: var(--o-frame-raised);
+  --o-accent: var(--o-frame-ink);
+  --o-accent-ink: var(--o-frame-ink);
+  --o-accent-soft: rgb(242 244 245 / 10%);
+  --o-accent-soft-2: rgb(242 244 245 / 16%);
+  --o-focus: var(--o-frame-ink);
+  --o-warning: #e3b763;
+  --o-warning-soft: rgb(227 183 99 / 14%);
+  --o-warning-line: rgb(227 183 99 / 32%);
+  --o-danger: #f2806c;
+  --o-danger-soft: rgb(242 128 108 / 14%);
+  --o-danger-line: rgb(242 128 108 / 32%);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  color: var(--o-ink);
+  background: transparent;
+  user-select: none;
+}
+:where(.os-sidebar, .os-dialog) button:not(.o-btn) {
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  background: transparent;
+  border: none;
+}
+.os-sidebar button:focus-visible,
+.os-dialog :focus-visible {
+  outline: 2px solid var(--o-focus);
+  outline-offset: -2px;
+}
+/* The sidebar's contents are styled in shell-nav.css. */
+.os-main {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  position: relative;
+  background: var(--o-surface);
+}
+.os-main > .os-warning:first-child {
+  border-radius: 0;
+}
+.os-warning {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  margin: 0;
+  font-size: var(--o-text-ui);
+  font-weight: 500;
+  color: var(--o-warning);
+  background: var(--o-warning-soft);
+  border-bottom: 1px solid var(--o-warning-line);
+}
+.os-warning::before {
+  content: '!';
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  color: var(--o-surface);
+  background: currentColor;
+  font-weight: 700;
+  font-size: 12px;
+}
+.os-warning[data-tone='danger'] {
+  color: var(--o-danger);
+  background: var(--o-danger-soft);
+  border-bottom-color: var(--o-danger-line);
+}
+
+.os-scrim {
+  display: none;
+}
+
+/* ---------- Fields ---------- */
+.ordin-shell .ordin-field,
+.os-dialog .ordin-field {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--o-control-md);
+  padding: 6px 10px;
+  border: 1px solid var(--o-control-border);
+  border-radius: var(--o-radius-sm);
+  background: var(--o-surface);
+  color: inherit;
+  font: inherit;
+  font-size: var(--o-text-ui);
+  transition:
+    border-color var(--o-dur-fast) var(--o-ease-out),
+    box-shadow var(--o-dur-fast) var(--o-ease-out);
+}
+.ordin-shell .ordin-field::placeholder,
+.os-dialog .ordin-field::placeholder {
+  color: var(--o-placeholder);
+}
+.ordin-shell .ordin-field:hover:not(:disabled) {
+  border-color: var(--o-n-400);
+}
+.ordin-shell select.ordin-field {
+  padding-inline-end: 26px;
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--o-muted) 50%),
+    linear-gradient(135deg, var(--o-muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 13px) 52%,
+    calc(100% - 9px) 52%;
+  background-size: 4px 4px;
+  background-repeat: no-repeat;
+}
+.ordin-shell .ordin-field:focus-visible,
+.os-dialog .ordin-field:focus-visible {
+  outline: none;
+  border-color: var(--o-accent);
+  box-shadow: var(--o-ring);
+}
+.ordin-shell .ordin-field:disabled {
+  opacity: 0.6;
+}
+
+/* ---------- Dialogs ---------- */
+.os-dialog {
+  box-sizing: border-box;
+  width: min(460px, 92vw);
+  max-height: 76dvh;
+  color: var(--o-ink);
+  padding: 0;
+  background: var(--o-surface-raised);
+  border: 1px solid var(--o-line);
+  border-radius: var(--o-radius-xl);
+  box-shadow: var(--o-shadow-3);
+  margin: auto;
+  overflow: hidden;
+}
+.os-dialog[open] {
+  animation: o-pop-in var(--o-dur) var(--o-ease-out);
+}
+.os-dialog::backdrop {
+  background: var(--o-scrim);
+  animation: o-fade-in var(--o-dur) var(--o-ease-out);
+}
+.os-dialog > div {
+  padding: 20px;
+}
+.os-dialog h2 {
+  margin: 0 0 8px;
+  font: 600 19px/1.1 var(--o-font-display);
+  font-stretch: 118%;
+  letter-spacing: -0.005em;
+}
+.os-dialog-lede {
+  margin: 0 0 16px;
+  color: var(--o-muted);
+  font-size: var(--o-text-ui);
+  line-height: var(--o-leading-ui);
+}
+.os-dialog input {
+  width: 100%;
+}
+.os-field-error {
+  margin: 8px 0 0;
+  color: var(--o-danger);
+  font-size: var(--o-text-label);
+}
+.os-dialog footer {
+  display: flex;
+  justify-content: end;
+  margin-top: 20px;
+  gap: 8px;
+}
+.os-dialog button.o-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ---------- Command palette ---------- */
+.os-search-dialog {
+  width: min(590px, 92vw);
+  margin-block-start: min(12dvh, 110px);
+}
+.os-search-dialog::backdrop {
+  background: rgb(8 12 18 / 36%);
+  backdrop-filter: blur(4px);
+}
+.os-search-dialog > div {
+  padding: 0;
+}
+.os-search-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px 0 0;
+  border-bottom: 1px solid var(--o-line);
+}
+.os-search-input svg {
+  pointer-events: none;
+  position: absolute;
+  inset-inline-start: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: var(--o-subtle);
+}
+.os-search-dialog .os-search-input .ordin-field {
+  flex: 1;
+  min-height: 46px;
+  padding: 0 12px 0 44px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 14px;
+  box-shadow: none;
+}
+.os-search-dialog .os-search-input .ordin-field:focus-visible {
+  box-shadow: none;
+}
+.os-search-scope {
+  flex: none;
+  max-width: 45%;
+  margin: 0;
+  padding: 3px 9px;
+  overflow: hidden;
+  border-radius: var(--o-radius-tag);
+  background: var(--o-accent-soft);
+  color: var(--o-accent-ink);
+  font-size: var(--o-text-caption);
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.os-results {
+  max-height: min(52dvh, 460px);
+  overflow: auto;
+  margin: 0;
+  padding: 6px 8px 8px;
+  list-style: none;
+  overscroll-behavior: contain;
+  scroll-padding: 32px 0 8px;
+}
+.os-results li[data-group]::before {
+  content: attr(data-group);
+  display: block;
+  padding: 10px 10px 4px;
+  color: var(--o-subtle);
+  font-size: var(--o-text-caption);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.os-results li:first-child[data-group]::before {
+  padding-top: 4px;
+}
+.os-results button {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 33px;
+  padding: 3px 8px;
+  text-align: start;
+  border-radius: var(--o-radius-md);
+  font-size: var(--o-text-ui);
+  color: var(--o-ink);
+}
+.os-result-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--o-radius-md);
+  background: var(--o-accent-soft);
+  color: var(--o-ink-2);
+}
+.os-result-icon svg {
+  position: static;
+  transform: none;
+  width: 18px;
+  height: 18px;
+}
+.os-result-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.os-result-name mark {
+  color: inherit;
+  background: transparent;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: var(--o-accent-vivid);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.os-results button small {
+  flex: none;
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+  font-weight: 500;
+}
+.os-results button:is(:hover, :focus-visible) {
+  background: var(--o-hover);
+}
+.os-results button:focus-visible {
+  outline: none;
+  background: var(--o-accent-soft);
+  box-shadow: inset 3px 0 0 var(--o-brand);
+}
+.os-results button:focus-visible .os-result-icon {
+  background: var(--o-surface-raised);
+}
+.os-search-empty {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 0;
+  padding: 28px 24px;
+  font-size: var(--o-text-body);
+  color: var(--o-ink-2);
+}
+.os-search-empty svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--o-subtle);
+}
+.os-search-empty small {
+  display: block;
+  margin-top: 4px;
+  color: var(--o-subtle);
+  font-size: var(--o-text-label);
+}
+.os-search-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--o-line);
+  background: var(--o-surface-sunken);
+  color: var(--o-subtle);
+  font-size: var(--o-text-caption);
+}
+.os-search-keys span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .os-entry,
+  .os-search,
+  .os-results button,
+  .ordin-sec-entry {
+    transition:
+      background-color var(--o-dur-fast) var(--o-ease-out),
+      border-color var(--o-dur-fast) var(--o-ease-out),
+      box-shadow var(--o-dur-fast) var(--o-ease-out),
+      color var(--o-dur-fast) var(--o-ease-out);
+  }
+}
+@media (max-width: 800px) {
+  .ordin-shell {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+  .ordin-shell:not(.os-compact) .os-sidebar {
+    position: absolute;
+    z-index: 5;
+    inset: 0 auto 0 0;
+    width: min(264px, 84vw);
+    box-shadow: var(--o-shadow-3);
+  }
+  .ordin-shell:not(.os-compact) .os-main {
+    grid-column: 2;
+  }
+  .os-scrim {
+    display: block;
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    border: 0;
+    background: var(--o-scrim);
+    animation: o-fade-in var(--o-dur) var(--o-ease-out);
+  }
+}
+
+.ordin-row-delete.o-icon-btn {
+  flex: none;
+  width: var(--o-control-sm);
+  height: var(--o-control-sm);
+}
+.ordin-row-delete.o-icon-btn:hover svg {
+  color: var(--o-danger);
+}
+@media (hover: hover) {
+  :is(.ordin-project-list-item, .ordin-assistant-history li):not(
+      :hover,
+      :focus-within
+    )
+    > .ordin-row-delete {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+.ordin-deleted-chats {
+  margin-block: 12px;
+  font-size: var(--o-text-label);
+  color: var(--o-muted);
+}
+.ordin-deleted-chats summary {
+  cursor: pointer;
+  width: fit-content;
+  padding-block: 6px;
+}
+.ordin-deleted-chats ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 24vh;
+  overflow-y: auto;
+}
+.ordin-deleted-chats li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ordin-deleted-chats li > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ordin-deleted-chats li > span {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Windows native menus can inherit light text on a system-white popup. */
+.ordin-shell select option,
+.ordin-shell select optgroup {
+  color: var(--o-ink);
+  background-color: var(--o-surface);
+}
+:root[data-theme='dark'] .ordin-shell select {
+  color-scheme: dark;
+}

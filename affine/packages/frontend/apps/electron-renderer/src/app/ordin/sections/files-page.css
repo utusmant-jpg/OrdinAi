@@ -1,0 +1,525 @@
+/*
+ * Files: the list of everything in a case. One row per file, tall enough to
+ * read and click, with a plain status. Tabs sort by kind; rarer tools are
+ * folded under "More tools".
+ */
+.ordin-library-browser {
+  --file-gutter: 10px;
+  position: relative;
+}
+.ordin-library-toolbar {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 0;
+}
+.ofl-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+.ofl-bar-end {
+  display: flex;
+  flex: 1 1 320px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  min-width: 0;
+}
+.ordin-sections .ordin-library-search {
+  flex: 0 1 264px;
+  min-width: 160px;
+  height: var(--o-control-md);
+  min-height: var(--o-control-md);
+  gap: 8px;
+  padding-inline-start: 8px;
+  border-radius: var(--o-radius-control);
+  font-size: var(--o-text-label);
+}
+.ordin-library-search input {
+  padding-inline-start: 0;
+}
+.ordin-sections .ordin-library-search input:focus-visible {
+  outline: none;
+}
+.ordin-library-search svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  color: var(--o-subtle);
+}
+.ordin-library-toolbar .o-btn[data-active] {
+  background: var(--o-hover);
+  border-color: transparent;
+}
+.ofl-tools:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-block: 4px;
+  animation: o-rise-in var(--o-dur) var(--o-ease-out);
+}
+.ofl-tools-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+/* Long tool names wrap rather than push the list wider than its pane. */
+.ofl-tools-end .o-btn {
+  max-width: 100%;
+  height: auto;
+  min-height: var(--o-control-md);
+  padding-block: 6px;
+  text-align: left;
+  white-space: normal;
+}
+.ordin-library-browser,
+.ordin-library-toolbar,
+.ofl-tools {
+  min-width: 0;
+}
+
+/* The line above the list: select all, and how many files. */
+.ofl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 30px;
+  padding: 0 var(--file-gutter);
+  color: var(--o-muted);
+  font-size: var(--o-text-caption);
+  background: var(--o-surface-sunken);
+}
+.ofl-select-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  min-height: 28px;
+}
+.ordin-library-count {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Rows ---------- */
+.ordin-library-list.ofl-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block: 1px solid var(--o-line);
+}
+.ofl-row + .ofl-row {
+  border-top: 1px solid var(--o-line);
+}
+.ofl-row-main {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 4px var(--file-gutter);
+  transition: background-color var(--o-dur-fast) var(--o-ease-out);
+}
+.ofl-row-main:hover {
+  background: var(--o-hover);
+}
+.ofl-row[data-selected] > .ofl-row-main,
+.ofl-row[data-selected] > .ofl-row-main:hover {
+  background: var(--o-accent-soft);
+  box-shadow: inset 2px 0 var(--o-accent);
+}
+.ofl-row-main > input[type='checkbox'] {
+  position: relative;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--o-radius-xs);
+}
+.ofl-select-all input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+}
+.ofl-file {
+  display: grid;
+  gap: 1px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.ordin-library-open.ofl-open {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--o-ink);
+  font: 540 var(--o-text-ui) / 1.35 var(--o-font-ui);
+  letter-spacing: -0.005em;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+/* The whole row opens the file; controls in the row sit above this layer. */
+.ordin-library-open.ofl-open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.ordin-library-open.ofl-open:focus-visible {
+  outline: none;
+}
+.ordin-library-open.ofl-open:focus-visible::after {
+  outline: 2px solid var(--o-focus);
+  outline-offset: -2px;
+  border-radius: var(--o-radius-sm);
+}
+.ofl-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 5px;
+  min-width: 0;
+  color: var(--o-muted);
+  font-size: var(--o-text-caption);
+  line-height: 1.35;
+}
+.ofl-meta > span + span::before,
+.ofl-meta > span + button::before {
+  content: '·';
+  margin-right: 6px;
+  color: var(--o-subtle);
+}
+.ordin-library-size {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ordin-library-tag {
+  padding: 1px 7px;
+  border-radius: var(--o-radius-tag);
+  background: var(--o-accent-soft);
+  color: var(--o-ink-2);
+  font-weight: 500;
+}
+.ordin-library-tag::before {
+  content: none !important;
+}
+.ordin-library-path {
+  overflow: hidden;
+  max-width: 320px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ordin-library-chip {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: var(--o-radius-xs);
+  background: transparent;
+  color: var(--o-ink-2);
+  font: inherit;
+  cursor: pointer;
+  max-width: 100%;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.ordin-library-chip:hover {
+  background: var(--o-press);
+}
+.ordin-library-chip svg {
+  width: 14px;
+  height: 14px;
+}
+.ordin-library-file-progress {
+  display: block;
+  width: min(240px, 100%);
+  height: 3px;
+  margin-top: 4px;
+  overflow: hidden;
+  border-radius: var(--o-radius-full);
+  background: var(--o-accent-soft-2);
+}
+.ordin-library-file-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--o-accent);
+  transition: width var(--o-dur-slow) var(--o-ease-out);
+}
+.ordin-library-file-progress[data-indeterminate] > span {
+  width: 35%;
+  animation: ofl-slide 1.4s var(--o-ease-in-out) infinite;
+}
+@keyframes ofl-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+.ofl-status {
+  position: relative;
+  z-index: 1;
+  flex: none;
+}
+.ordin-library-text-detail {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--o-muted);
+  font-size: var(--o-text-caption);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ofl-row-main > .ordin-library-details {
+  position: relative;
+  z-index: 1;
+  flex: none;
+}
+.ofl-row[data-expanded] > .ofl-row-main > .ordin-library-details {
+  background: var(--o-accent-soft);
+  color: var(--o-ink);
+}
+.ofl-row > .ordin-processing-detail,
+.ofl-row > :not(.ofl-row-main) {
+  margin: 0 var(--file-gutter) 16px calc(var(--file-gutter) + 54px);
+}
+
+/* ---------- Footer: pager and the bar for ticked files ---------- */
+.ordin-library-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: grid;
+  gap: 4px;
+  margin-top: 0;
+}
+.ordin-library-footer .ordin-file-pager {
+  justify-content: center;
+  padding: 4px;
+  background: var(--o-surface);
+  border-top: 1px solid var(--o-line);
+}
+.ordin-library-selection {
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 1px solid var(--o-line-strong);
+  border-radius: var(--o-radius-control);
+  background: var(--o-surface-raised);
+  color: var(--o-ink);
+  font-size: var(--o-text-label);
+  box-shadow: var(--o-shadow-1);
+  animation: o-rise-in var(--o-dur) var(--o-ease-out);
+}
+.ordin-library-selection strong {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.ordin-library-selection-rule {
+  width: 1px;
+  height: 20px;
+  background: var(--o-line-strong);
+}
+.ordin-library-selection label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--o-ink);
+}
+.ordin-library-selection > button:last-child {
+  margin-inline-start: auto;
+}
+.ofl-reading {
+  margin-top: 20px;
+}
+
+/* ---------- No files yet: one big invitation ---------- */
+.ofl-drop {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 32px 16px;
+  border: 1px dashed var(--o-control-border);
+  border-radius: var(--o-radius-control);
+  background: transparent;
+  text-align: center;
+}
+.ordin-sections .ofl-drop h2 {
+  color: var(--o-ink);
+  font: 600 var(--o-text-h2) / 1.25 var(--o-font-ui);
+  letter-spacing: -0.01em;
+}
+.ordin-sections .ofl-drop > p {
+  max-width: 52ch;
+  color: var(--o-muted);
+  font-size: var(--o-text-read);
+  line-height: 1.5;
+}
+.ofl-drop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* ---------- Narrow panes (viewer open beside the list) ---------- */
+@container (max-width: 760px) {
+  .ordin-library-page .ordin-sec-intro,
+  .ordin-library-page
+    .ordin-prep:not(:has(.ordin-prep-actions, .ordin-prep-consent, details))
+    .ordin-prep-foot {
+    display: none;
+  }
+  .ordin-library-page .ordin-sec-title h1 {
+    font-size: var(--o-text-h2);
+  }
+  .ofl-bar {
+    gap: 6px;
+  }
+  .ofl-bar .ok-seg > button {
+    padding-inline: 7px;
+    gap: 4px;
+  }
+  .ofl-bar-end {
+    flex-basis: 100%;
+  }
+  .ordin-sections .ordin-library-search {
+    flex: 1 1 auto;
+  }
+}
+@container (max-width: 420px) {
+  .ordin-library-page .ordin-sec-title {
+    flex-basis: auto;
+  }
+  .ordin-library-page .ordin-sec-title h1 {
+    font-size: var(--o-text-h2);
+  }
+  .ordin-library-page .ordin-sec-bar {
+    gap: 6px;
+  }
+  .ordin-library-page .ordin-sec-actions .o-btn {
+    height: var(--o-control-sm);
+    padding-inline: 7px;
+    font-size: var(--o-text-label);
+  }
+  .ofl-bar .ok-seg {
+    gap: 1px;
+    padding: 2px;
+  }
+  .ofl-bar .ok-seg > button {
+    gap: 3px;
+    padding-inline: 4px;
+    font-size: var(--o-text-caption);
+  }
+  .ofl-bar .ok-seg-count {
+    padding: 0;
+    background: transparent;
+  }
+  .ofl-head {
+    min-height: 30px;
+  }
+}
+@container (max-width: 520px) {
+  .ofl-row-main {
+    gap: 10px;
+  }
+  .ofl-row-main > .ok-row-icon {
+    display: none;
+  }
+}
+
+.ofl-row-main .ok-row-icon {
+  width: 20px;
+  height: 24px;
+  border-radius: 0;
+  color: var(--o-muted);
+  background: transparent;
+}
+.ofl-row-main .ok-row-icon svg {
+  width: 17px;
+  height: 17px;
+}
+/* The action stays labelled on narrow panes. Its icon is redundant there. */
+.ofl-row-main > .ordin-library-details {
+  padding-inline: 6px;
+  font-size: var(--o-text-caption);
+}
+@container (max-width: 600px) {
+  .ofl-row-main {
+    flex-wrap: wrap;
+    gap: 4px 6px;
+  }
+  .ofl-file {
+    flex: 1 1 100px;
+  }
+  .ofl-row-main > .ordin-library-details svg {
+    display: none;
+  }
+  .ofl-row > :not(.ofl-row-main) {
+    margin-inline: var(--file-gutter);
+  }
+}
+.ofl-row-main .ok-row-icon[data-kind='recording'] {
+  color: var(--o-info);
+}
+.ofl-row-main .ok-row-icon[data-kind='image'] {
+  color: var(--o-success);
+}
+.ofl-row-main .ok-status:is([data-tone='success'], [data-tone='info']) {
+  background: transparent;
+  padding-inline: 0;
+}
+/* With room for separate columns, scan names and metadata side by side.
+   Longer production notes and folder names still wrap within the row. */
+@container (min-width: 960px) {
+  .ofl-file {
+    grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+    align-items: center;
+    gap: 2px 16px;
+  }
+  .ofl-row-main {
+    min-height: 38px;
+  }
+  .ofl-status {
+    min-width: 78px;
+  }
+  .ordin-library-file-progress {
+    grid-column: 1 / -1;
+  }
+}
+.ordin-library-page .ordin-prep-progress[data-muted] {
+  background: none;
+}
+.ordin-library-page .ordin-prep-progress .ordin-prep-meter {
+  height: 3px;
+}
+@container (width > 920px) {
+  .ordin-library-page
+    .ordin-prep:not(
+      :has(.ordin-prep-actions, .ordin-prep-consent, details)
+    ) {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-block: 2px;
+  }
+  .ordin-library-page .ordin-prep-body {
+    flex: 1;
+    min-width: 0;
+    padding-block: 3px;
+  }
+}

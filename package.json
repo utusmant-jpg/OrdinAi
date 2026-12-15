@@ -1,0 +1,12 @@
+{
+  "name": "ordin",
+  "version": "0.27.5",
+  "private": true,
+  "scripts": {
+    "lint": "cd affine && node .yarn/releases/yarn-4.18.0.cjs lint:ox",
+    "typecheck": "cd affine && node packages/frontend/templates/build-edgeless.mjs && node node_modules/@typescript/native/bin/tsc -b packages/frontend/apps/electron packages/frontend/apps/electron-renderer --emitDeclarationOnly",
+    "windows:build": "node affine/packages/frontend/apps/electron/scripts/build-ordin.mjs",
+    "windows:installer": "node affine/packages/frontend/apps/electron/scripts/build-windows-installer.mjs",
+    "windows:start": "node affine/packages/frontend/apps/electron/scripts/start-ordin.mjs"
+  }
+}

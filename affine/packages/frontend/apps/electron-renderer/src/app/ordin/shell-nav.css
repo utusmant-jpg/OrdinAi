@@ -1,0 +1,471 @@
+/*
+ * The sidebar. It sits on Ordin's charcoal frame and holds, top to bottom:
+ * the mark, a labelled search, "All cases", the open case with its five
+ * places, that case's recent chats, and Settings. Rows have comfortable spacing
+ * with a word beside its icon.
+ */
+.os-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: max(env(titlebar-area-height, 0px), 44px);
+  padding: 0 10px 0 15px;
+  -webkit-app-region: drag;
+  app-region: drag;
+}
+.os-sidebar .os-mark,
+.os-mark {
+  display: inline-block;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--o-frame-ink);
+}
+.os-wordmark {
+  color: var(--o-frame-ink);
+  font: 600 16px/1 var(--o-font-display);
+  font-stretch: 130%;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.os-brand .os-toggle {
+  margin-left: auto;
+}
+.os-sidebar svg {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+}
+.os-sidebar .os-icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 29px;
+  height: 30px;
+  padding: 0;
+  border-radius: var(--o-radius-control);
+  color: var(--o-muted);
+}
+.os-sidebar .os-icon:hover {
+  background: var(--o-hover);
+  color: var(--o-ink);
+}
+.os-sidebar .os-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Search: a full-width, labelled field look. */
+.os-tools {
+  padding: 2px 8px 6px;
+}
+.os-sidebar .os-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--o-frame-line);
+  border-radius: var(--o-radius-md);
+  background: var(--o-frame-hover);
+  color: var(--o-muted);
+  font-size: var(--o-text-ui);
+  text-align: left;
+  transition:
+    border-color var(--o-dur-fast) var(--o-ease-out),
+    background-color var(--o-dur-fast) var(--o-ease-out);
+}
+.os-sidebar .os-search:hover {
+  border-color: var(--o-frame-muted);
+  background: var(--o-hover);
+  color: var(--o-ink);
+}
+.os-search span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.os-scroll {
+  flex: 1;
+  overflow: hidden auto;
+  padding: 0 8px 12px;
+}
+.os-settings-link {
+  flex: none;
+  padding: 8px 12px 14px;
+  border-top: 1px solid var(--o-line);
+}
+.os-sidebar nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+}
+
+/* One navigation row. */
+.os-entry {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  border-radius: var(--o-radius-md);
+  transition: background-color var(--o-dur-fast) var(--o-ease-out);
+}
+.os-entry > button:first-child {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: inherit;
+  color: var(--o-ink-2);
+  font-size: var(--o-text-ui);
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+}
+.os-entry > button:first-child svg {
+  color: var(--o-muted);
+}
+.os-entry span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.os-entry:hover {
+  background: var(--o-hover);
+}
+.os-entry:active {
+  background: var(--o-press);
+}
+/* Active location, also visible without color. */
+.os-entry.current,
+.os-entry.current:hover {
+  background: var(--o-frame-press);
+}
+.os-entry.current > button:first-child,
+.os-entry.current > button:first-child svg,
+.os-entry.current > .os-icon {
+  color: var(--o-frame-ink);
+  font-weight: 600;
+}
+.os-entry.current > .os-icon:hover {
+  background: var(--o-frame-hover);
+}
+.os-entry > .os-icon {
+  width: 28px;
+  height: 28px;
+  margin-right: 6px;
+}
+/* Delete stays out of the way until the row is pointed at or focused. */
+.os-entry > .os-remove {
+  opacity: 0;
+}
+.os-entry:hover > .os-remove,
+.os-entry:focus-within > .os-remove {
+  opacity: 0.6;
+}
+.os-entry > .os-remove:hover,
+.os-entry > .os-remove:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .os-entry > .os-remove {
+    opacity: 0.5;
+  }
+}
+@media (hover: hover) {
+  .os-entry:not(:hover, :focus-within) > .os-remove {
+    pointer-events: none;
+  }
+}
+
+/* The open case: a header that names it, then its five places. */
+.os-groups {
+  margin-top: 10px;
+}
+.os-current-project {
+  display: grid;
+  /* Without a zero minimum, one long chat title would widen the whole column. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.os-current-project .os-matter {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  min-width: 0;
+  padding: 6px 10px;
+  border-radius: var(--o-radius-control);
+  text-align: start;
+  transition: background-color var(--o-dur-fast) var(--o-ease-out);
+}
+.os-current-project .os-matter:hover {
+  background: var(--o-hover);
+}
+.os-matter .os-eyebrow {
+  color: var(--o-muted);
+  font-size: var(--o-text-caption);
+  font-weight: 600;
+  letter-spacing: 0.075em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.os-matter strong {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  color: var(--o-ink);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.os-matter-hearing {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  margin-top: 2px;
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+  line-height: 1.4;
+}
+.os-sidebar .os-matter-hearing svg {
+  width: 15px;
+  height: 15px;
+}
+.os-matter-hearing[data-soon] {
+  color: var(--o-warning);
+  font-weight: 600;
+}
+
+/* Recent chats and recent cases. */
+.os-group {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--o-line);
+}
+.os-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+  margin-bottom: 2px;
+}
+.os-group-header > button:first-child {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: var(--o-radius-sm);
+  color: var(--o-muted);
+  font-size: var(--o-text-caption);
+  font-weight: 600;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+.os-group-header > button:hover {
+  background: var(--o-hover);
+}
+.os-group-chevron {
+  display: inline-grid;
+  transform: rotate(-90deg);
+  transition: transform var(--o-dur) var(--o-ease-out);
+}
+.os-group-chevron[data-open] {
+  transform: none;
+}
+.os-group-header svg {
+  width: 16px;
+  height: 16px;
+}
+.os-group-header .os-chat-index {
+  padding: 6px 10px;
+  border-radius: var(--o-radius-sm);
+  color: var(--o-ink-2);
+  font-size: var(--o-text-label);
+  white-space: nowrap;
+}
+.os-group-header .os-chat-index:is(:hover, [aria-current]) {
+  background: var(--o-hover);
+  color: var(--o-ink);
+}
+.os-group .os-entry > button:first-child {
+  min-height: 30px;
+  font-size: var(--o-text-label);
+  font-weight: 400;
+}
+.os-group .os-entry > button:first-child svg {
+  width: 18px;
+  height: 18px;
+}
+.os-empty {
+  margin: 4px 10px 8px;
+  color: var(--o-muted);
+  font-size: var(--o-text-label);
+  line-height: 1.45;
+}
+
+/* Small sidebar: icons only, centered targets. */
+.os-compact .os-brand {
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  height: auto;
+  padding: 14px 0 6px;
+}
+.os-compact .os-brand .os-toggle {
+  margin: 0;
+}
+.os-compact .os-tools {
+  padding: 4px 8px 8px;
+}
+.os-compact .os-search {
+  justify-content: center;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+}
+.os-compact .os-search span {
+  display: none;
+}
+.os-compact .os-scroll,
+.os-compact .os-settings-link {
+  padding-inline: 8px;
+}
+.os-compact .os-entry > button:first-child {
+  justify-content: center;
+  padding: 0;
+}
+.os-compact .os-entry span:not(.o-spinner) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.os-sidebar {
+  container-type: inline-size;
+}
+.os-sidebar .os-search kbd {
+  margin-inline-start: auto;
+  white-space: nowrap;
+  font: 500 11px/18px var(--o-font-ui);
+  padding-inline: 5px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px var(--o-frame-line);
+}
+@container (width < 212px) {
+  .os-sidebar .os-search kbd {
+    display: none;
+  }
+}
+.os-current-project {
+  padding-top: 10px;
+  border-top: 1px solid var(--o-frame-line);
+}
+.os-sidebar :is(.os-eyebrow, .os-group-header > button:first-child) {
+  font-size: 11px;
+  letter-spacing: 0.07em;
+}
+.os-entry.current::before {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 14px;
+  inset-inline-start: 0;
+  border-radius: 0 3px 3px 0;
+  background: var(--o-frame-marker);
+  animation: o-fade-in var(--o-dur) var(--o-ease-out);
+}
+@media (hover: hover) {
+  .os-group .os-entry:not(:hover, :focus-within) .os-remove {
+    position: absolute;
+    inset-inline-end: 0;
+  }
+}
+.os-group .os-entry > button:first-child svg {
+  width: 16px;
+  height: 16px;
+}
+.os-compact .os-entry > button:first-child {
+  min-height: 30px;
+}
+.os-sidebar .os-settings-link {
+  padding: 8px 10px;
+}
+.os-compact .os-settings-link {
+  padding-inline: 8px;
+}
+
+.os-compact .os-matter[hidden] {
+  display: none;
+}
+.os-compact .os-current-project {
+  border-top: 1px solid var(--o-frame-line);
+  padding-top: 8px;
+}
+.os-sidebar .os-entry > button:first-child svg {
+  width: 16px;
+  height: 16px;
+  color: var(--o-frame-muted);
+}
+.os-sidebar .os-entry.current > button:first-child svg {
+  color: var(--o-frame-ink);
+}
+.os-sidebar .os-group .os-entry > button:first-child {
+  min-height: 28px;
+  font-size: 12px;
+  font-weight: 450;
+}
+.os-sidebar .os-group .os-entry:not(.current) > button:first-child {
+  color: var(--o-frame-muted);
+}
+.os-sidebar .os-group .os-entry:hover > button:first-child {
+  color: var(--o-frame-ink);
+}
+
+.os-current-project .os-matter:not([hidden]) {
+  grid-template-columns: 28px minmax(0, 1fr);
+  column-gap: 9px;
+  padding-inline: 7px;
+}
+.os-matter .os-monogram {
+  grid-row: 1 / 3;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  background: var(--o-frame-raised);
+  box-shadow: inset 0 0 0 1px var(--o-frame-line);
+  border-radius: 6px;
+  color: var(--o-frame-ink);
+  font: 600 12px/1 var(--o-font-ui);
+}
+.os-matter .os-matter-hearing {
+  grid-column: 1 / -1;
+  margin-top: 3px;
+}
+.os-sidebar .os-entry .os-shortcut {
+  display: none;
+  margin-inline-start: auto;
+  font: 450 11px/1 var(--o-font-ui);
+  color: var(--o-frame-muted);
+  border: none;
+  background: none;
+  box-shadow: none;
+  padding: 0;
+}
+@container (min-width: 195px) {
+  .os-entry:is(:hover, :focus-within) .os-shortcut {
+    display: block;
+  }
+}

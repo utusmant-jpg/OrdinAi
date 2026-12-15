@@ -1,0 +1,7 @@
+Ordin bundles @toeverything/pdfium 0.1.1, including the upstream WebAssembly
+binary. The package declares Mozilla Public License 2.0. Its wrapper and the
+build instructions used to produce the binary are available at
+https://github.com/toeverything/pdfium-builder/tree/858b43b88a030c2aff1d44908deadb9443032500
+
+PDFium source and the licenses for its third-party components are available at
+https://pdfium.googlesource.com/pdfium/+/refs/heads/chromium/6666/
