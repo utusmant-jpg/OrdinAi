@@ -2,6 +2,18 @@
 
 Use the [illustrated walkthrough](../README.md) for a first look, or open a sample [audio transcript](readme/sample-audio.pdf) or [video report](readme/sample-video.pdf).
 
+## Install on Windows
+
+1. Check **Settings → System → About → System type** on your PC. Go to [Download Ordin](https://useordin.com/#download) and choose **Windows x64** for Intel or AMD, or **Windows ARM64** for Snapdragon and other Arm processors.
+2. To check the signature before installing, right-click the downloaded EXE, choose **Properties → Digital Signatures**, then select the signature and **Details**. Windows should report that the signature is valid. You can also compare the SHA-256 hash with the matching filename in `SHA256SUMS.txt` on the [release page](https://github.com/utusmant-jpg/OrdinAi/releases).
+3. Run the installer, choose whether to create a desktop shortcut and select **Install**. You can open Ordin from the Start menu. For an upgrade, close Ordin first and install the new version under the same Windows account.
+
+## Install on a Mac with Apple silicon
+
+1. Open **Apple menu → About This Mac**. On a Mac with an Apple M-series chip, [download the signed and notarized disk image](https://github.com/utusmant-jpg/OrdinAi/releases/download/macos-0.27.5-arm64/Ordin-0.27.5-Apple-Silicon.dmg).
+2. Open the DMG, drag **Ordin** to **Applications** and eject the disk image. Launch Ordin from Applications.
+3. To verify the download, compare the result of `shasum -a 256 ~/Downloads/Ordin-0.27.5-Apple-Silicon.dmg` with the [published SHA-256 checksum](https://github.com/utusmant-jpg/OrdinAi/releases/download/macos-0.27.5-arm64/Ordin-0.27.5-Apple-Silicon.dmg.sha256). [Mac release notes](https://github.com/utusmant-jpg/OrdinAi/releases/tag/macos-0.27.5-arm64).
+
 ## The screens
 
 Use **All cases** for a matter, **Quick chat** for a standalone conversation or **Tools** to turn recordings into PDFs. Search this case, or everything, with the search box at the top of the sidebar (Ctrl+K). Settings is at the foot of the sidebar (Ctrl+,), where you can also choose the appearance, the page Ordin opens on and which side the sidebar sits on.

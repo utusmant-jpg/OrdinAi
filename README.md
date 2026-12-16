@@ -1,14 +1,22 @@
 <p align="center"><img src="docs/brand/png/ordin-icon-128.png" width="60" alt=""></p>
-<h1 align="center">Ordin</h1>
-<p align="center"><strong>Review criminal discovery on your desktop.</strong><br>
-Find the words that matter, open the original and take a cited draft to your next hearing.</p>
-<p align="center"><a href="https://useordin.com/demo"><strong>Try the case demo</strong></a> &nbsp;·&nbsp; <a href="https://useordin.com/#download">Get Ordin</a> &nbsp;·&nbsp; <a href="docs/readme/sample-video.pdf">Read a video report</a> &nbsp;·&nbsp; <a href="docs/user-guide.md">User guide</a></p>
+<h1 align="center">Ordin · Body camera transcription and video analysis</h1>
+<p align="center"><strong>Free, open-source discovery software for public defenders and criminal defense lawyers.</strong><br>
+Transcribe the full audio track of a body cam video, search by timestamp and compare what you hear with the police report. Your chosen AI provider may charge for processing.</p>
 
-> **“When does the driver object to the search? Quote the words and give the timestamp.”**
+<p align="center"><strong>Download Ordin</strong> &nbsp; <a href="https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.5-1c3c6a34/Ordin-Setup-x64.exe"><strong>Windows x64</strong></a> &nbsp;·&nbsp; <a href="https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.5-1c3c6a34/Ordin-Setup-ARM64.exe"><strong>Windows ARM64</strong></a> &nbsp;·&nbsp; <a href="https://github.com/utusmant-jpg/OrdinAi/releases/download/macos-0.27.5-arm64/Ordin-0.27.5-Apple-Silicon.dmg"><strong>Mac (Apple silicon)</strong></a></p>
 
-Drop a video into **Quick chat**. In this example, Ordin finds the objection about 14 seconds in. Play that moment beside the answer, follow the transcript and check what happened next.
+<p align="center"><a href="https://useordin.com"><strong>useordin.com</strong></a> &nbsp;·&nbsp; <a href="#get-started">Install guide</a> &nbsp;·&nbsp; <a href="https://useordin.com/body-camera-transcription">Body cam guide</a> &nbsp;·&nbsp; <a href="https://useordin.com/desktop/sample-video.pdf">Sample transcript and video analysis (PDF)</a> &nbsp;·&nbsp; <a href="https://useordin.com/demo">Try a case</a></p>
 
-[![Ordin Quick chat answering a question about consent with Oak Street stop.mp4 and its transcript open beside the conversation](docs/readme/ordin-quick-chat.png)](docs/readme/ordin-quick-chat.png)
+> **When did the driver object to the search?**<br>
+> **00:13.640** · “I do not consent. I do not want you searching my car.”
+
+[![Ordin showing the driver's words, the selected transcript line and video playback at 00:13.640 in the fictional Oak Street recording](docs/readme/ordin-quick-seek.png)](docs/readme/ordin-quick-seek.png)
+
+## How to transcribe body camera footage
+
+1. **Get a full transcript.** Connect a speech model and a vision model in **Settings → AI account**. In **Tools → Video analyzer**, queue one or more body-worn camera recordings. Each video gets its own PDF with a timestamped transcript of detected speech, speaker labels when available, a chronological summary and notes on sampled frames.
+2. **Check the recording.** Attach a clip in **Quick chat** and [ask for an exact quote and timestamp](docs/readme/ordin-quick-chat.png). The example above uses a synthetic 20-second recording. Play the original to check voices, overlapping speech and events between samples.
+3. **Compare the evidence.** Add the footage, police reports, dispatch audio and witness statements to a case. Ask Ordin to show where the accounts differ and open the cited pages and timestamps side by side.
 
 Ordin gives criminal defense teams a place to review reports, recordings, photographs and witness statements together. Your case index lives on your computer. You choose the AI services that receive material for analysis. **Ordin is open source and charges no seat, case or recording fees.** AI providers can charge for usage.
 
@@ -16,9 +24,17 @@ Ordin gives criminal defense teams a place to review reports, recordings, photog
 
 ## Get started
 
-[**Windows downloads and availability**](https://useordin.com/#download) · [GitHub Releases](https://github.com/utusmant-jpg/OrdinAi/releases) · [Public source](https://github.com/utusmant-jpg/OrdinAi)
+### Download Ordin for Windows or Mac
 
-Windows installers are in testing pending publisher verification. You can [try a fictional case in your browser](https://useordin.com/demo) without an account or [build the desktop app](#build-from-source) today. In Windows, **Settings → System → About → System type** tells you which edition to choose. Use **x64** for Intel or AMD and **ARM64** for Snapdragon and other Arm PCs. Setup offers a desktop shortcut.
+| Computer | Signed download |
+| --- | --- |
+| Intel or AMD | [**Download Windows x64**](https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.5-1c3c6a34/Ordin-Setup-x64.exe) |
+| Snapdragon or other Arm processor | [**Download Windows ARM64**](https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.5-1c3c6a34/Ordin-Setup-ARM64.exe) |
+| Mac with an Apple M-series chip | [**Download for Mac (Apple silicon)**](https://github.com/utusmant-jpg/OrdinAi/releases/download/macos-0.27.5-arm64/Ordin-0.27.5-Apple-Silicon.dmg) |
+
+In Windows, check **Settings → System → About → System type**. Open the EXE and choose whether to create a desktop shortcut. On a Mac with Apple silicon, open the notarized DMG and drag Ordin to **Applications**. You can also [try a fictional case in your browser](https://useordin.com/demo) without signing in.
+
+[Windows checksums](https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.5-1c3c6a34/SHA256SUMS.txt) · [Mac checksum](https://github.com/utusmant-jpg/OrdinAi/releases/download/macos-0.27.5-arm64/Ordin-0.27.5-Apple-Silicon.dmg.sha256) · [Installation guide](docs/user-guide.md#install-on-windows) · [Build from source](#build-from-source)
 
 | What you have | Where to start | What you can do |
 | --- | --- | --- |
@@ -38,7 +54,7 @@ Drop several calls or interviews into **Tools → Audio transcription**. Each PD
 
 [**Open the dispatch transcript**](docs/readme/sample-audio.pdf) · [**Open the witness transcript**](docs/readme/sample-witness.pdf) · [See the finished queue](docs/readme/ordin-tools-audio.png)
 
-### Video analyzer
+### Video analyzer for body cams and interviews
 
 Choose **Video analyzer** for a chronological account of speech and visible events, a transcript when audio is available, and notes on each sampled frame. In the [**five-page sample report**](docs/readme/sample-video.pdf), you can follow the exchange on page one and inspect the individual observations that follow.
 
