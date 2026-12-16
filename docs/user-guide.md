@@ -4,9 +4,9 @@ Use the [illustrated walkthrough](../README.md) for a first look, or open a samp
 
 ## Install on Windows
 
-1. Check **Settings → System → About → System type**. Download [Windows x64](https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.5-6f5f5e1e/Ordin-Setup-x64-unsigned.exe) for Intel or AMD, or [Windows ARM64](https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.5-6f5f5e1e/Ordin-Setup-ARM64-unsigned.exe) for Snapdragon and other Arm processors.
+1. Check **Settings → System → About → System type**. Download [Windows x64](https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.5-6f5f5e1e/Ordin-Setup-x64.exe) for Intel or AMD, or [Windows ARM64](https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.5-6f5f5e1e/Ordin-Setup-ARM64.exe) for Snapdragon and other Arm processors.
 2. These installers are **unsigned**. Windows may show **Unknown publisher** or a SmartScreen warning. Follow your organization’s security policy. On a managed computer, contact IT if installation is blocked.
-3. To check file integrity, open PowerShell in your download folder, run `Get-FileHash -Algorithm SHA256 .\Ordin-Setup-*-unsigned.exe` and compare your file’s hash with [SHA256SUMS.txt](https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.5-6f5f5e1e/SHA256SUMS.txt). If it differs, do not run the file. A matching hash checks the download but does not authenticate the publisher.
+3. To check file integrity, open PowerShell in your download folder, run `Get-FileHash -Algorithm SHA256 .\Ordin-Setup-*.exe` and compare your file’s hash with [SHA256SUMS.txt](https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.5-6f5f5e1e/SHA256SUMS.txt). If it differs, do not run the file. A matching hash checks the download but does not authenticate the publisher.
 4. Close Ordin if it is open. Run the EXE, choose whether to create a desktop shortcut and select **Install**. Open Ordin from the Start menu or desktop. Upgrades under the same Windows account keep your cases and settings.
 
 ## Install on a Mac with Apple silicon

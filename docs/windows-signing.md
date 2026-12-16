@@ -74,4 +74,4 @@ npm run windows:build -- --platform win32 --arch x64 --out "$PWD\artifacts"
 npm run windows:installer -- "$PWD\artifacts\Ordin-win32-x64" "$PWD\setup" x64 --unsigned
 ```
 
-Substitute `arm64` for all three occurrences of `x64` for the other architecture. Unsigned installers have an explicit `-unsigned.exe` suffix. Distribute only packages that passed both native checks. The in-app update feed uses its own signature and separate release procedure.
+Substitute `arm64` for all three occurrences of `x64` for the other architecture. Private test installers use an explicit `-unsigned.exe` suffix. The public release uses `Ordin-Setup-x64.exe` and `Ordin-Setup-ARM64.exe` and lists those filenames in its checksum file. Distribute only packages that passed both native checks. The in-app update feed uses its own signature and separate release procedure.

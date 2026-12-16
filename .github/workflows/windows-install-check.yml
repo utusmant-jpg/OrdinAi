@@ -34,12 +34,11 @@ jobs:
           GH_REPO: ${{ github.repository }}
           DRAFT: ${{ inputs.draft }}
           ARCH: ${{ matrix.arch }}
-          SIGNED: ${{ inputs.signed }}
         run: |
           if ([Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString() -ne $env:ARCH) { throw 'Wrong Windows runner' }
           $release = gh api "repos/$env:GH_REPO/releases/$env:DRAFT" | ConvertFrom-Json
           if (!$release.draft -or $release.target_commitish -ne $env:GITHUB_SHA) { throw 'Only unpublished builds of this revision can be tested' }
-          $suffix = if ($env:SIGNED -eq 'true') { '' } else { '-unsigned' }
+          $suffix = if ($release.tag_name -like 'setup-check-*') { '-unsigned' } else { '' }
           $name = "Ordin-Setup-$env:ARCH$suffix.exe"
           $asset = $release.assets | Where-Object name -eq $name
           gh release download $release.tag_name -p $name
