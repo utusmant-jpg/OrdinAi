@@ -1,18 +1,34 @@
 <p align="center"><img src="docs/brand/png/ordin-icon-128.png" width="60" alt=""></p>
-<h1 align="center">Ordin · Body camera transcription and video analysis software</h1>
-<p align="center"><strong>Free, open-source criminal discovery software for public defenders and defense lawyers.</strong><br>
-Transcribe police body cam footage, 911 calls and interviews. Jump to the words in the original recording, check the video and compare the police report. Your chosen AI provider may charge for processing.</p>
+<h1 align="center">Ordin · Criminal discovery review for defense lawyers</h1>
+<p align="center"><strong>Review the whole discovery folder in one free, open-source desktop app.</strong><br>
+Read scanned PDFs, handwritten notes and scene drawings with AI. Compare police reports and photos with body camera footage, 911 calls and interviews. Open the cited page or timestamp to check each answer. Your AI provider may charge for processing.</p>
 
 <p align="center"><strong>Download Ordin</strong> &nbsp; <a href="https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.5-6f5f5e1e/Ordin-Setup-x64.exe"><strong>Windows x64</strong></a> &nbsp;·&nbsp; <a href="https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.5-6f5f5e1e/Ordin-Setup-ARM64.exe"><strong>Windows ARM64</strong></a> &nbsp;·&nbsp; <a href="https://github.com/utusmant-jpg/OrdinAi/releases/download/macos-0.27.5-arm64/Ordin-0.27.5-Apple-Silicon.dmg"><strong>Mac (Apple silicon)</strong></a><br>Windows installers are unsigned. The Mac download is signed and notarized.</p>
 
 <p align="center"><a href="https://useordin.com"><strong>useordin.com</strong></a> &nbsp;·&nbsp; <a href="#get-started">Install guide</a> &nbsp;·&nbsp; <a href="https://useordin.com/body-camera-transcription">How to transcribe body cam video</a> &nbsp;·&nbsp; <a href="https://useordin.com/desktop/sample-video.pdf">Sample transcript and video analysis (PDF)</a> &nbsp;·&nbsp; <a href="https://useordin.com/demo">Try a case</a></p>
+
+## What did the witness draw?
+
+The typed statement says “at the corner.” **Which corner?** In this fictional example, the witness marked an X beside the pharmacy, across Pine Street from the bank. The handwritten time reads 9:15, but the witness didn’t specify AM or PM.
+
+<p align="center"><a href="docs/readme/witness-sketch.svg"><img src="docs/readme/witness-sketch.svg" width="640" alt="Fictional witness statement with a hand-drawn intersection, an arrow pointing to the pharmacy corner and a handwritten time"></a></p>
+
+### Review scanned PDFs, handwriting and photos
+
+1. **Add the discovery folder.** Connect a vision model under **Settings → AI account**. Create a case and add reports, scans, photos and recordings together. Open **Files** to check what Ordin could read.
+2. **Ask about the page itself.** Ordin can examine PDF pages as images, even when there’s no selectable text. It can read legible handwriting and describe drawings, map labels, checkboxes, stamps and crossed-out entries. Try *“Which boxes are marked on the consent form? Quote the handwritten changes and cite the page.”*
+3. **Compare the sources.** Ask *“Which photos show the pharmacy entrance? When does the witness describe where they stood?”* Check the original page, photos and recording before relying on a reading. Save the relevant findings for your timeline or hearing packet.
+
+[See how to compare exhibits](https://useordin.com/criminal-discovery-software#documents) · [Open the case walkthrough](#case-walkthrough)
+
+## Body camera transcription and video analysis
 
 > **When did the driver object to the search?**<br>
 > **00:13.640** · Quick chat, fictional Oak Street recording · “I do not consent. I do not want you searching my car.”
 
 [![Ordin showing the driver's words, the selected transcript line and video playback at 00:13.640 in the fictional Oak Street recording](docs/readme/ordin-quick-seek.png)](docs/readme/ordin-quick-seek.png)
 
-## How to transcribe body camera footage
+### How to transcribe body camera footage
 
 Ordin processes speech across the full audio track of each body-worn camera video. Visual analysis uses sampled frames. The timestamped transcript and the frame descriptions let you find the passage to replay.
 
