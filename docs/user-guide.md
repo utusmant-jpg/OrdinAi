@@ -1,6 +1,8 @@
-# Using Ordin
+# Using Ordin for criminal discovery review
 
 Use the [illustrated walkthrough](../README.md) for a first look, or open a sample [audio transcript](readme/sample-audio.pdf) or [video report](readme/sample-video.pdf).
+
+For a recording, start with the [body camera review worksheet](body-camera-review.md). It includes a reusable log for recording times, speakers, visible events and report pages. For a new case, [print the criminal discovery checklist](https://useordin.com/criminal-discovery-checklist).
 
 ## Install on Windows
 

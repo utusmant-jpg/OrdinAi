@@ -1,24 +1,37 @@
 <p align="center"><img src="docs/brand/png/ordin-icon-128.png" width="60" alt=""></p>
-<h1 align="center">Ordin · Body camera transcription and video analysis</h1>
-<p align="center"><strong>Free, open-source discovery software for public defenders and criminal defense lawyers.</strong><br>
-Transcribe the full audio track of a body cam video, search by timestamp and compare what you hear with the police report. Your chosen AI provider may charge for processing.</p>
+<h1 align="center">Ordin · Body camera transcription and video analysis software</h1>
+<p align="center"><strong>Free, open-source criminal discovery software for public defenders and defense lawyers.</strong><br>
+Transcribe police body cam footage, 911 calls and interviews. Jump to the words in the original recording, check the video and compare the police report. Your chosen AI provider may charge for processing.</p>
 
 <p align="center"><strong>Download Ordin</strong> &nbsp; <a href="https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.5-6f5f5e1e/Ordin-Setup-x64.exe"><strong>Windows x64</strong></a> &nbsp;·&nbsp; <a href="https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.5-6f5f5e1e/Ordin-Setup-ARM64.exe"><strong>Windows ARM64</strong></a> &nbsp;·&nbsp; <a href="https://github.com/utusmant-jpg/OrdinAi/releases/download/macos-0.27.5-arm64/Ordin-0.27.5-Apple-Silicon.dmg"><strong>Mac (Apple silicon)</strong></a><br>Windows installers are unsigned. The Mac download is signed and notarized.</p>
 
-<p align="center"><a href="https://useordin.com"><strong>useordin.com</strong></a> &nbsp;·&nbsp; <a href="#get-started">Install guide</a> &nbsp;·&nbsp; <a href="https://useordin.com/body-camera-transcription">Body cam guide</a> &nbsp;·&nbsp; <a href="https://useordin.com/desktop/sample-video.pdf">Sample transcript and video analysis (PDF)</a> &nbsp;·&nbsp; <a href="https://useordin.com/demo">Try a case</a></p>
+<p align="center"><a href="https://useordin.com"><strong>useordin.com</strong></a> &nbsp;·&nbsp; <a href="#get-started">Install guide</a> &nbsp;·&nbsp; <a href="https://useordin.com/body-camera-transcription">How to transcribe body cam video</a> &nbsp;·&nbsp; <a href="https://useordin.com/desktop/sample-video.pdf">Sample transcript and video analysis (PDF)</a> &nbsp;·&nbsp; <a href="https://useordin.com/demo">Try a case</a></p>
 
 > **When did the driver object to the search?**<br>
-> **00:13.640** · “I do not consent. I do not want you searching my car.”
+> **00:13.640** · Quick chat, fictional Oak Street recording · “I do not consent. I do not want you searching my car.”
 
 [![Ordin showing the driver's words, the selected transcript line and video playback at 00:13.640 in the fictional Oak Street recording](docs/readme/ordin-quick-seek.png)](docs/readme/ordin-quick-seek.png)
 
 ## How to transcribe body camera footage
 
+Ordin processes speech across the full audio track of each body-worn camera video. Visual analysis uses sampled frames. The timestamped transcript and the frame descriptions let you find the passage to replay.
+
 1. **Get a full transcript.** Connect a speech model and a vision model in **Settings → AI account**. In **Tools → Video analyzer**, queue one or more body-worn camera recordings. Each video gets its own PDF with a timestamped transcript of detected speech, speaker labels when available, a chronological summary and notes on sampled frames.
 2. **Check the recording.** Attach a clip in **Quick chat** and [ask for an exact quote and timestamp](docs/readme/ordin-quick-chat.png). The example above uses a synthetic 20-second recording. Play the original to check voices, overlapping speech and events between samples.
 3. **Compare the evidence.** Add the footage, police reports, dispatch audio and witness statements to a case. Ask Ordin to show where the accounts differ and open the cited pages and timestamps side by side.
 
-Ordin gives criminal defense teams a place to review reports, recordings, photographs and witness statements together. Your case index lives on your computer. You choose the AI services that receive material for analysis. **Ordin is open source and charges no seat, case or recording fees.** AI providers can charge for usage.
+[**Body camera review worksheet**](docs/body-camera-review.md) · [**Printable discovery checklist (PDF)**](https://useordin.com/desktop/ordin-criminal-discovery-checklist.pdf)
+
+## Evidence review for public defenders
+
+| Question | Try it with fictional evidence |
+| --- | --- |
+| Was the same exchange visible on the second camera? | [Line up two videos with the timestamp calculator](https://useordin.com/body-camera-video-analysis#calculator). It runs in your browser without uploading recordings. |
+| Did the witness supply that detail or repeat it? | [Check speaker labels and compare the audio transcripts](https://useordin.com/police-audio-transcription). |
+| When did the officer arrive? | [Compare two police accounts with the dispatch log](https://useordin.com/criminal-discovery-software) and [open the cited entries](https://useordin.com/demo?question=timeline). |
+| What remains to be checked before the hearing? | [Work through the 15-point criminal discovery checklist](https://useordin.com/criminal-discovery-checklist) and print a copy. |
+
+Your case index lives on your computer. **Ordin charges no seat, case or recording fees.** You choose the services that receive material for AI processing. [Review the data sharing details](https://useordin.com/privacy) before using client files.
 
 [Get started](#get-started) · [Recording tools](#recording-tools) · [Case walkthrough](#case-walkthrough) · [AI models](#ai-models) · [Privacy and cost](#privacy-and-cost) · [Build from source](#build-from-source)
 
@@ -48,7 +61,7 @@ For AI features, connect an account in **Settings → AI account**. [See our mod
 
 ## Recording tools
 
-### Audio transcription
+### Audio transcription for 911 calls, dispatch and police interviews
 
 Drop several calls or interviews into **Tools → Audio transcription**. Each PDF includes the filename, duration, source hash, timestamps and speaker labels when available. The queue runs one recording at a time while you keep working. Save one report or use **Save all ready PDFs**.
 
@@ -64,7 +77,7 @@ Choose **Video analyzer** for a chronological account of speech and visible even
 | --- | --- |
 | **Watch progress** as the video runs alongside completed jobs. | **Save the batch** as individual PDFs in a folder you choose. |
 
-The example covers 17 sampled frames in a 20-second clip. Sampling can miss a brief event. [Seek to the exchange in the player](docs/readme/ordin-quick-seek.png) to check the words, speaker and timing against the original. In case recordings, you can correct speaker labels while preserving the original transcription.
+The PDF locates the objection at **00:13.700**, 60 milliseconds after the Quick chat playback point shown above. The example covers 17 sampled frames in a 20-second clip. Sampling can miss a brief event. [Seek to the exchange in the player](docs/readme/ordin-quick-seek.png) to check the words, speaker and timing against the original. In case recordings, you can correct speaker labels while preserving the original transcription.
 
 ## Case walkthrough
 
