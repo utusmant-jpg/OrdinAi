@@ -60,78 +60,10 @@ jobs:
           "draft=$($release.id)" >> $env:GITHUB_OUTPUT
 
   install:
-    # GitHub restricts draft release access to repository writers. The token
-    # is only passed to the download step, never to the installer or app.
+    needs: package
     permissions:
       contents: write
-    needs: package
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - runner: windows-2025
-            arch: x64
-          - runner: windows-11-arm
-            arch: ARM64
-    runs-on: ${{ matrix.runner }}
-    timeout-minutes: 12
-    defaults:
-      run:
-        shell: pwsh
-    steps:
-      - name: Verify the installer from this run
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          DRAFT: ${{ needs.package.outputs.draft }}
-          ARCH: ${{ matrix.arch }}
-        run: |
-          if ([Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString() -ne $env:ARCH) { throw 'Wrong Windows runner' }
-          $release = gh api "repos/$env:GH_REPO/releases/$env:DRAFT" | ConvertFrom-Json
-          if (!$release.draft -or $release.target_commitish -ne $env:GITHUB_SHA) { throw 'Only unpublished builds of this revision can be tested' }
-          $name = "Ordin-Setup-$env:ARCH-unsigned.exe"
-          $asset = $release.assets | Where-Object name -eq $name
-          gh release download $release.tag_name -p $name
-          if ($LASTEXITCODE -or $asset.digest -ne "sha256:$((Get-FileHash $name).Hash)") { throw 'Download verification failed' }
-          "SETUP=$((Resolve-Path $name).Path)" >> $env:GITHUB_ENV
-      - name: Install, launch, upgrade, uninstall and check profile retention
-        run: |
-          $app = "$env:LOCALAPPDATA\Programs\Ordin\app"
-          $desktop = Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'Ordin.lnk'
-          $menu = Join-Path ([Environment]::GetFolderPath('Programs')) 'Ordin.lnk'
-          $reg = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Ordin'
-          $profileDir = "$env:APPDATA\Ordin"
-          if ((Test-Path $app) -or (Test-Path $profileDir)) { throw 'Requires a clean runner' }
-          New-Item -ItemType Directory -Path $profileDir | Out-Null
-          Set-Content "$profileDir\preserve.txt" 'profile'
-          function Invoke-Setup([string]$File) {
-            $p = Start-Process -FilePath $File -ArgumentList '/S' -PassThru -Wait
-            if ($p.ExitCode) { throw "Setup returned $($p.ExitCode)" }
-          }
-          Invoke-Setup $env:SETUP
-          foreach ($path in $desktop,$menu,$reg,"$app\Ordin.exe","$app\Uninstall.exe") {
-            if (!(Test-Path $path)) { throw "Install did not create $path" }
-          }
-          $appProcess = Start-Process "$app\Ordin.exe" -PassThru
-          try {
-            for ($i=0; $i -lt 60; $i++) {
-              Start-Sleep 1
-              $appProcess.Refresh()
-              if ($appProcess.HasExited) { throw 'Ordin exited before opening' }
-              if ($appProcess.MainWindowHandle -ne 0) { break }
-            }
-            if (!$appProcess.MainWindowHandle) { throw 'No application window' }
-          } finally {
-            if (!$appProcess.HasExited) {
-              $null = $appProcess.CloseMainWindow()
-              if (!$appProcess.WaitForExit(15000)) { $appProcess.Kill($true) }
-            }
-          }
-          Remove-Item -LiteralPath $desktop
-          Invoke-Setup $env:SETUP
-          if ((Test-Path $desktop) -or !(Test-Path $menu)) { throw 'Upgrade changed shortcut preferences' }
-          Invoke-Setup "$app\Uninstall.exe"
-          foreach ($path in $desktop,$menu,$reg,"$app\Ordin.exe","$app\Uninstall.exe") {
-            if (Test-Path $path) { throw "Uninstall left $path" }
-          }
-          if ((Get-Content "$profileDir\preserve.txt") -ne 'profile') { throw 'Profile changed' }
+    uses: ./.github/workflows/windows-install-check.yml
+    with:
+      draft: ${{ needs.package.outputs.draft }}
+      signed: false

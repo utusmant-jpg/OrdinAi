@@ -2,6 +2,10 @@ name: Signed Windows installers
 on:
   workflow_dispatch:
     inputs:
+      signing_profile:
+        description: Optional one-run Azure identifiers (enrolled profile JSON only, never enter credentials)
+        type: string
+        required: false
       publish:
         description: Publish both signed installers to GitHub Releases
         type: boolean
@@ -15,6 +19,10 @@ concurrency:
 jobs:
   release:
     if: github.repository == 'utusmant-jpg/OrdinAi' && github.ref == 'refs/heads/main'
+    outputs:
+      draft: ${{ steps.stage.outputs.draft }}
+      sums: ${{ steps.stage.outputs.sums }}
+      tag: ${{ steps.stage.outputs.tag }}
     runs-on: windows-2025
     timeout-minutes: 60
     permissions:
@@ -27,27 +35,27 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Check the signing profile
-        env:
-          ENDPOINT: ${{ vars.AZURE_SIGNING_ENDPOINT }}
-          ACCOUNT: ${{ vars.AZURE_SIGNING_ACCOUNT }}
-          PROFILE: ${{ vars.AZURE_SIGNING_PROFILE }}
-        run: |
-          if (!$env:PROFILE -or !$env:ACCOUNT -or $env:ENDPOINT -notmatch '^https://[a-z0-9-]+\.codesigning\.azure\.net/?$') {
-            throw 'Set up Microsoft Public Trust as described in docs/windows-signing.md.'
-          }
-          $metadata = Join-Path $env:RUNNER_TEMP 'signing.json'
-          @{
-            Endpoint = $env:ENDPOINT
-            CodeSigningAccountName = $env:ACCOUNT
-            CertificateProfileName = $env:PROFILE
-            CorrelationId = $env:GITHUB_SHA
-            ExcludeCredentials = @('ManagedIdentityCredential','WorkloadIdentityCredential','SharedTokenCacheCredential','VisualStudioCredential','VisualStudioCodeCredential','AzurePowerShellCredential','AzureDeveloperCliCredential','InteractiveBrowserCredential')
-          } | ConvertTo-Json | Set-Content $metadata -Encoding utf8NoBOM
-          "ORDIN_AZURE_SIGNING_METADATA=$metadata" >> $env:GITHUB_ENV
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.23.2'
+      - name: Validate the signing configuration
+        id: profile
+        env:
+          AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+          AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          AZURE_SIGNING_ENDPOINT: ${{ vars.AZURE_SIGNING_ENDPOINT }}
+          AZURE_SIGNING_ACCOUNT: ${{ vars.AZURE_SIGNING_ACCOUNT }}
+          AZURE_SIGNING_PROFILE: ${{ vars.AZURE_SIGNING_PROFILE }}
+        run: node .github/scripts/windows-profile.cjs
+      # Fail before a long build when the GitHub-to-Azure binding isn't ready.
+      - uses: azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6
+        with:
+          client-id: ${{ steps.profile.outputs.client }}
+          tenant-id: ${{ steps.profile.outputs.tenant }}
+          subscription-id: ${{ steps.profile.outputs.subscription }}
+      - name: End the preflight session
+        run: az logout
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
         with:
           dotnet-version: 10.0.x
@@ -73,11 +81,12 @@ jobs:
             npm run windows:build -- --platform win32 --arch $arch --out "$env:RUNNER_TEMP\apps"
             if ($LASTEXITCODE) { throw "Build failed for $arch" }
           }
+      # Obtain a fresh OIDC token immediately before signing.
       - uses: azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6
         with:
-          client-id: ${{ vars.AZURE_CLIENT_ID }}
-          tenant-id: ${{ vars.AZURE_TENANT_ID }}
-          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          client-id: ${{ steps.profile.outputs.client }}
+          tenant-id: ${{ steps.profile.outputs.tenant }}
+          subscription-id: ${{ steps.profile.outputs.subscription }}
       - name: Sign, timestamp and verify
         run: |
           foreach ($arch in 'x64','arm64') {
@@ -93,10 +102,11 @@ jobs:
             if ($sig.Status -ne 'Valid' -or !$sig.TimeStamperCertificate) { throw "Invalid signature on $file" }
             $hash = (Get-FileHash $file).Hash.ToLowerInvariant()
             "$hash  $file" >> SHA256SUMS.txt
-            "$file verified for $($sig.SignerCertificate.Subject)" >> $env:GITHUB_STEP_SUMMARY
+            "$file has a valid publisher signature and timestamp." >> $env:GITHUB_STEP_SUMMARY
           }
           Get-Content SHA256SUMS.txt >> $env:GITHUB_STEP_SUMMARY
-      - name: Publish both downloads together
+      - name: Stage verified downloads as an unpublished draft
+        id: stage
         if: inputs.publish
         env:
           GH_TOKEN: ${{ github.token }}
@@ -116,5 +126,43 @@ jobs:
             $asset = $release.assets | Where-Object name -eq $file
             if ($asset.state -ne 'uploaded' -or $asset.digest -ne "sha256:$((Get-FileHash $file).Hash)") { throw "GitHub digest mismatch for $file" }
           }
-          gh release edit $tag --draft=false --latest
+          "draft=$($release.id)" >> $env:GITHUB_OUTPUT
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+          "sums=$((Get-FileHash SHA256SUMS.txt).Hash)" >> $env:GITHUB_OUTPUT
+
+  install:
+    if: inputs.publish
+    needs: release
+    permissions:
+      contents: write
+    uses: ./.github/workflows/windows-install-check.yml
+    with:
+      draft: ${{ needs.release.outputs.draft }}
+      signed: true
+
+  publish:
+    if: inputs.publish
+    needs: [release, install]
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Publish only the tested files with matching SHA-256 hashes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DRAFT: ${{ needs.release.outputs.draft }}
+          TAG: ${{ needs.release.outputs.tag }}
+          SUMS_SHA: ${{ needs.release.outputs.sums }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/releases/$DRAFT" | jq -e --arg tag "$TAG" --arg sha "$GITHUB_SHA" '
+            .draft and .target_commitish == $sha and .tag_name == $tag and
+            ([.assets[].name] | sort == ["Ordin-Setup-ARM64.exe","Ordin-Setup-x64.exe","SHA256SUMS.txt"])
+          '
+          gh release download "$TAG"
+          echo "$SUMS_SHA  SHA256SUMS.txt" | sha256sum -c -
+          sha256sum -c SHA256SUMS.txt
+          gh release edit "$TAG" --draft=false --latest
           if ($LASTEXITCODE) { throw 'Publication failed' }
