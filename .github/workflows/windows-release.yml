@@ -165,4 +165,6 @@ jobs:
           echo "$SUMS_SHA  SHA256SUMS.txt" | sha256sum -c -
           sha256sum -c SHA256SUMS.txt
           gh release edit "$TAG" --draft=false --latest
-          if ($LASTEXITCODE) { throw 'Publication failed' }
+          gh api "repos/$GH_REPO/releases/$DRAFT" | jq -e --arg tag "$TAG" --arg sha "$GITHUB_SHA" '
+            .draft == false and .prerelease == false and .target_commitish == $sha and .tag_name == $tag
+          '
