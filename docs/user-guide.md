@@ -4,9 +4,7 @@ Use the [illustrated walkthrough](../README.md) for a first look, or open a samp
 
 ## Install on Windows
 
-1. Check **Settings → System → About → System type** on your PC. Go to [Download Ordin](https://useordin.com/#download) and choose **Windows x64** for Intel or AMD, or **Windows ARM64** for Snapdragon and other Arm processors.
-2. To check the signature before installing, right-click the downloaded EXE, choose **Properties → Digital Signatures**, then select the signature and **Details**. Windows should report that the signature is valid. You can also compare the SHA-256 hash with the matching filename in `SHA256SUMS.txt` on the [release page](https://github.com/utusmant-jpg/OrdinAi/releases).
-3. Run the installer, choose whether to create a desktop shortcut and select **Install**. You can open Ordin from the Start menu. For an upgrade, close Ordin first and install the new version under the same Windows account.
+Windows installer downloads are temporarily paused. You can [build from source](../README.md#build-from-source) or [try the browser demo](https://useordin.com/demo).
 
 ## Install on a Mac with Apple silicon
 

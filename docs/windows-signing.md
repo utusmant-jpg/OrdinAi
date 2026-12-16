@@ -2,12 +2,18 @@
 
 The public release repository is [OrdinAi](https://github.com/utusmant-jpg/OrdinAi). A Windows release contains one installer for x64, one for ARM64 and the SHA-256 checksums. The **Signed Windows installers** workflow uses Microsoft Artifact Signing and GitHub OpenID Connect. The private key stays with Microsoft.
 
+## Approve a business publisher before signing
+
+Windows displays certificate information in installer dialogs and makes it available to anyone with a copy of the file. A signature can be valid and still expose a personal name and location. Renaming the product or the signing account cannot change those fields.
+
+Use a verified organization with a name and business location approved for public display. In Azure, review **Certificate Subject Preview**, including the common name, organization, city, state and country. Leave **Include street address** and **Include postal code** off. Stop if any personal information appears. Remove the release identity’s signer role from retired profiles.
+
 ## One-time setup for the publisher
 
-1. Follow the [Microsoft Artifact Signing quickstart](https://learn.microsoft.com/en-us/azure/artifact-signing/quickstart). Choose a subscription and billing tier, create the signing account, complete identity validation for **Public Trust** and create a **Public Trust** certificate profile. Check the verified publisher name. Microsoft sets the eligibility, documentation and pricing.
+1. Follow the [Microsoft Artifact Signing quickstart](https://learn.microsoft.com/en-us/azure/artifact-signing/quickstart). Choose a subscription and billing tier, create the signing account, complete **Public Trust** organization identity validation and create a **Public Trust** certificate profile. Check the verified publisher name. Microsoft sets the eligibility, documentation and pricing.
 2. In Microsoft Entra, register a dedicated application for Ordin releases. In its **Certificates & secrets → Federated credentials**, select **Add credential → Other issuer** to enter the exact GitHub subject for `main`. Use issuer `https://token.actions.githubusercontent.com`, subject `repo:utusmant-jpg@284078375/OrdinAi@1494511877:ref:refs/heads/main` and audience `api://AzureADTokenExchange`. No client secret or certificate export is needed.
 3. In the signing profile’s **Access control (IAM)**, grant the application **Artifact Signing Certificate Profile Signer** on that profile. Protect the main branch and restrict who can change workflows and initiate releases.
-4. Open [Actions variables](https://github.com/utusmant-jpg/OrdinAi/settings/variables/actions) in OrdinAi and add these six repository variables. Keep identity documents, keys and billing details out of GitHub.
+4. Open [Actions variables](https://github.com/utusmant-jpg/OrdinAi/settings/variables/actions) in OrdinAi and add these seven repository variables. Keep identity documents, keys and billing details out of GitHub.
 
 | Variable | Value |
 | --- | --- |
@@ -16,15 +22,27 @@ The public release repository is [OrdinAi](https://github.com/utusmant-jpg/Ordin
 | `AZURE_SUBSCRIPTION_ID` | Subscription containing the signing account |
 | `AZURE_SIGNING_ENDPOINT` | Endpoint for the account’s region, e.g. `https://eus.codesigning.azure.net` for East US |
 | `AZURE_SIGNING_ACCOUNT` | Artifact Signing account name |
-| `AZURE_SIGNING_PROFILE` | Public Trust certificate profile name |
+| `AZURE_SIGNING_PROFILE` | Approved organization certificate profile name |
+| `ORDIN_WINDOWS_PUBLISHER_SHA256` | SHA-256 of the approved certificate subject in DER format |
+
+Use a privately signed test file from the new business profile on a trusted Windows machine. In PowerShell 7, inspect the full subject locally and compare it with the approved preview. Only after approval, save the resulting hash as the last variable above. Keep the file and subject out of public logs.
+
+```powershell
+$sig = Get-AuthenticodeSignature -LiteralPath .\PublisherTest.exe
+if ($sig.Status -ne 'Valid') { throw 'Invalid test signature' }
+$sig.SignerCertificate.Subject
+[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($sig.SignerCertificate.SubjectName.RawData))
+```
+
+The subject check covers location as well as the name. Unlike a leaf certificate thumbprint it remains stable when a short-lived certificate rotates with the same encoded subject. If the subject changes, repeat the review before updating the hash.
 
 This repository uses [immutable GitHub subjects](https://docs.github.com/en/actions/reference/security/oidc#immutable-subject-claims). The numeric IDs above bind the credential to this owner and repository. Recheck the subject after a transfer or rename.
 
 ## Release from main
 
-Run **Actions → Signed Windows installers → Run workflow** on `main`. Leave the optional profile field blank when using repository variables. If no variables are set, the workflow also accepts the six identifiers above as a JSON object for one run. It checks the configuration against the enrolled profile fingerprint in `.github/scripts/windows-profile.cjs`. Never supply secrets, tokens or private keys as workflow inputs.
+Run **Actions → Signed Windows installers → Run workflow** on `main`. The workflow accepts signing settings only from repository variables. A missing publisher hash or retired profile blocks signing. A different certificate subject blocks upload.
 
-Leave **Publish** unchecked to test signing. Both modes use the paid signing service. Review the publisher, timestamp and hashes in the run summary. Check **Publish** on the release run to upload both installers and checksums.
+Leave **Publish** unchecked to test signing. Both modes use the paid signing service. Review the verification result, timestamp and file hashes in the run summary. Check **Publish** on the release run to upload both installers and checksums.
 
 The workflow builds both packages, signs and timestamps Ordin.exe, the embedded uninstaller and each final setup file, then verifies the signatures. Publication stages both files in a draft and verifies their SHA-256 digests. Native Windows x64 and ARM64 runners check the signatures on the installer, installed application and uninstaller, open the application, upgrade it and uninstall it. Only after both pass does the workflow recheck the downloads and publish the release. If an upload fails, inspect the draft before retrying. Never promote an incomplete draft. The tag uses the application version and first eight characters of the public source commit.
 
