@@ -3,7 +3,7 @@
 <p align="center"><strong>Free, open-source discovery software for public defenders and criminal defense lawyers.</strong><br>
 Transcribe the full audio track of a body cam video, search by timestamp and compare what you hear with the police report. Your chosen AI provider may charge for processing.</p>
 
-<p align="center"><a href="https://github.com/utusmant-jpg/OrdinAi/releases/download/macos-0.27.5-arm64/Ordin-0.27.5-Apple-Silicon.dmg"><strong>Download Ordin for Mac (Apple silicon)</strong></a></p>
+<p align="center"><strong>Download Ordin</strong> &nbsp; <a href="https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.5-6f5f5e1e/Ordin-Setup-x64-unsigned.exe"><strong>Windows x64</strong></a> &nbsp;·&nbsp; <a href="https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.5-6f5f5e1e/Ordin-Setup-ARM64-unsigned.exe"><strong>Windows ARM64</strong></a> &nbsp;·&nbsp; <a href="https://github.com/utusmant-jpg/OrdinAi/releases/download/macos-0.27.5-arm64/Ordin-0.27.5-Apple-Silicon.dmg"><strong>Mac (Apple silicon)</strong></a><br>Windows installers are unsigned. The Mac download is signed and notarized.</p>
 
 <p align="center"><a href="https://useordin.com"><strong>useordin.com</strong></a> &nbsp;·&nbsp; <a href="#get-started">Install guide</a> &nbsp;·&nbsp; <a href="https://useordin.com/body-camera-transcription">Body cam guide</a> &nbsp;·&nbsp; <a href="https://useordin.com/desktop/sample-video.pdf">Sample transcript and video analysis (PDF)</a> &nbsp;·&nbsp; <a href="https://useordin.com/demo">Try a case</a></p>
 
@@ -24,13 +24,19 @@ Ordin gives criminal defense teams a place to review reports, recordings, photog
 
 ## Get started
 
-### Download Ordin
+### Download Ordin for Windows or Mac
 
-[**Download for Mac (Apple silicon)**](https://github.com/utusmant-jpg/OrdinAi/releases/download/macos-0.27.5-arm64/Ordin-0.27.5-Apple-Silicon.dmg) · [Mac checksum](https://github.com/utusmant-jpg/OrdinAi/releases/download/macos-0.27.5-arm64/Ordin-0.27.5-Apple-Silicon.dmg.sha256) · [Installation guide](docs/user-guide.md#install-on-a-mac-with-apple-silicon)
+| Computer | Installer |
+| --- | --- |
+| Windows on Intel or AMD | [**Windows x64**](https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.5-6f5f5e1e/Ordin-Setup-x64-unsigned.exe) |
+| Windows on Snapdragon or another Arm processor | [**Windows ARM64**](https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.5-6f5f5e1e/Ordin-Setup-ARM64-unsigned.exe) |
+| Mac with an Apple M-series chip | [**Mac (Apple silicon)**](https://github.com/utusmant-jpg/OrdinAi/releases/download/macos-0.27.5-arm64/Ordin-0.27.5-Apple-Silicon.dmg) |
 
-On a Mac with an Apple M-series chip, open the notarized DMG and drag Ordin to **Applications**.
+**Windows** · Check **Settings → System → About → System type** to choose a version. Each EXE includes the desktop app and its media and document tools. Close Ordin, open the installer and choose whether to create a desktop shortcut. These builds are **unsigned**, so Windows may show **Unknown publisher** or a SmartScreen warning. Managed PCs may block installation.
 
-Windows installer downloads are temporarily paused. You can [build from source](#build-from-source) or [try a fictional case in your browser](https://useordin.com/demo) without signing in.
+**Mac** · Open the signed, notarized DMG and drag Ordin to **Applications**. You can also [try a fictional case in your browser](https://useordin.com/demo) without signing in.
+
+[Windows checksums](https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.5-6f5f5e1e/SHA256SUMS.txt) · [Mac checksum](https://github.com/utusmant-jpg/OrdinAi/releases/download/macos-0.27.5-arm64/Ordin-0.27.5-Apple-Silicon.dmg.sha256) · [Installation guide](docs/user-guide.md#install-on-windows) · [Build from source](#build-from-source)
 
 | What you have | Where to start | What you can do |
 | --- | --- | --- |
