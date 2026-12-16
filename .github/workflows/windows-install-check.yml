@@ -51,13 +51,15 @@ jobs:
         run: |
           function Assert-OrdinSignature([string]$Path, [string]$Publisher) {
             $sig = Get-AuthenticodeSignature -LiteralPath $Path
+            if ($env:SIGNED -eq 'false') {
+              if ($sig.Status -ne 'NotSigned' -or $sig.SignerCertificate) { throw "Expected an unsigned file at $Path" }
+              return
+            }
             if ($sig.Status -ne 'Valid' -or !$sig.TimeStamperCertificate) { throw "Invalid signature on $Path" }
             if ($Publisher -and $sig.SignerCertificate.Subject -ne $Publisher) { throw 'Unexpected signer' }
             return $sig.SignerCertificate.Subject
           }
-          if ($env:SIGNED -eq 'true') {
-            $publisher = Assert-OrdinSignature $env:SETUP
-          }
+          $publisher = Assert-OrdinSignature $env:SETUP
           $app = "$env:LOCALAPPDATA\Programs\Ordin\app"
           $desktop = Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'Ordin.lnk'
           $menu = Join-Path ([Environment]::GetFolderPath('Programs')) 'Ordin.lnk'
@@ -74,10 +76,9 @@ jobs:
           foreach ($path in $desktop,$menu,$reg,"$app\Ordin.exe","$app\Uninstall.exe") {
             if (!(Test-Path $path)) { throw "Install did not create $path" }
           }
-          if ($env:SIGNED -eq 'true') {
-            $null = Assert-OrdinSignature "$app\Ordin.exe" $publisher
-            $null = Assert-OrdinSignature "$app\Uninstall.exe" $publisher
-          }
+          $null = Assert-OrdinSignature "$app\Ordin.exe" $publisher
+          $null = Assert-OrdinSignature "$app\Uninstall.exe" $publisher
+          Write-Host "Setup, app and uninstaller passed signature checks (signed=$env:SIGNED)."
           $appProcess = Start-Process "$app\Ordin.exe" -PassThru
           try {
             for ($i=0; $i -lt 60; $i++) {

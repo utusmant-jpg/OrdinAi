@@ -46,7 +46,7 @@ jobs:
         run: |
           Set-Location "$env:RUNNER_TEMP\setup"
           $tag = "setup-check-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
-          $notes = "Internal unsigned test files. Never publish this draft. Use the Signed Windows installers workflow for distribution."
+          $notes = "Internal test draft. Keep this draft private. To distribute these files, run Publish unsigned Windows installers after both native tests pass."
           gh release create $tag --draft --prerelease --target $env:GITHUB_SHA --title "Internal Windows tests · unsigned · $($env:GITHUB_SHA.Substring(0,8))" --notes $notes Ordin-Setup-x64-unsigned.exe Ordin-Setup-ARM64-unsigned.exe
           if ($LASTEXITCODE) { throw 'Could not stage test files' }
           $uri = gh release view $tag --json apiUrl --jq .apiUrl

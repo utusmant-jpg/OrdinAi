@@ -1,6 +1,23 @@
-# Sign and publish Ordin for Windows
+# Publish Ordin for Windows
 
-The public release repository is [OrdinAi](https://github.com/utusmant-jpg/OrdinAi). A Windows release contains one installer for x64, one for ARM64 and the SHA-256 checksums. The **Signed Windows installers** workflow uses Microsoft Artifact Signing and GitHub OpenID Connect. The private key stays with Microsoft.
+Windows x64 and ARM64 have separate, complete NSIS installers. The public [OrdinAi](https://github.com/utusmant-jpg/OrdinAi) release includes both installers and SHA-256 checksums. Windows distribution currently uses unsigned packages. The Mac release is independent.
+
+## Release unsigned installers
+
+1. Run **Test both Windows installers** on `main`. Keep the resulting `setup-check-…` draft private. Check the run completed successfully for both architectures.
+2. Download both files from that draft into an empty directory, inspect the packages and confirm each digest matches GitHub. In Bash, generate the approval hash over this exact file list with LF line endings.
+
+   ```bash
+   sha256sum Ordin-Setup-ARM64-unsigned.exe Ordin-Setup-x64-unsigned.exe > SHA256SUMS.txt
+   sha256sum SHA256SUMS.txt
+   ```
+
+3. Run **Publish unsigned Windows installers** on `main` with the test tag and the last SHA-256 value. It checks the original run, source revision and approved bytes. If the app has changed, rebuild. It stages a separate release, checks that setup, the app and uninstaller are unsigned on both native Windows runners, tests installation, launch, upgrade and removal, then verifies the files again before publication. No Azure signing permissions are required.
+4. Download both public files, verify them with `sha256sum -c SHA256SUMS.txt` and update the website and README. Label unsigned builds clearly. A checksum verifies file integrity. It does not verify the publisher.
+
+## Optional signed distribution
+
+The **Signed Windows installers** workflow uses Microsoft Artifact Signing and GitHub OpenID Connect. The private key stays with Microsoft. This is a separate, explicit release path. A signing failure must never automatically publish an unsigned package.
 
 ## Approve a business publisher before signing
 
@@ -57,8 +74,4 @@ npm run windows:build -- --platform win32 --arch x64 --out "$PWD\artifacts"
 npm run windows:installer -- "$PWD\artifacts\Ordin-win32-x64" "$PWD\setup" x64 --unsigned
 ```
 
-Substitute `arm64` for all three occurrences of `x64` for the other architecture. Test installers have an explicit `-unsigned.exe` suffix. Keep them out of public releases. The in-app update feed uses its own signature and separate release procedure.
-
-## Check installers on Windows before a release
-
-The separate **Test both Windows installers** workflow builds without signing credentials. It stages an unpublished test draft so the two native runners can verify their downloads. Each runner installs the matching app, checks the shortcuts, opens a window, repeats setup, uninstalls and checks that a profile file survived. Only repository writers can access the draft. Delete the draft when internal testing is complete. The workflow has no publish step.
+Substitute `arm64` for all three occurrences of `x64` for the other architecture. Unsigned installers have an explicit `-unsigned.exe` suffix. Distribute only packages that passed both native checks. The in-app update feed uses its own signature and separate release procedure.
