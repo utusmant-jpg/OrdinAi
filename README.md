@@ -5,6 +5,8 @@ Read scanned PDFs, handwritten notes and scene drawings with AI. Compare police 
 
 <p align="center"><strong>Download Ordin</strong> &nbsp; <a href="https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.5-6f5f5e1e/Ordin-Setup-x64.exe"><strong>Windows x64</strong></a> &nbsp;·&nbsp; <a href="https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.5-6f5f5e1e/Ordin-Setup-ARM64.exe"><strong>Windows ARM64</strong></a> &nbsp;·&nbsp; <a href="https://github.com/utusmant-jpg/OrdinAi/releases/download/macos-0.27.5-arm64/Ordin-0.27.5-Apple-Silicon.dmg"><strong>Mac (Apple silicon)</strong></a><br>Windows installers are unsigned. The Mac download is signed and notarized.</p>
 
+<p align="center"><a href="#ai-models"><strong>Start here · Set up Vercel and see AI costs ↓</strong></a><br>One hour of recording, first pass only · About $0.10 for a transcript or $0.30 in our video example including speech.</p>
+
 <p align="center"><a href="https://useordin.com"><strong>useordin.com</strong></a> &nbsp;·&nbsp; <a href="#get-started">Install guide</a> &nbsp;·&nbsp; <a href="https://useordin.com/body-camera-transcription">How to transcribe body cam video</a> &nbsp;·&nbsp; <a href="https://useordin.com/desktop/sample-video.pdf">Sample transcript and video analysis (PDF)</a> &nbsp;·&nbsp; <a href="https://useordin.com/demo">Try a case</a></p>
 
 ## What did the witness draw?
@@ -141,7 +143,14 @@ Save the two passages to **My work**. Choose findings for a [hearing packet, wit
 
 ## AI models
 
-Our recommended starting point is **Vercel AI Gateway (ZDR)**. In **Settings → AI account**, choose **Use an API key**, connect Vercel AI Gateway and open **Choose models yourself**. Select the routes marked **ZDR** for the tasks below.
+### Connect Ordin to Vercel
+
+**Ordin is free.** Vercel bills for AI use. For one hour of recording, budget about **$0.10 for a transcript** or **$0.30 for video including the transcript** in the example below. The video price already includes speech. These are first-pass estimates. More questions, extra frames, repeat processing and provider fees can increase your bill.
+
+1. **Open Vercel.** [Sign up](https://vercel.com/signup) or [open AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway). If asked to choose a team, select the account that will pay. You can skip creating a website or project.
+2. **Set a budget.** On the Hobby plan, free credits alone do not unlock zero data retention (ZDR). Unless you have an active Token Pass, click the **credit balance** at the top right, choose an amount, then **Continue to Payment → Confirm and Pay**. Leave **Auto Top-Up** off for a one-time purchase. [See Vercel’s billing guide](https://vercel.com/docs/ai-gateway/pricing#top-up-your-ai-gateway-credits).
+3. **[Create an API key](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys%3FshowCreateKeyModal%3Dtrue&title=AI+Gateway+API+Keys).** This is a private code that lets Ordin use your Vercel balance. In **AI Gateway → API Keys**, name the key **Ordin**, click **Create API Key** and copy it. Keep it private.
+4. **Open Ordin.** Go to **Settings → AI account → Use an API key → Vercel AI Gateway**. Paste the code there. Under **Choose models yourself**, select the **Vercel AI Gateway (ZDR)** version for each job.
 
 | Task | Recommended model | Model ID |
 | --- | --- | --- |
@@ -149,9 +158,31 @@ Our recommended starting point is **Vercel AI Gateway (ZDR)**. In **Settings →
 | Chat, writing and comparisons | **GPT 6 Luna** | `openai/gpt-6-luna` |
 | Pages, photos, sampled video frames and file review | **Claude Haiku 5.5** | `anthropic/claude-haiku-5.5` |
 
-GPT 6 Luna and Claude Haiku 5.5 are alternatives for visual analysis and general work where your account offers them. Use **More model choices** to set file review and case overview separately. Check [Reading your files](docs/readme/ordin-reading.png) before turning on automatic reading.
+**Try one minute first.** Open **Tools → Audio transcription** and add a short, non-confidential recording. Check **Settings → AI account → Costs and usage** and your Vercel balance before adding a full case. [Review automatic reading settings](docs/readme/ordin-reading.png).
 
 [![Ordin’s AI account screen with Vercel AI Gateway ZDR routes for GPT 6 Luna, Claude Haiku 5.5 and MAI Transcribe 2.5](docs/readme/ordin-ai-models.png)](docs/readme/ordin-ai-models.png)
+
+<details>
+<summary>Before using client files · Zero data retention and US servers</summary>
+
+**Retention.** [ZDR](https://vercel.com/docs/ai-gateway/security-and-compliance/zdr) limits requests to providers that agree to discard prompts and responses after processing. Check account eligibility and temporary caching terms.
+
+**US servers.** Vercel offers [US hosting](https://vercel.com/docs/ai-gateway/security-and-compliance/regional-hosting) and [US model processing](https://vercel.com/docs/ai-gateway/security-and-compliance/regional-inference) separately. On paid Pro or Enterprise, use **Gateway Settings → Location → Regions → Custom** to restrict model processing to the US. Ordin uses the global gateway address, so requiring a US-only endpoint can block requests. Verify each model before sending client files. Vercel lists US processing for GPT 6 Luna and Claude Haiku 5.5. MAI Transcribe 2.5 has ZDR, but its US processing location is unconfirmed.
+
+</details>
+
+<details>
+<summary>How the first extraction estimate works</summary>
+
+| One hour of media | Example at Vercel base rates | Estimated cost |
+| --- | --- | ---: |
+| [MAI Transcribe 2.5](https://vercel.com/ai-gateway/models/microsoft/mai-transcribe-2.5) | 3,600 seconds × $0.00002778 | $0.10 |
+| [Claude Haiku 5.5](https://vercel.com/ai-gateway/models/anthropic/claude-haiku-5.5) for video | 720 frames at five-second intervals, assuming 1 million input tokens at $0.10/million and 200,000 output tokens at $0.50/million across small requests | $0.20 |
+| Video including speech | Transcription plus visual analysis | **$0.30** |
+
+At those rates, ten similar hours would be about **$1 for audio alone** or **$3 for video including audio**. These are illustrative USD estimates for the initial pass only. Frame detail, longer prompts, retries, model changes, plan fees and regional controls can raise costs. Check **Settings → AI account → Costs and usage** and your provider’s bill.
+
+</details>
 
 You can also sign in with ChatGPT or OpenRouter, or connect another supported API account. Some chat providers require a separate transcription service. See the [account guide](docs/user-guide.md#connect-a-model).
 
