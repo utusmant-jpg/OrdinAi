@@ -3,7 +3,7 @@
 <p align="center"><strong>Review the whole discovery folder in one free, open-source desktop app.</strong><br>
 Read scanned PDFs, handwritten notes and scene drawings with AI. Compare police reports and photos with body camera footage, 911 calls and interviews. Open the cited page or timestamp to check each answer. Your AI provider may charge for processing.</p>
 
-<p align="center"><strong>Download Ordin</strong> &nbsp; <a href="https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.5-6f5f5e1e/Ordin-Setup-x64.exe"><strong>Windows x64</strong></a> &nbsp;·&nbsp; <a href="https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.5-6f5f5e1e/Ordin-Setup-ARM64.exe"><strong>Windows ARM64</strong></a> &nbsp;·&nbsp; <a href="https://github.com/utusmant-jpg/OrdinAi/releases/download/macos-0.27.5-arm64/Ordin-0.27.5-Apple-Silicon.dmg"><strong>Mac (Apple silicon)</strong></a><br>Windows installers are unsigned. The Mac download is signed and notarized.</p>
+<p align="center"><strong>Download Ordin</strong> &nbsp; <a href="https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.6-99222191/Ordin-Setup-x64.exe"><strong>Windows x64</strong></a> &nbsp;·&nbsp; <a href="https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.6-99222191/Ordin-Setup-ARM64.exe"><strong>Windows ARM64</strong></a> &nbsp;·&nbsp; <a href="https://github.com/utusmant-jpg/OrdinAi/releases/download/macos-0.27.5-arm64/Ordin-0.27.5-Apple-Silicon.dmg"><strong>Mac (Apple silicon)</strong></a><br>Windows installers are unsigned. The Mac download is signed and notarized.</p>
 
 <p align="center"><a href="#ai-models"><strong>Start here · Set up Vercel and see AI costs ↓</strong></a><br>One hour of recording, first pass only · About $0.10 for a transcript or $0.30 in our video example including speech.</p>
 
@@ -59,15 +59,15 @@ Your case index lives on your computer. **Ordin charges no seat, case or recordi
 
 | Computer | Installer |
 | --- | --- |
-| Windows on Intel or AMD | [**Windows x64**](https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.5-6f5f5e1e/Ordin-Setup-x64.exe) |
-| Windows on Snapdragon or another Arm processor | [**Windows ARM64**](https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.5-6f5f5e1e/Ordin-Setup-ARM64.exe) |
+| Windows on Intel or AMD | [**Windows x64**](https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.6-99222191/Ordin-Setup-x64.exe) |
+| Windows on Snapdragon or another Arm processor | [**Windows ARM64**](https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.6-99222191/Ordin-Setup-ARM64.exe) |
 | Mac with an Apple M-series chip | [**Mac (Apple silicon)**](https://github.com/utusmant-jpg/OrdinAi/releases/download/macos-0.27.5-arm64/Ordin-0.27.5-Apple-Silicon.dmg) |
 
 **Windows** · Check **Settings → System → About → System type** to choose a version. Each EXE includes the desktop app and its media and document tools. Close Ordin, open the installer and choose whether to create a desktop shortcut. These builds are **unsigned**, so Windows may show **Unknown publisher** or a SmartScreen warning. Managed PCs may block installation.
 
 **Mac** · Open the signed, notarized DMG and drag Ordin to **Applications**. You can also [try a fictional case in your browser](https://useordin.com/demo) without signing in.
 
-[Windows checksums](https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.5-6f5f5e1e/SHA256SUMS.txt) · [Mac checksum](https://github.com/utusmant-jpg/OrdinAi/releases/download/macos-0.27.5-arm64/Ordin-0.27.5-Apple-Silicon.dmg.sha256) · [Installation guide](docs/user-guide.md#install-on-windows) · [Build from source](#build-from-source)
+[Windows checksums](https://github.com/utusmant-jpg/OrdinAi/releases/download/v0.27.6-99222191/SHA256SUMS.txt) · [Mac checksum](https://github.com/utusmant-jpg/OrdinAi/releases/download/macos-0.27.5-arm64/Ordin-0.27.5-Apple-Silicon.dmg.sha256) · [Installation guide](docs/user-guide.md#install-on-windows) · [Build from source](#build-from-source)
 
 | What you have | Where to start | What you can do |
 | --- | --- | --- |
