@@ -214,4 +214,4 @@ Run `npm run typecheck` and `npm run lint` after the build. See [Windows signing
 
 Ordin is free and open source under the [GNU Affero General Public License v3.0](LICENSE).
 
-The desktop shell builds on [AFFiNE](https://github.com/toeverything/AFFiNE), which retains its [license](affine/LICENSE) and [MIT notice](affine/LICENSE-MIT). The office engine is [OfficeCLI](https://github.com/iOfficeAI/OfficeCLI) (Apache-2.0). Geist and TikTok Sans use the SIL Open Font License 1.1.
+Ordin uses portions of the [AFFiNE frontend](https://github.com/toeverything/AFFiNE) under the [MIT license](app/LICENSE-MIT). See [third-party licensing](app/LICENSE) for attribution. The office engine is [OfficeCLI](https://github.com/iOfficeAI/OfficeCLI) (Apache-2.0). Geist and TikTok Sans use the SIL Open Font License 1.1.

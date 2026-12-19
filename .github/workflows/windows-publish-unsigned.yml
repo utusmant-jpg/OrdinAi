@@ -50,7 +50,7 @@ jobs:
                    .event == "workflow_dispatch" and .conclusion == "success" and
                    .path == ".github/workflows/windows-install-test.yml") | .head_sha' <<< "$run")
           git merge-base --is-ancestor "$source_sha" "$GITHUB_SHA"
-          git diff --exit-code --quiet "$source_sha" "$GITHUB_SHA" -- affine package.json
+          git diff --exit-code --quiet "$source_sha" "$GITHUB_SHA" -- app package.json LICENSE
           gh release view "$TEST_TAG" --json isDraft,isPrerelease,targetCommitish | jq -e --arg sha "$source_sha" '
             .isDraft and .isPrerelease and .targetCommitish == $sha'
           version=$(jq -er '.version | select(test("^[0-9]+[.][0-9]+[.][0-9]+$"))' package.json)
