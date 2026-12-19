@@ -218,7 +218,7 @@ export function ReviewPage({
       first.current = false;
       return;
     }
-    panel.current?.scrollIntoView?.({ block: 'nearest' });
+    panel.current?.scrollIntoView?.({ block: 'start' });
   }, [tab]);
 
   const openSource = (file: LibraryFile, locator?: string) => {

@@ -44,6 +44,46 @@ jobs:
           gh release download $release.tag_name -p $name
           if ($LASTEXITCODE -or $asset.digest -ne "sha256:$((Get-FileHash $name).Hash)") { throw 'Download verification failed' }
           "SETUP=$((Resolve-Path $name).Path)" >> $env:GITHUB_ENV
+      - name: Prepare isolated renderer checks
+        run: |
+          Set-Location $env:RUNNER_TEMP
+          npm install --ignore-scripts --no-audit --no-fund --no-save playwright-core@1.58.2
+          if ($LASTEXITCODE) { throw 'Could not install Playwright' }
+          @'
+          import { chromium } from 'playwright-core';
+          import { readFile } from 'node:fs/promises';
+          import { setTimeout as delay } from 'node:timers/promises';
+          import path from 'node:path';
+
+          const [profile, arch] = process.argv.slice(2);
+          const stamp = path.join(profile, 'DevToolsActivePort');
+          let port;
+          for (let i = 0; i < 100 && !port; i++) {
+            port = await readFile(stamp, 'utf8').then(s => s.trim().split(/\s/)[0]).catch(() => '');
+            if (!port) await delay(200);
+          }
+          if (!port) throw new Error('No debugging port for test profile');
+          const browser = await chromium.connectOverCDP('http://127.0.0.1:' + port);
+          try {
+            const context = browser.contexts()[0];
+            const page = context.pages()[0] ?? await context.waitForEvent('page');
+            page.setDefaultTimeout(15000);
+            await page.waitForURL('ordin-shell://workspace/index.html**');
+            await page.setViewportSize({ width: 1360, height: 900 });
+            const nav = page.getByRole('navigation', { name: 'Main navigation' });
+            await page.getByRole('heading', { name: 'Your cases', exact: true }).waitFor();
+            await nav.getByRole('button', { name: 'Tools', exact: true }).click();
+            await page.getByRole('button', { name: 'Choose audio files' }).waitFor();
+            await page.getByText('Video analyzer', { exact: true }).click();
+            await page.getByRole('button', { name: 'Choose videos' }).waitFor();
+            await page.screenshot({ path: arch + '-tools.png', animations: 'disabled' });
+            await nav.getByRole('button', { name: 'Quick chat', exact: true }).click();
+            await page.getByLabel('Draft prompt').waitFor();
+            await page.screenshot({ path: arch + '-chat.png', animations: 'disabled' });
+          } finally {
+            await browser.close();
+          }
+          '@ | Set-Content "$env:RUNNER_TEMP/check.mjs"
       - name: Install, launch, upgrade, uninstall and check profile retention
         env:
           SIGNED: ${{ inputs.signed }}
@@ -78,7 +118,8 @@ jobs:
           $null = Assert-OrdinSignature "$app\Ordin.exe" $publisher
           $null = Assert-OrdinSignature "$app\Uninstall.exe" $publisher
           Write-Host "Setup, app and uninstaller passed signature checks (signed=$env:SIGNED)."
-          $appProcess = Start-Process "$app\Ordin.exe" -PassThru
+          $testProfile = Join-Path $env:RUNNER_TEMP 'ordin-smoke'
+          $appProcess = Start-Process "$app\Ordin.exe" -ArgumentList @("--user-data-dir=`"$testProfile`"", '--remote-debugging-port=0') -PassThru
           try {
             for ($i=0; $i -lt 60; $i++) {
               Start-Sleep 1
@@ -87,6 +128,8 @@ jobs:
               if ($appProcess.MainWindowHandle -ne 0) { break }
             }
             if (!$appProcess.MainWindowHandle) { throw 'No application window' }
+            node "$env:RUNNER_TEMP/check.mjs" $testProfile '${{ matrix.arch }}'
+            if ($LASTEXITCODE) { throw 'Installed UI verification failed' }
           } finally {
             if (!$appProcess.HasExited) {
               $null = $appProcess.CloseMainWindow()
@@ -110,3 +153,9 @@ jobs:
             if (Test-Path $path) { throw "Uninstall left $path" }
           }
           if ((Get-Content "$profileDir\preserve.txt") -ne 'profile') { throw 'Profile changed' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: windows-${{ matrix.arch }}
+          path: '${{ matrix.arch }}-*.png'
+          if-no-files-found: error
+          retention-days: 7

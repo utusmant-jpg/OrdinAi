@@ -217,8 +217,14 @@ function QuickPlayer({
     if (playback === 'play') void el.play().catch(() => {});
     if (playback === 'pause') el.pause();
   }, [active, at, playback, revision, ready, jump]);
+  const src = useMemo(() => {
+    if (!preview) return url;
+    const parsed = new URL(url, window.location.href);
+    parsed.searchParams.set('playable', '1');
+    return parsed.href;
+  }, [preview, url]);
   const props = {
-    src: url + (preview ? '?playable=1' : ''),
+    src,
     preload: 'metadata',
     onLoadedMetadata: () => {
       const el = media.current;

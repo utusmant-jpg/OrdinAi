@@ -164,6 +164,7 @@ export function ProtectionSettings({ state, update }: Props) {
   async function portable(restore: boolean) {
     if (
       busy ||
+      (!restore && !projectId) ||
       !portableApi?.savePortableProject ||
       !portableApi.preparePortableRestore ||
       !portableApi.finishPortableRestore
@@ -179,8 +180,7 @@ export function ProtectionSettings({ state, update }: Props) {
     setMissingFiles([]);
     let token: string | undefined;
     try {
-      if (!restore) {
-        if (!projectId) return;
+      if (!restore && projectId) {
         const saved = await portableApi.savePortableProject(
           portableSnapshot(state, projectId, localStorage),
           portablePassphrase

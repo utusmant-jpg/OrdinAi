@@ -86,9 +86,13 @@ export function AnswerDetails({
   const extraMatches =
     coverage?.matchingFiles !== undefined &&
     coverage.matchingFiles > coverage.representedFiles;
-  // Plain, neutral notes: a PDF whose pages are still being read counts as a
-  // file still being read. The details stay inside the panel.
-  const stillReading = reading.length + (coverage?.pdfs?.length ?? 0);
+  // Indexing PDFs can also appear in limitedFiles. Completed and stopped
+  // PDFs can have gaps, so keep their page details without counting them.
+  const readingIds = new Set(reading.map(file => file.id));
+  for (const pdf of coverage?.pdfs ?? []) {
+    if (pdf.coverage.state === 'indexing') readingIds.add(pdf.fileId);
+  }
+  const stillReading = readingIds.size;
   const alerts = [
     unread.length ? notReadYet(unread.map(file => file.name)) : '',
     stillReading
@@ -246,7 +250,7 @@ export function AnswerDetails({
           )}
           {!!coverage?.pdfs?.length && (
             <section className="ordin-coverage-list">
-              <h4>PDFs still being read</h4>
+              <h4>PDF page coverage</h4>
               <ul>
                 {coverage.pdfs.map(({ fileId, name, coverage: pdf }) => {
                   const omitted = omittedPdfPages(pdf);

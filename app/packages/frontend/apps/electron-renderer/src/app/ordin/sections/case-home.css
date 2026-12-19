@@ -270,8 +270,8 @@
 .ocl-open {
   display: grid;
   grid-template-columns:
-    minmax(0, 1.35fr) minmax(0, 1fr) minmax(260px, 1.1fr)
-    100px;
+    minmax(0, 1.35fr) minmax(0, 1fr) minmax(200px, 1.1fr)
+    clamp(88px, 10cqi, 100px);
   gap: 8px 16px;
   align-items: center;
   padding: 9px 44px 9px 8px;

@@ -123,7 +123,7 @@
 }
 .ordin-client-list li {
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
+  grid-template-columns: clamp(148px, 28%, 240px) minmax(0, 1fr);
   align-items: center;
   gap: 12px;
   min-height: 36px;
@@ -135,11 +135,13 @@
   border-top: 1px solid var(--o-line);
 }
 .ordin-client-list li > span:last-child {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  padding-block: 6px;
+  overflow-wrap: anywhere;
 }
 @container (max-width: 560px) {
+  .ordin-client-list li > span:last-child {
+    padding-block: 0;
+  }
   .ordin-client-list li {
     grid-template-columns: minmax(0, 1fr);
     gap: 4px;

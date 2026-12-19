@@ -122,7 +122,9 @@ export function UpdateSettings({
           </span>
           <div className="ordin-update-text" role="status">
             <h3>
-              {ready ? 'Version ' + version + ' downloaded' : 'Ordin ' + current}
+              {ready && version
+                ? 'Version ' + version + ' downloaded'
+                : 'Ordin ' + (current || 'version unavailable')}
             </h3>
             <p>
               {downloading ? (

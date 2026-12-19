@@ -1,6 +1,6 @@
 {
   "name": "ordin",
-  "version": "0.27.5",
+  "version": "0.27.6",
   "private": true,
   "scripts": {
     "lint": "cd app && node .yarn/releases/yarn-4.18.0.cjs lint:ox",
